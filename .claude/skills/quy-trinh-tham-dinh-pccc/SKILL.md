@@ -29,7 +29,7 @@ Phiên chính điều phối: giao việc cho sub agent, hỏi người dùng, g
 | 1b. Góp ý (nếu có công văn) | `pccc-gop-y` | Mỗi ý một mã `GY-xxx`, biết các tờ bị ảnh hưởng |
 | 2. Thiết kế | `pccc-thiet-ke` | Bảng yêu cầu - giải pháp - căn cứ; người dùng đã chọn ở chỗ có nhiều phương án |
 | 3. Tính toán | `pccc-tinh-toan` | Bảng tính gốc xong, không còn số thiếu căn cứ |
-| 4. Bản vẽ | `pccc-ban-ve`, rồi `pccc-tinh-toan` cho bảng nhúng và thuyết minh | DWG lưu, tự kiểm tờ đã đổi, giao về `HOSO` |
+| 4. Bản vẽ | Vẽ mới hệ thống: skill `ve-he-thong-pccc` (cần AutoGAD). Sửa, khung tên: `pccc-ban-ve`. Rồi `pccc-tinh-toan` cho bảng nhúng và thuyết minh | DWG lưu, tự kiểm tờ đã đổi, giao về `HOSO` |
 | 5. Xuất | `pccc-gop-y` (giải trình), `pccc-xuat-ho-so` | PDF mới hơn DWG, bộ gửi cán bộ so không mất nội dung |
 | 6. Soát độc lập | 3 agent soát, **song song** | Cả ba chạy `SO xong` |
 | 7. Khép vòng | theo bảng dưới | `SO cong` thoát mã 0 |
@@ -65,7 +65,7 @@ Luôn có: `HOSO`; `QT` (đường dẫn tuyệt đối); việc và phạm vi t
 Gom câu hỏi, mỗi câu có phương án, điều khoản, hệ quả. Phải hỏi: nhóm nguy cơ, hệ số, bơm, bể, size ống, giải pháp thay thế, diện hoặc cơ quan thẩm định chưa rõ, dòng sửa đổi khung tên và chữ ký. Trình bày thì tự làm.
 
 ## Quy tắc chung
-- Bộ skill `ho-so-tham-dinh-pccc:*` là chuẩn cách làm. Skill lẻ `dieu-chinh-ban-ve-tham-dinh-pccc` cũ hơn và trái ở vài chỗ (ghi "ĐẠT", đổi hết sang Unicode, sửa qua AutoCAD đang mở): không theo.
+- Bộ skill `ho-so-tham-dinh-pccc:*` là chuẩn cách làm. Skill lẻ `dieu-chinh-ban-ve-tham-dinh-pccc` cũ hơn và trái ở vài chỗ (ghi "ĐẠT", đổi hết sang Unicode, sửa qua AutoCAD đang mở): không theo. Riêng `ve-he-thong-pccc` vẽ qua AutoCAD đang mở, nhưng chỉ trên bản làm việc do `hoso.py` tạo.
 - Sửa DWG, bảng nhúng, in ấn cần Windows có AutoCAD, Excel, Word. Phiên chạy trên Linux thì chỉ làm được bước 1, 2, một phần 3 và 6; nói rõ ngay ở bước 0.
 - Không ai được viết "chắc chắn được duyệt". Cổng mở nghĩa là hồ sơ không còn lỗi mà quy trình phát hiện được; kết quả do cơ quan thẩm định quyết định, và người có chứng chỉ hành nghề phải kiểm, ký.
 
