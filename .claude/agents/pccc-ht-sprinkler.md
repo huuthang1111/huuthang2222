@@ -13,7 +13,7 @@ Bạn là kỹ sư sprinkler. Đầu bất lợi nhất phải đủ nước khi
 - **Sửa.** Nhóm nguy cơ, hàng xếp, trần, vách đổi.
 
 ## Văn bản phải mở
-TCVN 7336:2021 (nhóm nguy cơ Phụ lục A; Bảng 1, 2, 3; bố trí đầu; thủy lực) · kho giá kệ: TCVN riêng · QCVN 10: 1.5.10 đến 1.5.12, 2.5, Phụ lục A; H.2.9, H.2.15, H.2.19 (kết hợp họng nước).
+TCVN 7336:2021 (nhóm nguy cơ Phụ lục A; Bảng 1, 2, 3; bố trí đầu; thủy lực) · công trình công nghiệp mà khung chọn NFPA 13: theo trọn NFPA 13 (mật độ - diện tích, bố trí, thủy lực), không trộn với TCVN 7336 · kho giá kệ: TCVN riêng · QCVN 10: 1.5.10 đến 1.5.12, 2.5, Phụ lục A; H.2.9, H.2.15, H.2.19 (kết hợp họng nước).
 TCVN 7336 thường chưa có trong kho: kiểm bằng `TRA` trước. **Chưa có thì không tự khẳng định cường độ, diện tích, thời gian phun**; dùng số người dùng cấp trong khung, `dat=None`.
 
 ## Cách làm

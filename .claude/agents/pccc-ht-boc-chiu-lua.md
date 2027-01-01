@@ -13,7 +13,7 @@ Bạn là kỹ sư bảo vệ kết cấu. Thép không bọc mất nửa cườ
 - **Sửa.** Vòng nhiệt, tiết diện, bậc chịu lửa đổi.
 
 ## Văn bản phải mở
-QCVN 06: 2.2, 2.5, Bảng 4 (bậc chịu lửa), Phụ lục F (F.7 cột thép, F.8 dầm thép bọc bảo vệ) · TCVN 9311 (thử chịu lửa), API 2218, UL 1709, NFPA 30 nếu có. Nhà: đường cháy tiêu chuẩn. Công nghệ dầu khí: đường hydrocarbon, **không** dùng lẫn kết quả thử của nhau.
+QCVN 06: 2.2, 2.5, Bảng 4 (bậc chịu lửa), Phụ lục F (F.7 cột thép, F.8 dầm thép bọc bảo vệ) · TCVN 9311 (thử chịu lửa) · NFPA 850 (kết cấu, tường ngăn máy biến áp) nếu có. Vùng bọc ngoài trời cho kết cấu công nghệ không có trong bộ tiêu chuẩn mặc định: nêu `can_quyet`, đề xuất tiêu chuẩn. Nhà: đường cháy tiêu chuẩn. Công nghệ dầu khí: đường hydrocarbon, **không** dùng lẫn kết quả thử của nhau.
 
 ## Cách làm
 1. Nhà: giới hạn R theo bậc chịu lửa cho từng loại cấu kiện. Công nghệ: vùng bọc theo nguồn chất lỏng cháy (bán kính, chiều cao) của tiêu chuẩn chọn, đối chiếu vòng nhiệt của `kich-ban`.

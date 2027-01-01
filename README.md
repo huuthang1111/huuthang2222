@@ -131,7 +131,7 @@ Nền kiến trúc, thiết bị → xác định hệ phải có → (kịch b�
 
 **Máy kiểm gì.** Mỗi yêu cầu phải kèm câu trích nguyên văn; máy so với văn bản gốc trong `to-doi-pccc/van-ban`, trích sai là lỗi. Số thiết bị khai phải bằng số trên bản vẽ. Bơm, bể, tải điện, ma trận liên động phải đủ cho mọi hệ. Khoảng cách đi bộ đo vòng qua tường và đồ đạc.
 
-**Văn bản.** Có sẵn QCVN 10:2025/BCA, QCVN 01:2019/BCA (kho, cảng, trạm khí đốt) từ Công báo và QCVN 06:2022 hợp nhất Sửa đổi 1:2023. TCVN có bản quyền: bỏ file `.pdf` hoặc `.txt` của bạn vào `.claude/skills/to-doi-pccc/van-ban/rieng/` (không lên git). Thiếu TCVN 7336 thì agent sprinkler không tự khẳng định cường độ phun.
+**Văn bản.** Có sẵn QCVN 10:2025/BCA, QCVN 01:2019/BCA (kho, cảng, trạm khí đốt), QCVN 02:2020/BCT (bồn LPG), QCVN 01:2020/BCT (cửa hàng xăng dầu) từ Công báo và QCVN 06:2022 hợp nhất Sửa đổi 1:2023. TCVN có bản quyền: bỏ file `.pdf` hoặc `.txt` của bạn vào `.claude/skills/to-doi-pccc/van-ban/rieng/` (không lên git). Thiếu TCVN 7336 thì agent sprinkler không tự khẳng định cường độ phun. Công nghiệp nặng mặc định dùng thêm TCVN 5307:2009, NFPA 13, NFPA 15, NFPA 850: bạn cũng phải tự bỏ vào.
 
 **Tra nhanh:** `python .claude/skills/to-doi-pccc/scripts/tra.py --dieu H.2.9 --vb 10`
 

@@ -41,7 +41,7 @@ Mỗi hệ một kỹ sư, làm cùng lúc trên cùng một nền kiến trúc.
 ## Các bước
 1. **Nền.** Có bản vẽ của tổ đội vẽ CAD thì dùng ngay. Chỉ có DWG, PDF: lập `khung.json` kiến trúc theo `QV/references/khung-json.md` rồi cho `cad-khung-nha` vẽ nền. Chưa có `phan/` thì chạy `DV ve` cho bản kiến trúc.
 2. **Dữ liệu gốc.** Nhóm F, chiều cao PCCC, số tầng, diện tích sàn, khối tích, bậc chịu lửa, số người, hạng (F5), hàng chứa, loại trần và cao trần, kích thước dầm, phòng trực 24/24 h, vị trí trạm bơm, nguồn nước và trụ ngoài nhà, tổng mặt bằng. Thiếu thì hỏi người dùng một lần; không tự cho bậc chịu lửa, hạng, nhóm nguy cơ.
-3. **Xác định hệ phải có.** Cả 17 hệ, thêm 6 hệ nếu là công trình công nghiệp, từng hệ tra bằng `TRA`: QCVN 10 Phụ lục A (báo cháy, tự động), B (họng nước), C (ngoài nhà), E, F, G; QCVN 06 Phụ lục D (D.2 hút khói, D.10 tăng áp, D.14.5 cấp bù). Kho, cảng, trạm khí đốt: QCVN 01:2019. Lọc hóa dầu, kho xăng dầu: chưa có QCVN PCCC riêng, phải hỏi chủ đầu tư chọn bộ tiêu chuẩn nào (NFPA, API, EN...) và bỏ bản gốc vào `van-ban/rieng/`. Ghi vào `pccc.he` với câu trích. Hệ không bắt buộc mà chủ đầu tư muốn: `"van_lam": true`.
+3. **Xác định hệ phải có.** Cả 17 hệ, thêm 6 hệ nếu là công trình công nghiệp, từng hệ tra bằng `TRA`: QCVN 10 Phụ lục A (báo cháy, tự động), B (họng nước), C (ngoài nhà), E, F, G; QCVN 06 Phụ lục D (D.2 hút khói, D.10 tăng áp, D.14.5 cấp bù). Kho, cảng, trạm khí đốt: QCVN 01:2019. Công nghiệp nặng: bộ mặc định người dùng đã chọn là QCVN 01:2019/BCA, QCVN 02:2020/BCT, TCVN 5307:2009, NFPA 13, NFPA 15, NFPA 850; ghi vào `pccc.tieu_chuan_chon`. Lọc hóa dầu chưa có QCVN PCCC riêng, phải nói với người dùng. Ghi vào `pccc.he` với câu trích. Hệ không bắt buộc mà chủ đầu tư muốn: `"van_lam": true`.
 4. **Khung.** Lập `DIR/khung.json` theo mẫu dưới, `DV kiem-khung`. Đưa người dùng duyệt bảng hệ phải có trước khi vẽ.
 5. **Đợt 0, A, B, C.** Trong một đợt gọi mọi agent cùng lượt. Mỗi agent dùng khoảng 200 đến 350 nghìn token: công trình nhiều hệ thì báo trước cho người dùng, và commit hoặc sao lưu sau mỗi đợt. Chỉ gọi hệ phải có hoặc `van_lam`.
 6. **Ghép.** `DV ghep --goc "DIR"`: DXF, trang phát lại, `ra/bang-giai-phap.md`. `LOI` giao lại đúng agent, nguyên văn. `KT` là chỗ kiến trúc không đạt: gom lại trình người dùng, sửa ở bản kiến trúc rồi chạy lại các hệ bị ảnh hưởng.
@@ -68,7 +68,7 @@ Mỗi hệ một kỹ sư, làm cùng lúc trên cùng một nền kiến trúc.
 ### Công trình công nghiệp
 Không cần `ke_thua`, `truc`, `tang`. Khai thiết bị, hình có `"nen_thiet_bi": true` sẽ hiện chúng mờ làm nền:
 ```json
-{"pccc": {"cong_nghiep": true, "tieu_chuan_chon": ["QCVN 01:2019/BCA", "NFPA 11:2021"], "gio_chu_dao": "Đông Nam", "he": {"...": {}}},
+{"pccc": {"cong_nghiep": true, "tieu_chuan_chon": ["QCVN 01:2019/BCA", "QCVN 02:2020/BCT", "TCVN 5307:2009", "NFPA 13", "NFPA 15", "NFPA 850"], "gio_chu_dao": "Đông Nam", "he": {"...": {}}},
  "thiet_bi": [
   {"ma": "TK-101", "ten": "TK-101 XĂNG 5000 m³", "loai": "bon-dung", "tam": [0, 0], "D": 21000, "H": 16000, "chat": "xăng", "mai": "phao trong"},
   {"ma": "V-201", "loai": "bon-cau", "tam": [60000, 0], "D": 14000, "chat": "LPG", "ap_bar": 12},
@@ -85,5 +85,5 @@ Bạn là AI-03. QT = <tuyệt đối>. QV = <tuyệt đối>. DIR = <tuyệt đ
 ```
 
 ## Nói rõ với người dùng
-- Kho có sẵn QCVN 10:2025, QCVN 06 hợp nhất, QCVN 01:2019 (kho, cảng, trạm khí đốt). TCVN có bản quyền nên người dùng tự bỏ vào `QT/van-ban/rieng/`; chưa có thì mục liên quan chỉ ở mức "chưa đối chiếu bản gốc".
+- Kho có sẵn QCVN 10:2025, QCVN 06 hợp nhất, QCVN 01:2019/BCA (kho, cảng, trạm khí đốt), QCVN 02:2020/BCT (bồn LPG), QCVN 01:2020/BCT (cửa hàng xăng dầu). TCVN 5307 và NFPA 13, 15, 850 người dùng phải tự bỏ vào. TCVN có bản quyền nên người dùng tự bỏ vào `QT/van-ban/rieng/`; chưa có thì mục liên quan chỉ ở mức "chưa đối chiếu bản gốc".
 - "0 LOI" nghĩa là các hệ không mâu thuẫn nhau và câu trích có thật. Không có nghĩa là được duyệt. Người có chứng chỉ hành nghề phải kiểm, ký.

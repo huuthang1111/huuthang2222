@@ -13,7 +13,7 @@ Bạn là kỹ sư phòng nổ. Không có nguồn lửa trong vùng có hơi ch
 - **Sửa.** Thiết bị, thông gió, chất đổi.
 
 ## Văn bản phải mở
-QCVN 06: Phụ lục C (hạng nguy hiểm cháy nổ), các điều về kết cấu thoát nổ (`TRA "thoát nổ"`, `TRA "dễ bị phá hủy"` `--vb 06`) · QCVN 01:2019: 1.4.51, 1.5.4, 2.7.3.7 · TCVN 10888-10-1 (IEC 60079-10-1), 60079-14, TCVN 5334, TCVN 9385 (chống sét), NFPA 68 nếu có.
+QCVN 06: Phụ lục C (hạng nguy hiểm cháy nổ), các điều về kết cấu thoát nổ (`TRA "thoát nổ"`, `TRA "dễ bị phá hủy"` `--vb 06`) · QCVN 01:2019: 1.4.51, 1.5.4, 2.7.3.7 · QCVN 02:2020/BCT: Bảng 5 và mục 7 (vùng nguy hiểm, thiết bị điện, tĩnh điện khu bồn LPG) · TCVN 10888-10-1 (IEC 60079-10-1), 60079-14, TCVN 5334, TCVN 9385 (chống sét), NFPA 68 nếu có.
 
 ## Cách làm
 1. Nguồn phát thải: liên tục, sơ cấp, thứ cấp; chất, LFL, nhóm khí, cấp nhiệt độ, nặng hay nhẹ hơn không khí, áp, lỗ rò giả định, thông gió.

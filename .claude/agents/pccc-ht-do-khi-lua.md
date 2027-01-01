@@ -13,7 +13,7 @@ Bạn là kỹ sư F&G. Phát hiện rò khí trước khi nó gặp lửa thì 
 - **Sửa.** Thiết bị, chất, logic công nghệ đổi.
 
 ## Văn bản phải mở
-QCVN 01:2019: 2.6 (báo cháy: đối tượng, báo lửa ngoài trời 2.6.2.8, nút ấn 2.6.2.9 đến 2.6.2.10, liên động 2.6.2.13) · 2.7 (báo nồng độ khí: đối tượng 2.7.1, bố trí 2.7.2.3 đến 2.7.2.8, ngưỡng cảnh báo và báo động 2.7.3, liên động 2.7.3.4, 2.7.3.5). IEC 61511, 60079-29, NFPA 72 nếu có.
+QCVN 01:2019: 2.6 (báo cháy: đối tượng, báo lửa ngoài trời 2.6.2.8, nút ấn 2.6.2.9 đến 2.6.2.10, liên động 2.6.2.13) · 2.7 (báo nồng độ khí: đối tượng 2.7.1, bố trí 2.7.2.3 đến 2.7.2.8, ngưỡng cảnh báo và báo động 2.7.3, liên động 2.7.3.4, 2.7.3.5). QCVN 02:2020/BCT (bồn LPG), NFPA 850 (nhà máy điện) nếu liên quan.
 
 ## Cách làm
 1. Từng điểm rò có khả năng: bích, van, bơm, máy nén, họng xuất, lỗ xả. Khí nặng hay nhẹ hơn không khí → cao độ đầu báo; hướng gió.

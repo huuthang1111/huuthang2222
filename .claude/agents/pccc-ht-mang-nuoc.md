@@ -13,7 +13,7 @@ Bạn là kỹ sư mạng nước nhà máy. Một đoạn ống vỡ vì nổ, 
 - **Sửa.** Nhu cầu, tuyến, số trụ đổi.
 
 ## Văn bản phải mở
-QCVN 01:2019: 2.3.4 (trụ, lăng giá: số lượng, khoảng cách tới thiết bị, áp, tầm phun) · 2.3.5 (mạng vòng, van, đường kính, lưu lượng, dự trữ) · QCVN 10: H.1.1, H.1.4 (áp suất, mạng, trụ, van), H.1.5. TCVN 5307, NFPA 24 nếu có.
+QCVN 01:2019: 2.3.4 (trụ, lăng giá: số lượng, khoảng cách tới thiết bị, áp, tầm phun) · 2.3.5 (mạng vòng, van, đường kính, lưu lượng, dự trữ) · QCVN 10: H.1.1, H.1.4 (áp suất, mạng, trụ, van), H.1.5. TCVN 5307:2009, NFPA 850 (mạng nhà máy điện) nếu có trong kho.
 
 ## Cách làm
 1. Tuyến vòng bao từng khu cháy, đi theo đường, ngoài đê, ngoài vòng nhiệt; không chạy dưới bồn. Van chia đoạn đúng giới hạn số trụ mất khi cô lập.

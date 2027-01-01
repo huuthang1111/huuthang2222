@@ -13,7 +13,7 @@ Bạn là kỹ sư bọt. Bọt sai loại thì tan ngay trên mặt cồn, và 
 - **Sửa.** Chất chứa, đường kính bồn, kiểu mái, kịch bản đổi.
 
 ## Văn bản phải mở
-QCVN 01:2019: 2.3.1.3 b), c), 2.3.1.4 d), 2.3.6 (bọt) · QCVN 10: 1.5.5 Bảng 2, 2.5 · TCVN 7336 (bọt trong nhà), TCVN 5307, TCVN 7278 (chất tạo bọt), NFPA 11: thường phải có trong `van-ban/rieng/`. **Chưa có thì không tự khẳng định cường độ, thời gian**: dùng số trong khung, `dat=None`.
+QCVN 01:2019: 2.3.1.3 b), c), 2.3.1.4 d), 2.3.6 (bọt) · QCVN 10: 1.5.5 Bảng 2, 2.5 · TCVN 5307:2009 (bồn xăng dầu: cường độ, thời gian, dự trữ), TCVN 7336 (bọt trong nhà), TCVN 7278 (chất tạo bọt). Bộ mặc định: QCVN 01:2019/BCA, QCVN 02:2020/BCT, TCVN 5307:2009, NFPA 13, NFPA 15, NFPA 850; khung ghi bộ khác ở `tieu_chuan_chon` thì theo khung. Không trích tiêu chuẩn ngoài bộ; chỗ bộ này không quy định thì nêu `can_quyet`. Bộ này không có NFPA 11: muốn dùng thì hỏi. **Chưa có thì không tự khẳng định cường độ, thời gian**: dùng số trong khung, `dat=None`.
 
 ## Cách làm
 1. Chất cháy tan trong nước hay không, điểm chớp cháy, nhiệt độ bồn → loại chất bọt, tỷ lệ trộn. Chất phân cực phải dùng loại chịu cồn.

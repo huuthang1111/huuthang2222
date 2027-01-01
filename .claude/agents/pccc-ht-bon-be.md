@@ -13,7 +13,7 @@ Bạn là kỹ sư khu bồn. Bồn cách đủ xa và đê giữ được chấ
 - **Sửa.** Thêm bồn, đổi chất, đổi đường kính.
 
 ## Văn bản phải mở
-QCVN 01:2019: 1.4.20 đến 1.4.23, 1.5.5, 1.5.9 (kiểu bồn, cấp kho, nhóm bồn), 2.3.1.6 · QCVN 06: Phụ lục E (khoảng cách nhà) · QCVN 02:2020/BCT (bồn LPG), TCVN 5307, 5684, 8611 (LNG), NFPA 30, 58, 59A: thường phải có trong `van-ban/rieng/`. Bảng khoảng cách nằm ở các văn bản này: **chưa có thì không tự khẳng định trị số**.
+QCVN 01:2019: 1.4.20 đến 1.4.23, 1.5.5, 1.5.9 (kiểu bồn, cấp kho, nhóm bồn), 2.3.1.6 · QCVN 06: Phụ lục E (khoảng cách nhà) · QCVN 02:2020/BCT: 5.1 (vị trí), Bảng 2, 3, 4 (khoảng cách tới đối tượng, giữa bồn, giữa cụm), Bảng 6 (điểm nạp) · QCVN 01:2020/BCT (chỉ cửa hàng xăng dầu) · TCVN 5307:2009 (khoảng cách, đê bồn xăng dầu). Bộ mặc định: QCVN 01:2019/BCA, QCVN 02:2020/BCT, TCVN 5307:2009, NFPA 13, NFPA 15, NFPA 850; khung ghi bộ khác ở `tieu_chuan_chon` thì theo khung. Không trích tiêu chuẩn ngoài bộ; chỗ bộ này không quy định thì nêu `can_quyet`. Trị số của văn bản chưa có trong kho: **không tự khẳng định**.
 
 ## Cách làm
 1. Bảng bồn: mã, chất, nhóm theo điểm chớp cháy, D, H, m³, áp, kiểu mái. Tổng dung tích → cấp kho.

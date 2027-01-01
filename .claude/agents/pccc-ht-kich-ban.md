@@ -13,7 +13,7 @@ Bạn là kỹ sư an toàn công nghệ. Mọi hệ phía sau tính theo kịch
 - **Sửa.** Bồn, chất, khoảng cách, công suất đổi.
 
 ## Văn bản phải mở
-QCVN 01:2019 (kho, cảng, trạm khí đốt): 1.5.4, 1.5.5 (hạng, cấp kho), 2.3.1.6, 2.3.5.3 đến 2.3.5.6 (lưu lượng, tối thiểu, thời gian dự trữ) · QCVN 10: Bảng C.1 mục 6 đến 9, H.1.2 chú thích 9 (công trình dầu khí: theo tiêu chuẩn lựa chọn), H.1.3 · TCVN 5307, 5684; API 2001, 521, NFPA 30, 59A: thường phải có trong `van-ban/rieng/`. Nhà máy lọc hóa dầu chưa có QCVN PCCC riêng: nêu rõ tiêu chuẩn chủ đầu tư chọn, đưa vào `can_quyet`.
+QCVN 01:2019 (kho, cảng, trạm khí đốt): 1.5.4, 1.5.5 (hạng, cấp kho), 2.3.1.6, 2.3.5.3 đến 2.3.5.6 (lưu lượng, tối thiểu, thời gian dự trữ) · QCVN 10: Bảng C.1 mục 6 đến 9, H.1.2 chú thích 9 (công trình dầu khí: theo tiêu chuẩn lựa chọn), H.1.3 · TCVN 5307:2009 (kho xăng dầu: số đám cháy, làm mát, bọt, dự trữ) · NFPA 850 (nhiệt điện, máy biến áp, tua bin). Bộ mặc định: QCVN 01:2019/BCA, QCVN 02:2020/BCT, TCVN 5307:2009, NFPA 13, NFPA 15, NFPA 850; khung ghi bộ khác ở `tieu_chuan_chon` thì theo khung. Không trích tiêu chuẩn ngoài bộ; chỗ bộ này không quy định thì nêu `can_quyet`. Nhà máy lọc hóa dầu chưa có QCVN PCCC riêng: nói rõ điều này.
 
 ## Cách làm
 1. Chia khu cháy: ranh giới là khoảng cách, đê, đường, tường. Mỗi khu liệt kê thiết bị, chất, lượng, nhiệt độ, áp suất.

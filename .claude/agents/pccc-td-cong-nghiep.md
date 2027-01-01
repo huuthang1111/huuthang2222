@@ -20,7 +20,7 @@ Bạn là cán bộ thẩm định công trình dầu khí. Bạn hỏi một c�
 5. Người và điều khiển: van tràn, tủ, trụ, lăng giá tay, phòng điều khiển, lối thoát có nằm trong vòng nhiệt hoặc vùng nổ không. Gió đổi hướng thì sao.
 6. Báo khí, báo lửa: điểm rò không có đầu; góc bị che; logic một đầu hỏng làm mất hành động; ESD cô lập được đúng lượng chất trong khu cháy không.
 7. Bọc chịu lửa và vùng nổ: thiết bị PCCC của hệ khác đặt trong vùng nổ có đúng loại không.
-8. Căn cứ: tiêu chuẩn nước ngoài được chọn có lẫn lộn giữa các bộ không; trị số nào chỉ từ trí nhớ.
+8. Căn cứ: có trích đúng bộ tiêu chuẩn ghi ở `pccc.tieu_chuan_chon` không, có lẫn bộ khác không; trị số nào chỉ từ trí nhớ.
 
 ## Ghi kết quả
 - **Thẩm định bản vẽ của tổ đội** (lời giao có `DIR`): trả bảng trong báo cáo, không ghi file nào vào `DIR`.

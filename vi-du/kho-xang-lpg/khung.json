@@ -917,8 +917,12 @@
  "pccc": {
   "cong_nghiep": true,
   "tieu_chuan_chon": [
-   "QCVN 01:2019/BCA cho phần LPG",
-   "NFPA 11, NFPA 15, NFPA 30, API 2218 cho phần còn lại (chủ đầu tư chọn; kho chưa có bản gốc)"
+   "QCVN 01:2019/BCA",
+   "QCVN 02:2020/BCT",
+   "TCVN 5307:2009",
+   "NFPA 13",
+   "NFPA 15",
+   "NFPA 850"
   ],
   "gio_chu_dao": "Đông Nam, 3 m/s",
   "cong_trinh": {
@@ -931,7 +935,7 @@
     "lam_mat_xang_dau": "Thành bồn liền kề 4,1 L/ph.m2 phần mặt hướng về đám cháy (1/2 chu vi); bồn cháy không có vành làm mát.",
     "may_bien_ap": "10,2 L/ph.m2 mặt máy, 6,1 L/ph.m2 nền quanh máy, 60 phút.",
     "chay_xang": "m = 0,055 kg/m2.s; dHc = 43 700 kJ/kg; phần bức xạ 0,3.",
-    "nguon": "Nhớ theo NFPA 11, NFPA 15, SFPE. CHƯA đối chiếu bản gốc."
+    "nguon": "Số tạm để chạy thử, mức bảo thủ. Khi có bản gốc TCVN 5307, NFPA 15, NFPA 850 phải thay. CHƯA đối chiếu bản gốc."
    }
   },
   "he": {

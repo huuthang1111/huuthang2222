@@ -20,13 +20,16 @@ def yc(**o):
 class Tra(unittest.TestCase):
     def test_so_hieu(self):
         self.assertEqual([tra.so_hieu(x) for x in ("QCVN 10:2025/BCA, H.2", "TCVN 7568-14:2025", "QCVN-06-2022-BXD-SD1-2023.txt", "TCVN 7336:2021 Bảng 1")],
-                         ["qcvn10", "tcvn756814", "qcvn06", "tcvn7336"])
+                         ["qcvn10bca", "tcvn756814", "qcvn06bxd", "tcvn7336"])
+        self.assertEqual([tra.so_hieu(x) for x in ("QCVN 06, 3.2.5", "QCVN 01:2020/BCT", "QCVN 01:2019/BCA 2.3.1")], ["qcvn06", "qcvn01bct", "qcvn01bca"])
 
     def test_trich(self):
         self.assertTrue(tra.kiem_trich(CC["can_cu"], CC["trich"]))
         self.assertTrue(tra.kiem_trich("QCVN 10:2025/BCA H.2.9", "chỉ trang bị hệ thống họng nước chữa cháy trong nhà thì thời gian"))  # vắt dòng
         self.assertIs(tra.kiem_trich(CC["can_cu"], "thời gian làm việc của họng nước là 2 h"), False)
         self.assertIsNone(tra.kiem_trich("TCVN 9999:2099", "gì cũng được"))
+        c = "Tổng dung tích cho phép các bồn chứa của kho khi bảo quản hỗn hợp"
+        self.assertEqual([tra.kiem_trich(x, c) for x in ("QCVN 01:2019/BCA", "QCVN 01", "QCVN 01:2020/BCT")], [True, True, False])
 
 
     def tra(self, *a):

@@ -22,9 +22,13 @@ def _so_dieu(d):
 
 
 def so_hieu(t):
-    """'QCVN 10:2025/BCA' → 'qcvn10'; 'TCVN 7568-14:2025' → 'tcvn756814'."""
+    """'QCVN 01:2019/BCA' → 'qcvn01bca'; 'QCVN 06' → 'qcvn06'; 'TCVN 7568-14:2025' → 'tcvn756814'.
+    Quy chuẩn trùng số giữa các bộ (QCVN 01 của BCA và BCT) nên phải kèm tên bộ."""
     m = re.search(r"(QCVN|TCVN|NFPA|NĐ|TT)[\s-]*(\d+)(?:-(\d{1,2})(?=\D|$))?", unicodedata.normalize("NFC", t), re.I)
-    return "".join(x for x in m.groups() if x).lower() if m else ""
+    if not m:
+        return ""
+    bo = re.match(r"[\s:-]*(?:\d{4})?[\s/-]*(BCA|BCT|BXD|BTC|BLĐTBXH|BGTVT)", t[m.end():], re.I) if m[1].upper() == "QCVN" else None
+    return "".join(x for x in (*m.groups(), bo and bo[1]) if x).lower()
 
 
 def gon(t):
@@ -62,8 +66,9 @@ def _phang(p):
 
 def kiem_trich(can_cu, trich):
     """True: trích có trong văn bản; False: văn bản có mà không thấy câu trích; None: kho chưa có văn bản này."""
-    p = kho().get(so_hieu(can_cu))
-    return None if not p else gon(trich) in _phang(p)
+    h = so_hieu(can_cu)
+    ds = [p for x, p in kho().items() if h and (x == h or (h.startswith("qcvn") and x.startswith(h)))]
+    return None if not ds else any(gon(trich) in _phang(p) for p in ds)
 
 
 def main():
@@ -73,7 +78,7 @@ def main():
         signal.signal(signal.SIGPIPE, signal.SIG_DFL)  # "| head" không báo lỗi
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("tu", nargs="*")
-    a.add_argument("--vb", help="một phần số hiệu, vd 10, 06, 7568")
+    a.add_argument("--vb", help="một phần số hiệu, vd 10, 06, 7568, 01bca, 02bct")
     a.add_argument("--dieu")
     a.add_argument("--bang")
     a.add_argument("--dong", type=int, default=2, help="số dòng ngữ cảnh")

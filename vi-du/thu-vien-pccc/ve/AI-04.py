@@ -110,7 +110,7 @@ h.hcn(Z, 2500, Y_SAN, 36500, 28800)
 chu((2900, 28300), "NHÀ BƠM, sàn -0,450", 2.8)
 h.hcn(B_, 3700, Y_TRAN, 25000, Y_SAN)
 h.to(B_, [(3700, Y_TRAN), (25000, Y_TRAN), (25000, Y_SAN), (3700, Y_SAN)])
-for xn, xh, xg, nhan in ((4000, 10000, XV - 150, 7300), (24700, 19700, XV + 150, 22000)):
+for xn, xh, xg, nhan in ((4000, 10000, XV - 150, 8350), (24700, 19700, XV + 150, 22700)):
     h.net(B_, [(xn, Y_TRAN), (xn, Y_DAYBE), (xh, Y_DAYBE), (xh, Y_RON), (xg, Y_RON), (xg, Y_TRAN)], kin=True)
     for y in (Y_CAO, Y_THAP):
         h.net(Z, (min(xn, xg), y), (max(xn, xg), y))
@@ -192,12 +192,12 @@ h.khoi(B_, "van-an-toan", (29500, 23500), goc=-90)
 h.net(B_, (29250, 21700), (29500, 21300), (29750, 21700))
 chu((29950, 21600), "phễu hở")
 chu((29950, 21200), "nhìn nước")
-chu((29180, 18000), "XẢ VAN AN TOÀN DN40, KHÔNG VAN", 2, "giua", 90)
+chu((29350, 16150), "XẢ VAN AN TOÀN DN40, KHÔNG VAN", 2, "phai")
 # bể mồi
 h.hcn(B_, 11800, 22000, 14900, 23500)
 h.chu(T, (13350, 23020), f"BỂ MỒI {V_MOI * 1000:.0f} L", 2.2)
 h.chu(T, (13350, 22500), f"đáy +{so(Z_MOI, 3)}", 2)
-h.net(O, (3600, 15400), (3600, 25300), (XC, 25300), (XC, 23650))
+h.net(O, (3600, 15400), (3600, 25300), (XC, 25300), (XC, 23480))
 h.tron(B_, (XC, 23350), 130)
 van(8300, 25300)
 chu((3800, 25650), "cấp bể mồi DN20, van phao")
@@ -266,7 +266,7 @@ MAY = {"BC1": (1300, 1300, 1700, 2250), "BC2": (2750, 1300, 3150, 2250), "BB": (
 tim = {n: (m[0] + m[2]) / 2 for n, m in MAY.items()}
 for n, m in MAY.items():
     R(B_, *m)
-    Cm(tim[n], 1950 if n != "BB" else 1870, n)
+    Cm(m[2] + 180, 1750 if n != "BB" else 1500, n)
 for x, n in ((250, 1), (3550, 2)):
     R(B_, x, 300, x + 600, 900)
     Cm(x + 300, 600, "nắp")
@@ -297,7 +297,7 @@ h.tron(O, L(3450, YG), 130)
 h.tron(B_, L(500, 2020), 450)
 Cm(500, 2020, "100 L")
 R(Z, 250, 1350, 750, 2650)
-Cm(360, 1560, "BỂ MỒI", can="trai")
+Cm(500, 1560, "B. MỒI")
 R(E, 4400, 300, 4750, 1000)
 Cm(4575, 650, "TỦ", goc=90)
 for x in (3700, 4600):
@@ -333,7 +333,7 @@ h.chu(T, (19500, 3900), "Nét đứt trong mặt bằng: vách và hố hút b�
 # ---- ký hiệu
 y0 = 5600
 h.chu(T, (700, y0 + 550), "KÝ HIỆU", 2.8, "trai")
-KH = [("bom", "Máy bơm ly tâm trục ngang: 3"), ("van-chan", "Van chặn"), ("van-1-chieu", "Van một chiều"), ("ro-hut", "Rọ hút có van đáy: 2"),
+KH = [("bom", "Máy bơm ly tâm trục ngang: 3"), ("van-chan", "Van chặn"), ("van-1-chieu", "Van một chiều"), ("ro-hut", f"Rọ hút có van đáy: {len(XS)}"),
       ("ap-ke", "Áp kế, chân không kế"), ("luu-luong", "Đồng hồ lưu lượng: 1"), ("cam-bien-ap", "Công tắc áp lực: 3"), ("van-an-toan", "Van an toàn: 1"), ("tu-dien", "Tủ điều khiển bơm: 1")]
 for i, (kh, t) in enumerate(KH):
     x, y = 1100 + (i // 5) * 5700, y0 - (i % 5) * 700
