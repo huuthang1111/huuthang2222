@@ -1,0 +1,1644 @@
+{
+ "du_an": "Thư viện mẫu 3 tầng",
+ "ky_hieu": "KT-01",
+ "ty_le": 100,
+ "truc": {
+  "x": [
+   [
+    "1",
+    0
+   ],
+   [
+    "2",
+    8000
+   ],
+   [
+    "3",
+    16000
+   ],
+   [
+    "4",
+    24000
+   ],
+   [
+    "5",
+    32000
+   ],
+   [
+    "6",
+    40000
+   ],
+   [
+    "7",
+    48000
+   ]
+  ],
+  "y": [
+   [
+    "A",
+    0
+   ],
+   [
+    "B",
+    8000
+   ],
+   [
+    "C",
+    16000
+   ],
+   [
+    "D",
+    24000
+   ]
+  ]
+ },
+ "cot": {
+  "rong": 500,
+  "cao": 500,
+  "bo": []
+ },
+ "tang": [
+  {
+   "ma": "T1",
+   "ten": "Tầng 1",
+   "cot_san": 0,
+   "cao": 4200,
+   "san_day": 150,
+   "tuong": [
+    {
+     "ma": "W1",
+     "tu": [
+      0,
+      0
+     ],
+     "den": [
+      48000,
+      0
+     ],
+     "day": 220
+    },
+    {
+     "ma": "W2",
+     "tu": [
+      48000,
+      0
+     ],
+     "den": [
+      48000,
+      24000
+     ],
+     "day": 220
+    },
+    {
+     "ma": "W3",
+     "tu": [
+      48000,
+      24000
+     ],
+     "den": [
+      0,
+      24000
+     ],
+     "day": 220
+    },
+    {
+     "ma": "W4",
+     "tu": [
+      0,
+      24000
+     ],
+     "den": [
+      0,
+      0
+     ],
+     "day": 220
+    },
+    {
+     "ma": "W5",
+     "tu": [
+      0,
+      16000
+     ],
+     "den": [
+      12000,
+      16000
+     ],
+     "day": 220
+    },
+    {
+     "ma": "W6",
+     "tu": [
+      4000,
+      16000
+     ],
+     "den": [
+      4000,
+      24000
+     ],
+     "day": 220
+    },
+    {
+     "ma": "W7",
+     "tu": [
+      8000,
+      16000
+     ],
+     "den": [
+      8000,
+      24000
+     ],
+     "day": 220
+    },
+    {
+     "ma": "W8",
+     "tu": [
+      12000,
+      16000
+     ],
+     "den": [
+      12000,
+      24000
+     ],
+     "day": 220
+    },
+    {
+     "ma": "W9",
+     "tu": [
+      30000,
+      16000
+     ],
+     "den": [
+      48000,
+      16000
+     ],
+     "day": 220
+    },
+    {
+     "ma": "W10",
+     "tu": [
+      30000,
+      16000
+     ],
+     "den": [
+      30000,
+      24000
+     ],
+     "day": 220
+    },
+    {
+     "ma": "W11",
+     "tu": [
+      38000,
+      16000
+     ],
+     "den": [
+      38000,
+      24000
+     ],
+     "day": 220
+    },
+    {
+     "ma": "W12",
+     "tu": [
+      42500,
+      16000
+     ],
+     "den": [
+      42500,
+      24000
+     ],
+     "day": 220
+    },
+    {
+     "ma": "W13",
+     "tu": [
+      38000,
+      21000
+     ],
+     "den": [
+      42500,
+      21000
+     ],
+     "day": 220
+    },
+    {
+     "ma": "W14",
+     "tu": [
+      40250,
+      21000
+     ],
+     "den": [
+      40250,
+      24000
+     ],
+     "day": 220
+    }
+   ],
+   "cua": [
+    {
+     "ma": "VK1",
+     "loai": "vach",
+     "tuong": "W1",
+     "cach": 250,
+     "rong": 7500,
+     "cao": 3300,
+     "be": 0
+    },
+    {
+     "ma": "VK1",
+     "loai": "vach",
+     "tuong": "W1",
+     "cach": 8250,
+     "rong": 7500,
+     "cao": 3300,
+     "be": 0
+    },
+    {
+     "ma": "VK1",
+     "loai": "vach",
+     "tuong": "W1",
+     "cach": 32250,
+     "rong": 7500,
+     "cao": 3300,
+     "be": 0
+    },
+    {
+     "ma": "VK1",
+     "loai": "vach",
+     "tuong": "W1",
+     "cach": 40250,
+     "rong": 7500,
+     "cao": 3300,
+     "be": 0
+    },
+    {
+     "ma": "VK2",
+     "loai": "vach",
+     "tuong": "W1",
+     "cach": 16250,
+     "rong": 5250,
+     "cao": 3300,
+     "be": 0
+    },
+    {
+     "ma": "VK2",
+     "loai": "vach",
+     "tuong": "W1",
+     "cach": 26500,
+     "rong": 5250,
+     "cao": 3300,
+     "be": 0
+    },
+    {
+     "ma": "D1",
+     "loai": "di",
+     "tuong": "W1",
+     "cach": 21700,
+     "rong": 1800,
+     "cao": 2600,
+     "be": 0,
+     "canh": 2,
+     "phia": "phai"
+    },
+    {
+     "ma": "D1",
+     "loai": "di",
+     "tuong": "W1",
+     "cach": 24500,
+     "rong": 1800,
+     "cao": 2600,
+     "be": 0,
+     "canh": 2,
+     "phia": "phai"
+    },
+    {
+     "ma": "D3",
+     "loai": "di",
+     "tuong": "W2",
+     "cach": 17000,
+     "rong": 1400,
+     "cao": 2200,
+     "be": 0,
+     "canh": 2,
+     "phia": "phai"
+    },
+    {
+     "ma": "D3",
+     "loai": "di",
+     "tuong": "W4",
+     "cach": 5500,
+     "rong": 1400,
+     "cao": 2200,
+     "be": 0,
+     "canh": 2,
+     "phia": "phai"
+    },
+    {
+     "ma": "D2",
+     "loai": "di",
+     "tuong": "W5",
+     "cach": 1000,
+     "rong": 1200,
+     "cao": 2200,
+     "be": 0,
+     "phia": "trai"
+    },
+    {
+     "ma": "D4",
+     "loai": "di",
+     "tuong": "W5",
+     "cach": 5500,
+     "rong": 900,
+     "cao": 2200,
+     "be": 0,
+     "phia": "trai"
+    },
+    {
+     "ma": "D4",
+     "loai": "di",
+     "tuong": "W5",
+     "cach": 9500,
+     "rong": 900,
+     "cao": 2200,
+     "be": 0,
+     "phia": "trai"
+    },
+    {
+     "ma": "D5",
+     "loai": "di",
+     "tuong": "W9",
+     "cach": 3000,
+     "rong": 1600,
+     "cao": 2200,
+     "be": 0,
+     "canh": 2,
+     "phia": "trai"
+    },
+    {
+     "ma": "LT",
+     "loai": "trong",
+     "tuong": "W9",
+     "cach": 10700,
+     "rong": 1600,
+     "cao": 2600,
+     "be": 0
+    },
+    {
+     "ma": "D2",
+     "loai": "di",
+     "tuong": "W12",
+     "cach": 2000,
+     "rong": 1200,
+     "cao": 2200,
+     "be": 0,
+     "phia": "phai"
+    },
+    {
+     "ma": "TM",
+     "loai": "trong",
+     "tuong": "W13",
+     "cach": 575,
+     "rong": 1100,
+     "cao": 2100,
+     "be": 0
+    },
+    {
+     "ma": "TM",
+     "loai": "trong",
+     "tuong": "W13",
+     "cach": 2825,
+     "rong": 1100,
+     "cao": 2100,
+     "be": 0
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "W3",
+     "cach": 11500,
+     "rong": 3000,
+     "cao": 1800,
+     "be": 900
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "W3",
+     "cach": 19500,
+     "rong": 3000,
+     "cao": 1800,
+     "be": 900
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "W3",
+     "cach": 25500,
+     "rong": 3000,
+     "cao": 1800,
+     "be": 900
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "W3",
+     "cach": 32300,
+     "rong": 3000,
+     "cao": 1800,
+     "be": 900
+    },
+    {
+     "ma": "S2",
+     "loai": "so",
+     "tuong": "W3",
+     "cach": 2000,
+     "rong": 1500,
+     "cao": 1500,
+     "be": 1200
+    },
+    {
+     "ma": "S3",
+     "loai": "so",
+     "tuong": "W3",
+     "cach": 37500,
+     "rong": 1200,
+     "cao": 600,
+     "be": 1600
+    },
+    {
+     "ma": "S3",
+     "loai": "so",
+     "tuong": "W3",
+     "cach": 41500,
+     "rong": 1200,
+     "cao": 600,
+     "be": 1600
+    },
+    {
+     "ma": "S2",
+     "loai": "so",
+     "tuong": "W3",
+     "cach": 45250,
+     "rong": 1500,
+     "cao": 1500,
+     "be": 1200
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "W2",
+     "cach": 2500,
+     "rong": 3000,
+     "cao": 1800,
+     "be": 900
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "W2",
+     "cach": 10500,
+     "rong": 3000,
+     "cao": 1800,
+     "be": 900
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "W4",
+     "cach": 10500,
+     "rong": 3000,
+     "cao": 1800,
+     "be": 900
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "W4",
+     "cach": 18500,
+     "rong": 3000,
+     "cao": 1800,
+     "be": 900
+    }
+   ],
+   "phong": [
+    {
+     "ma": "101",
+     "ten": "SẢNH THÔNG TẦNG",
+     "bien": [
+      [
+       16000,
+       0
+      ],
+      [
+       32000,
+       0
+      ],
+      [
+       32000,
+       16000
+      ],
+      [
+       16000,
+       16000
+      ]
+     ],
+     "nhan": [
+      19000,
+      14200
+     ]
+    },
+    {
+     "ma": "102",
+     "ten": "KHU ĐỌC TỰ DO",
+     "bien": [
+      [
+       0,
+       0
+      ],
+      [
+       16000,
+       0
+      ],
+      [
+       16000,
+       16000
+      ],
+      [
+       0,
+       16000
+      ]
+     ],
+     "nhan": [
+      10200,
+      7200
+     ]
+    },
+    {
+     "ma": "103",
+     "ten": "KHU SÁCH MỚI",
+     "bien": [
+      [
+       32000,
+       8000
+      ],
+      [
+       48000,
+       8000
+      ],
+      [
+       48000,
+       16000
+      ],
+      [
+       32000,
+       16000
+      ]
+     ],
+     "nhan": [
+      42200,
+      8720
+     ]
+    },
+    {
+     "ma": "104",
+     "ten": "KHU ĐỌC NHÓM",
+     "bien": [
+      [
+       32000,
+       0
+      ],
+      [
+       48000,
+       0
+      ],
+      [
+       48000,
+       8000
+      ],
+      [
+       32000,
+       8000
+      ]
+     ],
+     "nhan": [
+      42200,
+      6600
+     ]
+    },
+    {
+     "ma": "105",
+     "ten": "KHU TRA CỨU",
+     "bien": [
+      [
+       12000,
+       16000
+      ],
+      [
+       30000,
+       16000
+      ],
+      [
+       30000,
+       24000
+      ],
+      [
+       12000,
+       24000
+      ]
+     ],
+     "nhan": [
+      21000,
+      20000
+     ]
+    },
+    {
+     "ma": "106",
+     "ten": "PHÒNG THẢO LUẬN",
+     "bien": [
+      [
+       30000,
+       16000
+      ],
+      [
+       38000,
+       16000
+      ],
+      [
+       38000,
+       24000
+      ],
+      [
+       30000,
+       24000
+      ]
+     ],
+     "nhan": [
+      34000,
+      22600
+     ]
+    },
+    {
+     "ma": "107",
+     "ten": "SẢNH THANG MÁY",
+     "bien": [
+      [
+       38000,
+       16000
+      ],
+      [
+       42500,
+       16000
+      ],
+      [
+       42500,
+       21000
+      ],
+      [
+       38000,
+       21000
+      ]
+     ],
+     "nhan": [
+      40250,
+      19000
+     ]
+    },
+    {
+     "ma": "108",
+     "ten": "THANG 2",
+     "bien": [
+      [
+       42500,
+       16000
+      ],
+      [
+       48000,
+       16000
+      ],
+      [
+       48000,
+       24000
+      ],
+      [
+       42500,
+       24000
+      ]
+     ],
+     "nhan": [
+      45800,
+      17000
+     ]
+    },
+    {
+     "ma": "109",
+     "ten": "WC NAM",
+     "bien": [
+      [
+       4000,
+       16000
+      ],
+      [
+       8000,
+       16000
+      ],
+      [
+       8000,
+       24000
+      ],
+      [
+       4000,
+       24000
+      ]
+     ],
+     "nhan": [
+      6000,
+      19000
+     ]
+    },
+    {
+     "ma": "110",
+     "ten": "WC NỮ",
+     "bien": [
+      [
+       8000,
+       16000
+      ],
+      [
+       12000,
+       16000
+      ],
+      [
+       12000,
+       24000
+      ],
+      [
+       8000,
+       24000
+      ]
+     ],
+     "nhan": [
+      10000,
+      19000
+     ]
+    },
+    {
+     "ma": "111",
+     "ten": "THANG 1",
+     "bien": [
+      [
+       0,
+       16000
+      ],
+      [
+       4000,
+       16000
+      ],
+      [
+       4000,
+       24000
+      ],
+      [
+       0,
+       24000
+      ]
+     ],
+     "nhan": [
+      2700,
+      18200
+     ]
+    }
+   ],
+   "trong": [],
+   "co_dinh": [
+    {
+     "ma": "ST-1",
+     "loai": "thang-bo",
+     "bien": [
+      [
+       110,
+       19000
+      ],
+      [
+       3890,
+       19000
+      ],
+      [
+       3890,
+       23890
+      ],
+      [
+       110,
+       23890
+      ]
+     ]
+    },
+    {
+     "ma": "ST-2",
+     "loai": "thang-bo",
+     "bien": [
+      [
+       42610,
+       19000
+      ],
+      [
+       47890,
+       19000
+      ],
+      [
+       47890,
+       23890
+      ],
+      [
+       42610,
+       23890
+      ]
+     ]
+    },
+    {
+     "ma": "TM-1",
+     "loai": "thang-may",
+     "bien": [
+      [
+       38110,
+       21110
+      ],
+      [
+       40140,
+       21110
+      ],
+      [
+       40140,
+       23890
+      ],
+      [
+       38110,
+       23890
+      ]
+     ]
+    },
+    {
+     "ma": "TM-2",
+     "loai": "thang-may",
+     "bien": [
+      [
+       40360,
+       21110
+      ],
+      [
+       42390,
+       21110
+      ],
+      [
+       42390,
+       23890
+      ],
+      [
+       40360,
+       23890
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "T2",
+   "ten": "Tầng 2",
+   "nhu": "T1",
+   "cot_san": 4200,
+   "cua": [
+    {
+     "ma": "VK1",
+     "loai": "vach",
+     "tuong": "W1",
+     "cach": 250,
+     "rong": 7500,
+     "cao": 3300,
+     "be": 0
+    },
+    {
+     "ma": "VK1",
+     "loai": "vach",
+     "tuong": "W1",
+     "cach": 8250,
+     "rong": 7500,
+     "cao": 3300,
+     "be": 0
+    },
+    {
+     "ma": "VK1",
+     "loai": "vach",
+     "tuong": "W1",
+     "cach": 32250,
+     "rong": 7500,
+     "cao": 3300,
+     "be": 0
+    },
+    {
+     "ma": "VK1",
+     "loai": "vach",
+     "tuong": "W1",
+     "cach": 40250,
+     "rong": 7500,
+     "cao": 3300,
+     "be": 0
+    },
+    {
+     "ma": "VK1",
+     "loai": "vach",
+     "tuong": "W1",
+     "cach": 16250,
+     "rong": 7500,
+     "cao": 3300,
+     "be": 0
+    },
+    {
+     "ma": "VK1",
+     "loai": "vach",
+     "tuong": "W1",
+     "cach": 24250,
+     "rong": 7500,
+     "cao": 3300,
+     "be": 0
+    },
+    {
+     "ma": "D2",
+     "loai": "di",
+     "tuong": "W5",
+     "cach": 1000,
+     "rong": 1200,
+     "cao": 2200,
+     "be": 0,
+     "phia": "trai"
+    },
+    {
+     "ma": "D4",
+     "loai": "di",
+     "tuong": "W5",
+     "cach": 5500,
+     "rong": 900,
+     "cao": 2200,
+     "be": 0,
+     "phia": "trai"
+    },
+    {
+     "ma": "D4",
+     "loai": "di",
+     "tuong": "W5",
+     "cach": 9500,
+     "rong": 900,
+     "cao": 2200,
+     "be": 0,
+     "phia": "trai"
+    },
+    {
+     "ma": "D5",
+     "loai": "di",
+     "tuong": "W9",
+     "cach": 3000,
+     "rong": 1600,
+     "cao": 2200,
+     "be": 0,
+     "canh": 2,
+     "phia": "trai"
+    },
+    {
+     "ma": "LT",
+     "loai": "trong",
+     "tuong": "W9",
+     "cach": 10700,
+     "rong": 1600,
+     "cao": 2600,
+     "be": 0
+    },
+    {
+     "ma": "D2",
+     "loai": "di",
+     "tuong": "W12",
+     "cach": 2000,
+     "rong": 1200,
+     "cao": 2200,
+     "be": 0,
+     "phia": "phai"
+    },
+    {
+     "ma": "TM",
+     "loai": "trong",
+     "tuong": "W13",
+     "cach": 575,
+     "rong": 1100,
+     "cao": 2100,
+     "be": 0
+    },
+    {
+     "ma": "TM",
+     "loai": "trong",
+     "tuong": "W13",
+     "cach": 2825,
+     "rong": 1100,
+     "cao": 2100,
+     "be": 0
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "W3",
+     "cach": 11500,
+     "rong": 3000,
+     "cao": 1800,
+     "be": 900
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "W3",
+     "cach": 19500,
+     "rong": 3000,
+     "cao": 1800,
+     "be": 900
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "W3",
+     "cach": 25500,
+     "rong": 3000,
+     "cao": 1800,
+     "be": 900
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "W3",
+     "cach": 32300,
+     "rong": 3000,
+     "cao": 1800,
+     "be": 900
+    },
+    {
+     "ma": "S2",
+     "loai": "so",
+     "tuong": "W3",
+     "cach": 2000,
+     "rong": 1500,
+     "cao": 1500,
+     "be": 1200
+    },
+    {
+     "ma": "S3",
+     "loai": "so",
+     "tuong": "W3",
+     "cach": 37500,
+     "rong": 1200,
+     "cao": 600,
+     "be": 1600
+    },
+    {
+     "ma": "S3",
+     "loai": "so",
+     "tuong": "W3",
+     "cach": 41500,
+     "rong": 1200,
+     "cao": 600,
+     "be": 1600
+    },
+    {
+     "ma": "S2",
+     "loai": "so",
+     "tuong": "W3",
+     "cach": 45250,
+     "rong": 1500,
+     "cao": 1500,
+     "be": 1200
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "W2",
+     "cach": 2500,
+     "rong": 3000,
+     "cao": 1800,
+     "be": 900
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "W2",
+     "cach": 10500,
+     "rong": 3000,
+     "cao": 1800,
+     "be": 900
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "W4",
+     "cach": 10500,
+     "rong": 3000,
+     "cao": 1800,
+     "be": 900
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "W4",
+     "cach": 18500,
+     "rong": 3000,
+     "cao": 1800,
+     "be": 900
+    }
+   ],
+   "trong": [
+    {
+     "tam": [
+      24000,
+      12000
+     ],
+     "r": 3400
+    }
+   ]
+  },
+  {
+   "ma": "T3",
+   "ten": "Tầng 3",
+   "nhu": "T2",
+   "cot_san": 8400
+  }
+ ],
+ "mai": {
+  "day": 200,
+  "tuong_chan": 900,
+  "trong": [
+   {
+    "tam": [
+     24000,
+     12000
+    ],
+    "r": 3400
+   }
+  ],
+  "vom": {
+   "tam": [
+    24000,
+    12000
+   ],
+   "r": 3400,
+   "cao": 2000
+  }
+ },
+ "chung": {
+  "mai_sanh": {
+   "x": [
+    19000,
+    29000
+   ],
+   "vuon": 3000,
+   "day": 3000,
+   "so_nhip": 5,
+   "mep_cao": 150,
+   "thanh_treo": false,
+   "ket_cau": "dầm thép công xôn"
+  },
+  "bac_sanh": {
+   "x": [
+    19000,
+    29000
+   ],
+   "so_bac": 3,
+   "cao": 150,
+   "rong": 300
+  },
+  "vom": {
+   "so_nan": 16,
+   "so_vong_dai": 3,
+   "go_cao": 300,
+   "cao": 2000,
+   "ghi": "cao tính từ mặt mái, gồm cả gờ; đỉnh +14.600"
+  },
+  "lam": {
+   "mat": [
+    "NAM",
+    "DONG"
+   ],
+   "rong": 100,
+   "sau": 200,
+   "cach": 600,
+   "tim_dau_cach_truc": 200,
+   "z": [
+    300,
+    12600
+   ],
+   "tru_x": [
+    16000,
+    32000
+   ]
+  }
+ },
+ "ghi_chu": [
+  "Sảnh D1 có mái che kính vươn 3000 trước trục A, từ x=19000 đến x=29000, đáy ở +3.000.",
+  "Mặt Nam và Đông có lam gỗ đứng 100x200, cách 600, bắt ngoài kính, từ +0.300 đến cốt mái, trừ đoạn sảnh x=16000..32000.",
+  "Cốt nền ngoài nhà -0.450."
+ ],
+ "hinh": {
+  "MB-T1": {
+   "loai": "mat-bang",
+   "ten": "MẶT BẰNG TẦNG 1",
+   "goc": [
+    0,
+    0
+   ],
+   "khung_nhin": [
+    -9000,
+    -12000,
+    57000,
+    33000
+   ],
+   "tang": "T1"
+  },
+  "MD-NAM": {
+   "loai": "mat-dung",
+   "ten": "MẶT ĐỨNG TRỤC 1-7",
+   "goc": [
+    70000,
+    16000
+   ],
+   "khung_nhin": [
+    -5000,
+    -6500,
+    56000,
+    18000
+   ],
+   "huong": "NAM"
+  },
+  "MC-1": {
+   "loai": "mat-cat",
+   "ten": "MẶT CẮT 1-1",
+   "goc": [
+    70000,
+    -10500
+   ],
+   "khung_nhin": [
+    -5000,
+    -6500,
+    56000,
+    18000
+   ],
+   "truc": "y",
+   "tai": 12000,
+   "nhin": 1
+  },
+  "CT-1": {
+   "loai": "chi-tiet",
+   "ten": "CHI TIẾT 1: MÁI SẢNH",
+   "goc": [
+    -3000,
+    -26000
+   ],
+   "khung_nhin": [
+    -1000,
+    -3200,
+    4000,
+    1200
+   ],
+   "phong_to": 5
+  },
+  "CT-2": {
+   "loai": "chi-tiet",
+   "ten": "CHI TIẾT 2: VÒM KÍNH",
+   "goc": [
+    37000,
+    -29000
+   ],
+   "khung_nhin": [
+    -5000,
+    -6600,
+    6000,
+    5000
+   ],
+   "phong_to": 2
+  },
+  "BANG-CUA": {
+   "loai": "bang",
+   "ten": "BẢNG THỐNG KÊ CỬA",
+   "goc": [
+    66000,
+    -22000
+   ],
+   "khung_nhin": [
+    -1000,
+    -16000,
+    35000,
+    3500
+   ]
+  },
+  "3D": {
+   "loai": "3d",
+   "ten": "PHỐI CẢNH TRỤC ĐO",
+   "goc": [
+    151000,
+    -8000
+   ],
+   "khung_nhin": [
+    -22000,
+    -6500,
+    43000,
+    56000
+   ],
+   "phong_to": 0.75
+  },
+  "3D-TACH": {
+   "loai": "3d",
+   "ten": "PHỐI CẢNH TÁCH TẦNG",
+   "goc": [
+    136000,
+    -43600
+   ],
+   "khung_nhin": [
+    -22000,
+    -2000,
+    43000,
+    78000
+   ],
+   "phong_to": 0.38
+  },
+  "KHUNG-TEN": {
+   "loai": "khung-ten",
+   "ten": "",
+   "goc": [
+    0,
+    0
+   ],
+   "khung_nhin": [
+    -12000,
+    -47000,
+    188000,
+    37000
+   ]
+  }
+ },
+ "doi": [
+  {
+   "ma": "AI-01",
+   "vai": "cad-khung-nha",
+   "viec": "Trục, cột",
+   "dot": 1,
+   "giao": [
+    {
+     "hinh": "MB-T1",
+     "lop": [
+      "A-AXIS",
+      "A-COLS"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-02",
+   "vai": "cad-khung-nha",
+   "viec": "Tường, cửa, thang, thiết bị vệ sinh",
+   "dot": 2,
+   "giao": [
+    {
+     "hinh": "MB-T1",
+     "lop": [
+      "A-WALL",
+      "A-DOOR",
+      "A-GLAZ",
+      "A-STRS",
+      "A-SANR"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-03",
+   "vai": "cad-noi-that",
+   "viec": "Khu đọc tự do phía Tây",
+   "dot": 3,
+   "giao": [
+    {
+     "hinh": "MB-T1",
+     "lop": [
+      "A-FURN",
+      "A-PLNT"
+     ],
+     "vung": [
+      0,
+      0,
+      16000,
+      16000
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-04",
+   "vai": "cad-noi-that",
+   "viec": "Sảnh tròn và khu tra cứu",
+   "dot": 3,
+   "giao": [
+    {
+     "hinh": "MB-T1",
+     "lop": [
+      "A-FURN",
+      "A-PLNT"
+     ],
+     "vung": [
+      16000,
+      0,
+      32000,
+      16000
+     ]
+    },
+    {
+     "hinh": "MB-T1",
+     "lop": [
+      "A-FURN",
+      "A-PLNT"
+     ],
+     "vung": [
+      12000,
+      16000,
+      30000,
+      24000
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-05",
+   "vai": "cad-noi-that",
+   "viec": "Phía Đông: sách mới, đọc nhóm, thảo luận",
+   "dot": 3,
+   "giao": [
+    {
+     "hinh": "MB-T1",
+     "lop": [
+      "A-FURN",
+      "A-PLNT"
+     ],
+     "vung": [
+      32000,
+      0,
+      48000,
+      16000
+     ]
+    },
+    {
+     "hinh": "MB-T1",
+     "lop": [
+      "A-FURN",
+      "A-PLNT"
+     ],
+     "vung": [
+      30000,
+      16000,
+      38000,
+      24000
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-06",
+   "vai": "cad-ghi-chu",
+   "viec": "Kích thước, tên phòng, mã cửa",
+   "dot": 4,
+   "giao": [
+    {
+     "hinh": "MB-T1",
+     "lop": [
+      "A-TEXT",
+      "A-DIMS"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-07",
+   "vai": "cad-mat-dung-cat",
+   "viec": "Mặt đứng Nam",
+   "dot": 5,
+   "giao": [
+    {
+     "hinh": "MD-NAM",
+     "lop": [
+      "A-ELEV",
+      "A-GLAZ",
+      "A-DOOR",
+      "A-LOUV",
+      "A-PLNT",
+      "A-HATC",
+      "A-AXIS",
+      "A-DIMS",
+      "A-TEXT"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-08",
+   "vai": "cad-mat-dung-cat",
+   "viec": "Mặt cắt 1-1 qua sảnh",
+   "dot": 5,
+   "giao": [
+    {
+     "hinh": "MC-1",
+     "lop": [
+      "A-SECT",
+      "A-BEYD",
+      "A-GLAZ",
+      "A-FURN",
+      "A-PLNT",
+      "A-HATC",
+      "A-AXIS",
+      "A-DIMS",
+      "A-TEXT"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-09",
+   "vai": "cad-chi-tiet",
+   "viec": "Chi tiết mái sảnh",
+   "dot": 6,
+   "giao": [
+    {
+     "hinh": "CT-1",
+     "lop": [
+      "A-DETL",
+      "A-HATC",
+      "A-INSU",
+      "A-GLAZ",
+      "A-DIMS",
+      "A-TEXT"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-10",
+   "vai": "cad-chi-tiet",
+   "viec": "Vòm kính, bảng cửa, khung tên",
+   "dot": 6,
+   "giao": [
+    {
+     "hinh": "CT-2",
+     "lop": [
+      "A-DETL",
+      "A-GLAZ",
+      "A-HATC",
+      "A-AXIS",
+      "A-DIMS",
+      "A-TEXT"
+     ]
+    },
+    {
+     "hinh": "BANG-CUA",
+     "lop": [
+      "A-TABL",
+      "A-TEXT"
+     ]
+    },
+    {
+     "hinh": "KHUNG-TEN",
+     "lop": [
+      "A-SHET",
+      "A-TEXT"
+     ],
+     "dot": 8
+    }
+   ]
+  },
+  {
+   "ma": "AI-11",
+   "vai": "cad-mo-hinh-3d",
+   "viec": "Khối toàn nhà",
+   "dot": 7,
+   "giao": [
+    {
+     "hinh": "3D",
+     "lop": [
+      "A-MODL",
+      "A-TEXT"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-12",
+   "vai": "cad-mo-hinh-3d",
+   "viec": "Khối tách tầng",
+   "dot": 7,
+   "giao": [
+    {
+     "hinh": "3D-TACH",
+     "lop": [
+      "A-MODL",
+      "A-TEXT"
+     ]
+    }
+   ]
+  }
+ ]
+}

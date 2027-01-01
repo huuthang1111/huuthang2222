@@ -1,5 +1,7 @@
 # Sub agent hồ sơ thẩm định PCCC
 
+Repo có hai bộ: hồ sơ thẩm định PCCC (dưới đây) và [tổ đội vẽ CAD](#tổ-đội-vẽ-cad).
+
 Tám sub agent cho Claude Code và một quy trình khép kín: thiết kế → tính → vẽ → xuất → ba agent soát độc lập → sửa → soát lại, đến khi cổng nộp mở.
 
 ```
@@ -45,3 +47,44 @@ Cổng mở không có nghĩa là hồ sơ chắc chắn được duyệt. Ngư�
 `references/thanh-phan-ho-so.md` lập từ nguồn thứ cấp vì chưa mở được bản gốc NĐ 105/2025 và NĐ 347/2026. Mục "Chưa rõ" trong file đó phải đối chiếu bản gốc.
 
 Kiểm công cụ: `python -m unittest discover -s .claude/skills/quy-trinh-tham-dinh-pccc/scripts`
+
+---
+
+# Tổ đội vẽ CAD
+
+Bảy sub agent `cad-*` cùng vẽ một bộ bản vẽ kiến trúc, mỗi AI một phần, chạy song song rồi ghép thành DXF. Kèm trang phát lại có con trỏ từng AI đang vẽ.
+
+```
+Yêu cầu → khung.json (trục, tường, cửa, phòng, phân công) → bạn duyệt khung.png
+        → mọi AI vẽ cùng lúc → ghép + kiểm máy → cad-soat-ve → sửa → DXF, 3D, xem.html
+```
+
+| Agent | Vẽ |
+|---|---|
+| `cad-khung-nha` | Trục, cột, tường, cửa, thang, vệ sinh |
+| `cad-noi-that` | Nội thất, cây; mỗi khu một AI |
+| `cad-ghi-chu` | Kích thước, tên phòng, mã cửa, cao độ |
+| `cad-mat-dung-cat` | Mặt đứng, mặt cắt |
+| `cad-chi-tiet` | Chi tiết, bảng cửa, khung tên |
+| `cad-mo-hinh-3d` | Khối 3D, phối cảnh trục đo |
+| `cad-soat-ve` | Soát độc lập, không vẽ |
+
+Dùng: `/to-doi-ve-cad vẽ nhà 2 tầng 5×20 m, 3 phòng ngủ, lưu ở D:\ban-ve\nha-A`. Cần `pip install ezdxf shapely matplotlib`; không cần AutoCAD. AutoCAD mở `ra/ban-ve.dxf` rồi lưu thành DWG.
+
+Cài cho mọi thư mục (PowerShell, đứng ở repo này), rồi mở phiên mới:
+
+```powershell
+Copy-Item .claude\agents\cad-*.md "$HOME\.claude\agents\" -Force
+Copy-Item .claude\skills\to-doi-ve-cad "$HOME\.claude\skills\" -Recurse -Force
+```
+
+Ví dụ thư viện 3 tầng do 12 AI vẽ ở `vi-du/thu-vien`. Dựng lại không cần gọi AI:
+
+```
+python .claude/skills/to-doi-ve-cad/scripts/doi_ve.py ve --goc vi-du/thu-vien AI-01 AI-02 AI-03 AI-04 AI-05 AI-06 AI-07 AI-08 AI-09 AI-10 AI-11 AI-12
+python .claude/skills/to-doi-ve-cad/scripts/doi_ve.py ghep --goc vi-du/thu-vien
+```
+
+Giới hạn: bản vẽ phương án, chưa tính kết cấu, thoát nạn, PCCC; người có chứng chỉ hành nghề phải kiểm và ký. `xem.html` là phát lại, không phải tốc độ vẽ thật. Chưa hỗ trợ tường cong.
+
+Kiểm công cụ: `python -m unittest discover -s .claude/skills/to-doi-ve-cad/scripts`
