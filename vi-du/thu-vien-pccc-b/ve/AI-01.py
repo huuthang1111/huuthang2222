@@ -35,11 +35,11 @@ for t in TANG:
     sach = unary_union([p.phong(t, m).buffer(1) for m in KHU[t]]).difference(dam).difference(LO)
     O_VUNG[t] = [g for g in sach.geoms if g.area > 3e5]
 
-# ---- 3. Đầu phun: lưới 4,0 x 2,667 m; vòng quanh ô thông tầng; đầu dưới vòm
+# ---- 3. Đầu phun: lưới 4,0 x (2,67 đến 2,9) m; vòng quanh ô thông tầng; đầu dưới vòm
 XN = [2000 + 4000 * i for i in range(12)]
 YS, YN, YB = [7050, 4150, 1350], [9333, 12000, 14667], [17333, 20000, 22667]
 # 8 đầu quanh ô trống: ngoài màn ngăn khói (bán kính 3,7 m, HK-T1 phương án chính) tối thiểu 0,3 m
-N1, N2, S1, S2 = [(tam_o[0] + a * 2170, tam_o[1] + b_ * 3400) for b_ in (1, -1) for a in (-1, 1)]
+N1, N2, S1, S2 = [(tam_o[0] + a * 2140, tam_o[1] + b_ * 3400) for b_ in (1, -1) for a in (-1, 1)]
 W1, W2, E1, E2 = [(tam_o[0] + a * 4100, tam_o[1] + b_ * 1330) for a in (-1, 1) for b_ in (-1, 1)]
 R_MAN = 3700
 VOM = [(tam_o[0] + a * 1350, tam_o[1] + b_ * 1350) for a in (-1, 1) for b_ in (-1, 1)]
@@ -356,7 +356,7 @@ h.bang("F-TABL", (7000, -8900), [66, 76, 92, 60], [
     ["NỘI DUNG", "SỐ TẠM PHẢI ĐẠT", "THIẾT KẾ", "CĂN CỨ"],
     ["Nhóm nguy cơ, cường độ", f"nhóm 1; ≥ {so(I_YC, 2)} L/s.m²", f"nhỏ nhất {so(I_MIN, 3)} L/s.m²", "TCVN 7336 (chưa có bản gốc)"],
     ["Diện tích tính toán", f"≥ {S_YC} m²", f"{so(R0['S'])} m², {R0['n']} đầu cùng mở", "TCVN 7336 (chưa có bản gốc)"],
-    ["Khoảng cách đầu phun", f"≤ {B_MAX} m; tới mép ô ≤ {so(B_MAX / 2)} m", f"4,0 x 2,667 m; mép ô {so(TUONG, 2)} m", "TCVN 7336 (chưa có bản gốc)"],
+    ["Khoảng cách đầu phun", f"≤ {B_MAX} m; tới mép ô ≤ {so(B_MAX / 2)} m", f"4,0 x (2,67 đến 2,9) m; mép ô {so(TUONG, 2)} m", "TCVN 7336 (chưa có bản gốc)"],
     ["Diện tích một đầu", f"≤ {A_MAX} m²", f"lớn nhất {so(DT_MAX, 2)} m²", "TCVN 7336 (chưa có bản gốc)"],
     ["Điểm xa đầu phun nhất", "trong cùng ô dầm", f"{so(max(XA, XA_VOM), 2)} m", "kiểm hình học"],
     ["Lưu lượng, thời gian", f"≥ {Q_MIN} L/s; {T_PH} min", f"{so(Q_BOM)} L/s; {so(V_BOM)} m³", "TCVN 7336 (chưa có bản gốc)"],
@@ -468,14 +468,17 @@ for n in TEN_DAU:
     s.khoi(S_, "dau-phun", q, ty_le=.8)
     d = (330, 300) if n[1] == "VOM" else (0, 430) if n[2] not in (S1, S2) else (420, 250)
     s.chu(F, (q[0] + d[0], q[1] + d[1]), TEN_DAU[n], 2)
+DA_GHI = []
 VI = {"V0": VOM_LEN, "V1": V1_, "V2": V2_}
 for n, c in TEN.items():
     if c.isdigit():
         q = VI.get(n) or (n[1] if n[0] == "T3" else (31400, YT))
         q = T_((min(q[0], 31400), q[1]))
         s.tron(O, q, 60)
-        s.tron(F, (q[0] - 330, q[1] - 330), 210)
-        s.chu(F, (q[0] - 330, q[1] - 330), c, 2)
+        u = next(u for d in ((-330, -330), (330, -330), (-330, 330), (330, 330)) for u in [(q[0] + d[0], q[1] + d[1])] if all(math.dist(u, v) > 480 for v in DA_GHI))
+        DA_GHI.append(u)
+        s.tron(F, u, 210)
+        s.chu(F, u, c, 2)
 s.chu(F, T_((30900, YT + 250)), "từ SP1", 2)
 
 # ================= BẢNG
@@ -543,7 +546,7 @@ b.khai("sprinkler", [
     R("Cường độ phun", V73, CHUA, f"số tạm ≥ {so(I_YC, 2)} L/s.m²", f"q/F nhỏ nhất trong {len(KQ)} vùng: {so(I_MIN, 3)} L/s.m²", None),
     R("Diện tích tính toán", V73, CHUA, f"số tạm ≥ {S_YC} m²", f"vùng {BAT_LOI[0]}: {so(R0['S'])} m², {R0['n']} đầu; các vùng khác từ {so(min(r['S'] for r in KQ.values()))} m²", None),
     R("Lưu lượng nhỏ nhất", V73, CHUA, f"số tạm ≥ {Q_MIN} L/s", f"từ {so(min(r['Q_Ls'] for r in KQ.values()), 2)} L/s; vùng bất lợi {so(Q_TK, 2)} L/s; giao bơm {so(Q_BOM)} L/s", None),
-    R("Khoảng cách đầu phun", V73, CHUA, f"số tạm ≤ {B_MAX} m; tới mép ô ≤ {so(B_MAX / 2)} m", f"4,0 x 2,667 m; mép ô {so(TUONG, 2)} m; hai đầu gần nhất {so(GAN, 2)} m; cách cột ≥ {so(COT_GAN, 2)} m", None),
+    R("Khoảng cách đầu phun", V73, CHUA, f"số tạm ≤ {B_MAX} m; tới mép ô ≤ {so(B_MAX / 2)} m", f"4,0 x (2,67 đến 2,9) m; mép ô {so(TUONG, 2)} m; hai đầu gần nhất {so(GAN, 2)} m; cách cột ≥ {so(COT_GAN, 2)} m", None),
     R("Diện tích bảo vệ một đầu", V73, CHUA, f"số tạm ≤ {A_MAX} m²", f"lớn nhất {so(DT_MAX, 2)} m²", None),
     R("Thời gian phun", V73, CHUA, f"số tạm {T_PH} min", f"{T_PH} min, {so(V_BOM)} m³", None),
     R("Tính đồng thời với họng nước", V10 + "H.2.1", "tính toán hoạt động đồng thời của họng nước và các hệ thống chữa cháy khác", "cộng lưu lượng", "giao bom-be dong_thoi = True", True),
@@ -552,14 +555,14 @@ b.khai("sprinkler", [
     thong_so={"dem": {"dau-phun": len(m.dau), "dau-duoi": len(m.duoi_ong), "van-chan": 2, "van-1-chieu": 1, "cong-tac-dong": 1, "hong-tiep": 1},
               "tong_so_dau": TONG, "so_dau_tang": "/".join(str(SO_DAU[t]) for t in TANG), "K": K_DAU, "vung_bat_loi": BAT_LOI, "H_tinh_m": round(R0["H_bom"], 2), "Q_tinh_Ls": Q_TK,
               "v_max_ms": V_MAX, "P_dau_max_MPa": round(P_DAU, 3), "ong_nhanh_chinh_m": "; ".join(f"DN{a}: {DAI_DN[a]:.0f}" for a in sorted(DAI_DN))},
-    giao={"bom-be": {"Q_Ls": Q_BOM, "H_m": H_BOM, "t_ph": T_PH, "dong_thoi": True, "ghi": "H tại đầu đẩy, từ sàn nhà bơm -0,450, đã gồm 5 m ống trong trạm và cụm van báo động; ống ra DN100; phần tử nối tiếp sau van báo động"},
+    giao={"bom-be": {"Q_Ls": Q_BOM, "H_m": H_BOM, "t_ph": T_PH, "dong_thoi": True, "ghi": "H tại đầu đẩy, từ sàn nhà bơm -0,450, đã gồm 5 m ống trong trạm và cụm van báo động; ống ra DN100"},
           "dien": {"P_kW": 0}, "lien_dong": [["công tắc dòng chảy", "loa, chuông, đèn"], ["tụt áp đường ống", "bơm chữa cháy"]]},
     can_quyet=[
         f"Nhóm nguy cơ. Đang lấy nhóm 1 (thư viện): Q {so(Q_BOM)} L/s, {T_PH} min, {so(V_BOM)} m³. Nếu khu kệ sách bị xếp nhóm 2, số nhớ theo SP 5.13130 (chưa đối chiếu) là 0,12 L/s.m², 120 m², ≥ 30 L/s, 60 min: bể sprinkler từ 108 m³, ống và bơm phải tính lại.",
         "Cần bản gốc TCVN 7336:2021 để chốt cường độ, diện tích, thời gian, khoảng cách, cách đặt tấm hắt nước, áp nhỏ nhất, tổn thất van. Chưa có thì mọi kết luận về sprinkler là tạm.",
         f"Ô thông tầng cao {so(Z_VOM)} m tới đầu dưới vòm: số tạm có thể không dùng được cho chỗ cao như vậy. Phương án đang vẽ: {len(VOM)} đầu dưới vòm, 8 đầu quanh ô trống mỗi tầng, nằm ngoài màn ngăn khói của phương án chính. Phương án khác: bỏ đồ cháy được dưới ô trống và bỏ đầu dưới vòm, H giảm còn khoảng {math.ceil(KQ['B. Khu tra cứu 105, tầng 3']['H_bom'])} m nhưng giữa ô thông tầng không có nước.",
         f"Lưu lượng giao bơm. Đang lấy {so(Q_BOM)} L/s là lưu lượng thật khi bơm giữ {so(H_BOM)} m và cháy ở vùng lợi áp; lấy đúng vùng bất lợi {so(Q_TK, 2)} L/s thì bể bớt {so(V_BOM - V_TK)} m³ nhưng có thể cạn trước {T_PH} min.",
-        f"Trạm bơm, bể phương án chính chỉ tính cho họng nước (3,25 L/s). Phương án B cần {so(Q_BOM + 3.25, 2)} L/s ở 36 m và {so(V_BOM + V_HN)} m³ khi họng nước chạy cùng {T_PH} min: phải thiết kế lại bom-be, dien.",
+        f"Trạm bơm, bể phương án chính chỉ tính cho họng nước (3,25 L/s). Phương án B cần {so(Q_BOM + 3.25, 2)} L/s ở 37,5 m (họng nước cần 37,5 m, sprinkler {so(H_BOM)} m) và {so(V_BOM + V_HN)} m³ khi họng nước chạy cùng {T_PH} min: phải thiết kế lại bom-be, dien.",
         "Phối hợp với phương án chính ở trần: ống khói (đỉnh +3,250) ở dưới, ống sprinkler +3,400 ở giữa, dầm +3,500 ở trên; khe hở chỉ 5 đến 10 cm. Nếu không thi công được thì hạ ống khói hoặc chừa lỗ qua dầm. HK-T1 còn đổi tuyến thì phải dời đầu dưới ống khói theo.",
         "Chiều cao kệ sách, ống điều hòa chưa có trong khung. Kệ cao gần trần hoặc ống gió khác ngoài ống khói che tia phun thì phải thêm đầu.",
         "Giếng thang máy chưa đặt đầu phun; 1.5.12 không nêu tên giếng thang, cần cơ quan duyệt xác nhận."])
