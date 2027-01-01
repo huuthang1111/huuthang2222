@@ -338,9 +338,10 @@
      "loai": "di",
      "tuong": "W5",
      "cach": 1000,
-     "rong": 1200,
+     "rong": 1400,
      "cao": 2200,
      "be": 0,
+     "canh": 2,
      "phia": "trai"
     },
     {
@@ -372,7 +373,7 @@
      "cao": 2200,
      "be": 0,
      "canh": 2,
-     "phia": "trai"
+     "phia": "phai"
     },
     {
      "ma": "LT",
@@ -387,10 +388,11 @@
      "ma": "D2",
      "loai": "di",
      "tuong": "W12",
-     "cach": 2000,
-     "rong": 1200,
+     "cach": 1500,
+     "rong": 1400,
      "cao": 2200,
      "be": 0,
+     "canh": 2,
      "phia": "phai"
     },
     {
@@ -965,9 +967,10 @@
      "loai": "di",
      "tuong": "W5",
      "cach": 1000,
-     "rong": 1200,
+     "rong": 1400,
      "cao": 2200,
      "be": 0,
+     "canh": 2,
      "phia": "trai"
     },
     {
@@ -999,7 +1002,7 @@
      "cao": 2200,
      "be": 0,
      "canh": 2,
-     "phia": "trai"
+     "phia": "phai"
     },
     {
      "ma": "LT",
@@ -1014,10 +1017,11 @@
      "ma": "D2",
      "loai": "di",
      "tuong": "W12",
-     "cach": 2000,
-     "rong": 1200,
+     "cach": 1500,
+     "rong": 1400,
      "cao": 2200,
      "be": 0,
+     "canh": 2,
      "phia": "phai"
     },
     {

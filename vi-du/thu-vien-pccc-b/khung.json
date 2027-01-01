@@ -1,0 +1,305 @@
+{
+ "ke_thua": "../thu-vien",
+ "du_an": "Thư viện mẫu 3 tầng - PCCC phương án B",
+ "ky_hieu": "PCCC",
+ "ty_le": 100,
+ "pccc": {
+  "cong_trinh": {
+   "nhom_F": "F2.1",
+   "chieu_cao_pccc_m": 9.75,
+   "cach_tinh_cao": "mép dưới cửa sổ tầng 3: 8,40 + 0,90 + nền thấp hơn 0,45",
+   "so_tang": 3,
+   "dt_san_m2": 3500,
+   "khoi_tich_m3": 15000,
+   "bac_chiu_lua": "II",
+   "cap_nguy_hiem_ket_cau": "S0",
+   "ghi": "Số liệu của công trình mẫu, tự đặt. Hồ sơ thật phải do người dùng cung cấp.",
+   "so_nguoi": {
+    "T1": 276,
+    "T2": 200,
+    "T3": 200,
+    "ghi": "Chủ đầu tư chốt số chỗ theo G.3 QCVN 06 (quyết định của mẫu)"
+   },
+   "phong_truc": "Quầy thủ thư phía Tây tầng 1, có người trực 24/24 h (quyết định của mẫu). Tủ báo cháy, tủ điều khiển PCCC đặt ở đây.",
+   "tran": "Trần bê tông lộ, không trần treo; dầm trục 300x700, không dầm phụ.",
+   "nha_bom": {
+    "bien": [
+     [
+      42700,
+      30200
+     ],
+     [
+      47700,
+      30200
+     ],
+     [
+      47700,
+      33500
+     ],
+     [
+      42700,
+      33500
+     ]
+    ],
+    "cot_san": -450,
+    "ghi": "Nhà bơm, bể ngầm bên dưới; cách mặt tường Bắc thư viện hơn 6 m."
+   },
+   "may_phat": {
+    "bien": [
+     [
+      33000,
+      30200
+     ],
+     [
+      37000,
+      30200
+     ],
+     [
+      37000,
+      33500
+     ],
+     [
+      33000,
+      33500
+     ]
+    ],
+    "ghi": "Nhà máy phát và tủ điện tổng, riêng biệt, cách nhà chính hơn 6 m."
+   },
+   "nguon_nuoc": "Ống khu vực DN100 phía Nam, cấp bể được 2 m3/h. Trụ nước công cộng cách góc Tây Nam 60 m, bảo đảm 15 L/s.",
+   "khu_dat": {
+    "bien": [
+     [
+      -15000,
+      -20000
+     ],
+     [
+      63000,
+      -20000
+     ],
+     [
+      63000,
+      40000
+     ],
+     [
+      -15000,
+      40000
+     ]
+    ],
+    "duong": "Đường khu vực rộng 7 m, tải trọng cho xe chữa cháy, chạy dọc ranh giới phía Nam (y từ -27000 đến -20000). Đường nội bộ rộng 4 m vòng quanh nhà, mép trong cách tường 5 m; không có vật cản phía trên.",
+    "nha_ben": "Phía Đông: nhà văn phòng 4 tầng, bậc chịu lửa II, tường gần nhất tại x=70000. Ba phía còn lại trống."
+   },
+   "ket_cau": "Khung, sàn bê tông cốt thép: cột 500x500, dầm 300x700, sàn T2, T3 dày 150, mái 200, lớp bảo vệ cốt thép dọc trục 40 mm; tường gạch 190 trát hai mặt; khung vòm và mái sảnh bằng thép không bọc.",
+   "cua_so": "S1, S2 mở được toàn bộ bằng tay (cửa trượt: mở 1/2 rộng). Vách VK cố định. Vòm kính hiện không có cửa thoát khói.",
+   "phuong_an_B": {
+    "kho_luu_tru": "Phòng 106 tầng 1 đổi thành kho lưu trữ sách quý, 300 000 đơn vị, giá di động cao 2,4 m, không có người thường xuyên. Trần cao 4,05 m. Cửa D5 thành cửa EI 60 tự đóng, cửa sổ S1 xây bịt.",
+    "sprinkler": "Chủ đầu tư yêu cầu sprinkler toàn nhà, trừ kho lưu trữ và các khu được miễn.",
+    "so_lieu_sprinkler_tam": {
+     "nhom": "1 (thư viện)",
+     "cuong_do_Lsm2": 0.08,
+     "dien_tich_tinh_m2": 60,
+     "Q_toi_thieu_Ls": 10,
+     "thoi_gian_ph": 30,
+     "cach_dau_max_m": 4,
+     "dt_mot_dau_max_m2": 12,
+     "nguon": "Số tạm, nhớ theo SP 5.13130.2009 mà TCVN 7336:2021 dựa vào. CHƯA đối chiếu bản gốc TCVN 7336."
+    }
+   }
+  },
+  "he": {
+   "bao-chay": {
+    "phai_co": true,
+    "can_cu": "QCVN 10:2025/BCA Bảng A.1 mục 10",
+    "trich": "300 m2 trở lên (cho Chiều cao PCCC từ"
+   },
+   "sprinkler": {
+    "phai_co": false,
+    "can_cu": "QCVN 10:2025/BCA Bảng A.1 mục 10 (ngưỡng: cao PCCC từ 25 m hoặc tổng sàn từ 5 000 m2)",
+    "trich": "báo cháy độc lập khi tổng diện tích sàn từ tổng diện tích sàn nhỏ 5 000 m2 trở lên",
+    "van_lam": true
+   },
+   "hong-nuoc": {
+    "phai_co": true,
+    "can_cu": "QCVN 10:2025/BCA Bảng B.1 mục 1.7",
+    "trich": "Tổng diện tích sàn từ 1.7 hóa, cửa hàng tiện ích và các cửa hàng kinh 1 500 m2 trở lên"
+   },
+   "nuoc-ngoai": {
+    "phai_co": false,
+    "can_cu": "QCVN 10:2025/BCA 2.3.1, Bảng C.1 (thư viện đứng riêng không có trong bảng; nằm trong khu đô thị, khu nghiên cứu thì hạ tầng khu phải có)",
+    "trich": "Đối tượng trang bị hệ thống cấp nước chữa cháy ngoài nhà được quy định tại Phụ lục C"
+   },
+   "bom-be": {
+    "phai_co": true,
+    "can_cu": "QCVN 10:2025/BCA H.3.1",
+    "trich": "đều phải có máy bơm dự phòng"
+   },
+   "khi-bot": {
+    "phai_co": true,
+    "can_cu": "QCVN 10:2025/BCA Bảng A.3 mục 5.1.2",
+    "trich": "Từ 250 000 đơn vị trở lên vào diện tích vào diện tích"
+   },
+   "khoi": {
+    "phai_co": true,
+    "can_cu": "QCVN 06:2022/BXD D.2 e), g)",
+    "trich": "Các phòng đọc và lưu trữ sách của thư viện, các gian triển lãm, bảo tàng có diện tích từ 50 m2 trở lên"
+   },
+   "thoat-nan": {
+    "phai_co": true,
+    "can_cu": "QCVN 06:2022/BXD 3.2.6.1",
+    "trich": "Các tầng nhà sau đây phải có không ít hơn hai lối ra thoát nạn"
+   },
+   "ngan-chay": {
+    "phai_co": true,
+    "can_cu": "QCVN 06:2022/BXD Phụ lục H, Bảng H.2",
+    "trich": "Bảng này được áp dụng cho các loại nhà công cộng được đề cập trong H.2.1"
+   },
+   "dien": {
+    "phai_co": true,
+    "can_cu": "QCVN 10:2025/BCA H.3.2",
+    "trich": "Các máy bơm chữa cháy sử dụng động cơ điện phải được kết nối với hai nguồn điện độc lập"
+   },
+   "binh": {
+    "phai_co": true,
+    "can_cu": "QCVN 10:2025/BCA 2.6.1",
+    "trich": "Tất cả các khu vực trong nhà, công trình kể cả những nơi đã được trang bị hệ thống chữa cháy phải trang bị bình chữa cháy"
+   }
+  }
+ },
+ "ghi_chu": [
+  "Chỉ thiết kế hai hệ thay đổi so với phương án chính: sprinkler, khí. Các hệ khác theo ../thu-vien-pccc.",
+  "Mặt bằng vẽ tầng 1; khối lượng, thủy lực tính cho cả ba tầng, khu bất lợi ở tầng 3."
+ ],
+ "hinh": {
+  "SP-T1": {
+   "loai": "pccc",
+   "ten": "MẶT BẰNG SPRINKLER TẦNG 1",
+   "goc": [
+    0,
+    0
+   ],
+   "khung_nhin": [
+    -9000,
+    -16000,
+    57000,
+    30000
+   ],
+   "tang": "T1",
+   "nen": "MB-T1"
+  },
+  "SP-SD": {
+   "loai": "so-do",
+   "ten": "SƠ ĐỒ VÀ THỦY LỰC SPRINKLER",
+   "goc": [
+    -9000,
+    -54000
+   ],
+   "khung_nhin": [
+    0,
+    0,
+    66000,
+    34000
+   ]
+  },
+  "KH-T1": {
+   "loai": "pccc",
+   "ten": "KHO LƯU TRỮ: CHỮA CHÁY BẰNG KHÍ",
+   "goc": [
+    -18000,
+    -96000
+   ],
+   "khung_nhin": [
+    29000,
+    12000,
+    43000,
+    26000
+   ],
+   "tang": "T1",
+   "nen": "MB-T1",
+   "phong_to": 3,
+   "ten_phong": false
+  },
+  "KH-SD": {
+   "loai": "so-do",
+   "ten": "SƠ ĐỒ VÀ TRÌNH TỰ XẢ KHÍ",
+   "goc": [
+    120000,
+    -16000
+   ],
+   "khung_nhin": [
+    0,
+    0,
+    66000,
+    46000
+   ]
+  }
+ },
+ "doi": [
+  {
+   "ma": "AI-01",
+   "vai": "pccc-ht-sprinkler",
+   "he": [
+    "sprinkler"
+   ],
+   "viec": "Sprinkler toàn nhà",
+   "dot": 1,
+   "giao": [
+    {
+     "hinh": "SP-T1",
+     "lop": [
+      "F-SPRK",
+      "F-PIPE",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    },
+    {
+     "hinh": "SP-SD",
+     "lop": [
+      "F-SPRK",
+      "F-PIPE",
+      "F-PUMP",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-02",
+   "vai": "pccc-ht-khi-bot",
+   "he": [
+    "khi-bot"
+   ],
+   "viec": "Khí cho kho lưu trữ",
+   "dot": 1,
+   "giao": [
+    {
+     "hinh": "KH-T1",
+     "lop": [
+      "F-GASS",
+      "F-DETC",
+      "F-COMP",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    },
+    {
+     "hinh": "KH-SD",
+     "lop": [
+      "F-GASS",
+      "F-DETC",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    }
+   ]
+  }
+ ]
+}

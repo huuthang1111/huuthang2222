@@ -14,8 +14,82 @@
    "bac_chiu_lua": "II",
    "cap_nguy_hiem_ket_cau": "S0",
    "ghi": "Số liệu của công trình mẫu, tự đặt. Hồ sơ thật phải do người dùng cung cấp.",
-   "phong_truc": "Khung chưa có phòng trực; tạm đặt tủ báo cháy tại quầy thủ thư phía Tây tầng 1.",
-   "phong_bom": "Nhà bơm và bể ngầm đặt ngoài nhà, phía Bắc, sát trục 7; cốt sàn nhà bơm -0,450."
+   "so_nguoi": {
+    "T1": 276,
+    "T2": 200,
+    "T3": 200,
+    "ghi": "Chủ đầu tư chốt số chỗ theo G.3 QCVN 06 (quyết định của mẫu)"
+   },
+   "phong_truc": "Quầy thủ thư phía Tây tầng 1, có người trực 24/24 h (quyết định của mẫu). Tủ báo cháy, tủ điều khiển PCCC đặt ở đây.",
+   "tran": "Trần bê tông lộ, không trần treo; dầm trục 300x700, không dầm phụ.",
+   "nha_bom": {
+    "bien": [
+     [
+      42700,
+      30200
+     ],
+     [
+      47700,
+      30200
+     ],
+     [
+      47700,
+      33500
+     ],
+     [
+      42700,
+      33500
+     ]
+    ],
+    "cot_san": -450,
+    "ghi": "Nhà bơm, bể ngầm bên dưới; cách mặt tường Bắc thư viện hơn 6 m."
+   },
+   "may_phat": {
+    "bien": [
+     [
+      33000,
+      30200
+     ],
+     [
+      37000,
+      30200
+     ],
+     [
+      37000,
+      33500
+     ],
+     [
+      33000,
+      33500
+     ]
+    ],
+    "ghi": "Nhà máy phát và tủ điện tổng, riêng biệt, cách nhà chính hơn 6 m."
+   },
+   "nguon_nuoc": "Ống khu vực DN100 phía Nam, cấp bể được 2 m3/h. Trụ nước công cộng cách góc Tây Nam 60 m, bảo đảm 15 L/s.",
+   "khu_dat": {
+    "bien": [
+     [
+      -15000,
+      -20000
+     ],
+     [
+      63000,
+      -20000
+     ],
+     [
+      63000,
+      40000
+     ],
+     [
+      -15000,
+      40000
+     ]
+    ],
+    "duong": "Đường khu vực rộng 7 m, tải trọng cho xe chữa cháy, chạy dọc ranh giới phía Nam (y từ -27000 đến -20000). Đường nội bộ rộng 4 m vòng quanh nhà, mép trong cách tường 5 m; không có vật cản phía trên.",
+    "nha_ben": "Phía Đông: nhà văn phòng 4 tầng, bậc chịu lửa II, tường gần nhất tại x=70000. Ba phía còn lại trống."
+   },
+   "ket_cau": "Khung, sàn bê tông cốt thép: cột 500x500, dầm 300x700, sàn T2, T3 dày 150, mái 200, lớp bảo vệ cốt thép dọc trục 40 mm; tường gạch 190 trát hai mặt; khung vòm và mái sảnh bằng thép không bọc.",
+   "cua_so": "S1, S2 mở được toàn bộ bằng tay (cửa trượt: mở 1/2 rộng). Vách VK cố định. Vòm kính hiện không có cửa thoát khói."
   },
   "he": {
    "bao-chay": {
@@ -76,6 +150,7 @@
   }
  },
  "ghi_chu": [
+  "Các mục ghi (quyết định của mẫu) coi như lời chủ đầu tư.",
   "Chỉ vẽ mặt bằng tầng 1; số liệu, khối lượng tính cho cả ba tầng (tầng 2, 3 mặt bằng tương tự, có ô thông tầng bán kính 3400 tại tâm 24000,12000)."
  ],
  "hinh": {
@@ -122,7 +197,7 @@
     -9000,
     -16000,
     57000,
-    30000
+    40000
    ],
    "tang": "T1",
    "nen": "MB-T1"
@@ -174,6 +249,125 @@
    "ten": "SƠ ĐỒ NGUYÊN LÝ TRẠM BƠM",
    "goc": [
     -9000,
+    -84000
+   ],
+   "khung_nhin": [
+    0,
+    0,
+    66000,
+    30000
+   ]
+  },
+  "NC-T1": {
+   "loai": "pccc",
+   "ten": "MẶT BẰNG NGĂN CHÁY TẦNG 1",
+   "goc": [
+    210000,
+    0
+   ],
+   "khung_nhin": [
+    -9000,
+    -16000,
+    57000,
+    30000
+   ],
+   "tang": "T1",
+   "nen": "MB-T1"
+  },
+  "HK-T1": {
+   "loai": "pccc",
+   "ten": "MẶT BẰNG THOÁT KHÓI TẦNG 1",
+   "goc": [
+    280000,
+    0
+   ],
+   "khung_nhin": [
+    -9000,
+    -16000,
+    57000,
+    30000
+   ],
+   "tang": "T1",
+   "nen": "MB-T1"
+  },
+  "BI-T1": {
+   "loai": "pccc",
+   "ten": "MẶT BẰNG BÌNH CHỮA CHÁY TẦNG 1",
+   "goc": [
+    350000,
+    0
+   ],
+   "khung_nhin": [
+    -9000,
+    -16000,
+    57000,
+    30000
+   ],
+   "tang": "T1",
+   "nen": "MB-T1"
+  },
+  "NC-BANG": {
+   "loai": "so-do",
+   "ten": "BẢNG GIỚI HẠN CHỊU LỬA VÀ KHOANG CHÁY",
+   "goc": [
+    201000,
+    -50000
+   ],
+   "khung_nhin": [
+    0,
+    0,
+    66000,
+    30000
+   ]
+  },
+  "HK-SD": {
+   "loai": "so-do",
+   "ten": "SƠ ĐỒ VÀ TÍNH TOÁN THOÁT KHÓI",
+   "goc": [
+    271000,
+    -50000
+   ],
+   "khung_nhin": [
+    0,
+    0,
+    66000,
+    30000
+   ]
+  },
+  "NC-TMB": {
+   "loai": "tong-mat-bang",
+   "ten": "TỔNG MẶT BẰNG GIAO THÔNG CHỮA CHÁY",
+   "goc": [
+    213000,
+    -78000
+   ],
+   "khung_nhin": [
+    -30000,
+    -30000,
+    80000,
+    60000
+   ],
+   "phong_to": 0.4
+  },
+  "DI-SD": {
+   "loai": "so-do",
+   "ten": "SƠ ĐỒ CẤP ĐIỆN PCCC",
+   "goc": [
+    61000,
+    -84000
+   ],
+   "khung_nhin": [
+    0,
+    0,
+    66000,
+    30000
+   ]
+  },
+  "DI-LD": {
+   "loai": "so-do",
+   "ten": "MA TRẬN LIÊN ĐỘNG",
+   "goc": [
+    131000,
     -84000
    ],
    "khung_nhin": [
@@ -300,6 +494,134 @@
       "F-PUMP",
       "F-PIPE",
       "F-HYDR",
+      "F-ELEC",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-05",
+   "vai": "pccc-ht-ngan-chay",
+   "he": [
+    "ngan-chay"
+   ],
+   "viec": "Ngăn cháy, khoang cháy, xe chữa cháy",
+   "dot": 1,
+   "giao": [
+    {
+     "hinh": "NC-T1",
+     "lop": [
+      "F-COMP",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    },
+    {
+     "hinh": "NC-BANG",
+     "lop": [
+      "F-COMP",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    },
+    {
+     "hinh": "NC-TMB",
+     "lop": [
+      "F-COMP",
+      "F-PATH",
+      "F-HYDR",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-06",
+   "vai": "pccc-ht-khoi",
+   "he": [
+    "khoi"
+   ],
+   "viec": "Thoát khói",
+   "dot": 1,
+   "giao": [
+    {
+     "hinh": "HK-T1",
+     "lop": [
+      "F-SMOK",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    },
+    {
+     "hinh": "HK-SD",
+     "lop": [
+      "F-SMOK",
+      "F-ELEC",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-07",
+   "vai": "pccc-ht-binh",
+   "he": [
+    "binh"
+   ],
+   "viec": "Bình, phương tiện ban đầu",
+   "dot": 1,
+   "giao": [
+    {
+     "hinh": "BI-T1",
+     "lop": [
+      "F-EXTG",
+      "F-PATH",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-08",
+   "vai": "pccc-ht-dien",
+   "he": [
+    "dien"
+   ],
+   "viec": "Điện PCCC, liên động",
+   "dot": 3,
+   "giao": [
+    {
+     "hinh": "DI-SD",
+     "lop": [
+      "F-ELEC",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    },
+    {
+     "hinh": "DI-LD",
+     "lop": [
       "F-ELEC",
       "F-TEXT",
       "F-DIMS",
