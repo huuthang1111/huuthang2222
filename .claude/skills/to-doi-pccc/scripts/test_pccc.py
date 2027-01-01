@@ -1,5 +1,5 @@
 """python -m unittest discover -s .claude/skills/to-doi-pccc/scripts"""
-import copy, json, math, os, sys, tempfile, unittest
+import json, math, os, subprocess, sys, tempfile, unittest
 
 DAY = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [DAY, os.path.join(DAY, "..", "..", "to-doi-ve-cad", "scripts")]
@@ -27,6 +27,24 @@ class Tra(unittest.TestCase):
         self.assertTrue(tra.kiem_trich("QCVN 10:2025/BCA H.2.9", "chỉ trang bị hệ thống họng nước chữa cháy trong nhà thì thời gian"))  # vắt dòng
         self.assertIs(tra.kiem_trich(CC["can_cu"], "thời gian làm việc của họng nước là 2 h"), False)
         self.assertIsNone(tra.kiem_trich("TCVN 9999:2099", "gì cũng được"))
+
+
+    def tra(self, *a):
+        r = subprocess.run([sys.executable, os.path.join(DAY, "tra.py"), *a], capture_output=True, encoding="utf-8")
+        return r.stdout.split("\n") if r.returncode == 0 else []
+
+    def test_pham_vi_mot_dieu(self):
+        for dieu, vb, co, khong in (("H.2.9", "10", "thời gian làm việc của họng nước là 1 h", "H.2.10"), ("D.2", "06", "Việc thoát khói", "D.3 "),
+                                    ("2.6", "10", "25 m tại nơi dễ thấy", "2.7.1"), ("3.2.5", "06", "từ 50 người trở lên", "3.2.6.1")):
+            t = self.tra("--dieu", dieu, "--vb", vb)
+            self.assertTrue(any(co in d for d in t), dieu)
+            self.assertFalse(any(d.strip().startswith(khong) for d in t), dieu)
+            self.assertLess(len(t), 165, dieu)
+
+    def test_bang(self):
+        t = self.tra("--bang", "H.5", "--vb", "10")
+        self.assertTrue(any("≤ 10 tầng và khối tích ≤ 25 000 m3" in d for d in t))
+        self.assertFalse(any("Hạng nguy" in d for d in t))  # không lẫn sang Bảng H.6
 
 
 class CongCu(unittest.TestCase):

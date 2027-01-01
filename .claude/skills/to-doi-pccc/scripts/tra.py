@@ -10,6 +10,11 @@ import argparse, functools, glob, os, re, subprocess, sys, unicodedata
 KHO = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "van-ban")
 
 
+# số điều đứng đầu dòng: "H.2.9 Đối với", "3.2.5 Các", "D.2 Việc", "1.4.9"; loại "3.1 (tiếp" và số liệu trong bảng
+SO_DIEU = re.compile(r"^\s*((?:[A-Z]\.\d+|\d+\.\d+)(?:\.\d+)*)\.?(?:\s+\d{1,3})?(?:\s+[^\W\d_]|\s*$)")
+PHU_LUC = re.compile(r"^\s*(PHỤ LỤC|Phụ lục [A-Z]\s*$)")
+
+
 def so_hieu(t):
     """'QCVN 10:2025/BCA' → 'qcvn10'; 'TCVN 7568-14:2025' → 'tcvn756814'."""
     m = re.search(r"(QCVN|TCVN|NFPA|NĐ|TT)[\s-]*(\d+)(?:-(\d{1,2})(?=\D|$))?", unicodedata.normalize("NFC", t), re.I)
@@ -80,21 +85,24 @@ def main():
             ds_dong.append((trang, d.replace("\f", "").rstrip()))
         if a.dieu or a.bang:
             if a.dieu:
-                dau = re.compile(rf"^\s*{re.escape(a.dieu)}[.\s]")
-                # hết điều: gặp số hiệu điều khác không phải điều con
-                het = re.compile(rf"^\s*(?!{re.escape(a.dieu)}\.)(([A-Z]\.)?\d+(\.\d+)+\.?\s|PHỤ LỤC|Phụ lục [A-Z]\s*$)")
+                so = lambda d: (SO_DIEU.match(d) or [None, None])[1]
+                dau = lambda d: so(d) == a.dieu
+                het = lambda d: PHU_LUC.match(d) or (so(d) and so(d) != a.dieu and not so(d).startswith(a.dieu + "."))
             else:
                 ten = r"[a-z]?\.?\s*\d{0,3}\s*([–−-]|\((tiếp|kết))"  # có thể kèm số chú thích chân trang
                 dau = re.compile(rf"^\s*Bảng {re.escape(a.bang)}{ten}|^\s*Bảng {re.escape(a.bang)}\.? [A-ZĐ]")
                 het = re.compile(rf"^\s*(Bảng (?!{re.escape(a.bang)}\b)[A-Z]?\.?\d+{ten}|([A-Z]\.)\d+(\.\d+)+\s|PHỤ LỤC)")
+                dau, het = dau.match, het.match
             i = 0
             while i < len(ds_dong):
-                if dau.match(ds_dong[i][1]):
+                if dau(ds_dong[i][1]):
                     j = i + 1
-                    while j < len(ds_dong) and not het.match(ds_dong[j][1]):
+                    while j < len(ds_dong) and not het(ds_dong[j][1]):
                         j += 1
                     print(f"== {h} trang {ds_dong[i][0]}")
-                    print("\n".join(d for _, d in ds_dong[i:j]))
+                    print("\n".join(d for _, d in ds_dong[i:min(j, i + 160)]))
+                    if j > i + 160:
+                        print(f"... còn {j - i - 160} dòng: tra tiếp từng điều con")
                     thay += 1
                     i = j
                 else:

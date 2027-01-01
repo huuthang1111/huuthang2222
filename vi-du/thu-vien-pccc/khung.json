@@ -1,0 +1,313 @@
+{
+ "ke_thua": "../thu-vien",
+ "du_an": "Thư viện mẫu 3 tầng - PCCC",
+ "ky_hieu": "PCCC",
+ "ty_le": 100,
+ "pccc": {
+  "cong_trinh": {
+   "nhom_F": "F2.1",
+   "chieu_cao_pccc_m": 9.75,
+   "cach_tinh_cao": "mép dưới cửa sổ tầng 3: 8,40 + 0,90 + nền thấp hơn 0,45",
+   "so_tang": 3,
+   "dt_san_m2": 3500,
+   "khoi_tich_m3": 15000,
+   "bac_chiu_lua": "II",
+   "cap_nguy_hiem_ket_cau": "S0",
+   "ghi": "Số liệu của công trình mẫu, tự đặt. Hồ sơ thật phải do người dùng cung cấp.",
+   "phong_truc": "Khung chưa có phòng trực; tạm đặt tủ báo cháy tại quầy thủ thư phía Tây tầng 1.",
+   "phong_bom": "Nhà bơm và bể ngầm đặt ngoài nhà, phía Bắc, sát trục 7; cốt sàn nhà bơm -0,450."
+  },
+  "he": {
+   "bao-chay": {
+    "phai_co": true,
+    "can_cu": "QCVN 10:2025/BCA Bảng A.1 mục 10",
+    "trich": "300 m2 trở lên (cho Chiều cao PCCC từ"
+   },
+   "sprinkler": {
+    "phai_co": false,
+    "can_cu": "QCVN 10:2025/BCA Bảng A.1 mục 10 (ngưỡng: cao PCCC từ 25 m hoặc tổng sàn từ 5 000 m2)",
+    "trich": "báo cháy độc lập khi tổng diện tích sàn từ tổng diện tích sàn nhỏ 5 000 m2 trở lên"
+   },
+   "hong-nuoc": {
+    "phai_co": true,
+    "can_cu": "QCVN 10:2025/BCA Bảng B.1 mục 1.7",
+    "trich": "Tổng diện tích sàn từ 1.7 hóa, cửa hàng tiện ích và các cửa hàng kinh 1 500 m2 trở lên"
+   },
+   "nuoc-ngoai": {
+    "phai_co": false,
+    "can_cu": "QCVN 10:2025/BCA 2.3.1, Bảng C.1 (thư viện đứng riêng không có trong bảng; nằm trong khu đô thị, khu nghiên cứu thì hạ tầng khu phải có)",
+    "trich": "Đối tượng trang bị hệ thống cấp nước chữa cháy ngoài nhà được quy định tại Phụ lục C"
+   },
+   "bom-be": {
+    "phai_co": true,
+    "can_cu": "QCVN 10:2025/BCA H.3.1",
+    "trich": "đều phải có máy bơm dự phòng"
+   },
+   "khi-bot": {
+    "phai_co": false,
+    "can_cu": "QCVN 10:2025/BCA 2.5.1, Phụ lục A (công trình không có gian thuộc diện)",
+    "trich": "thiết bị chữa cháy tự động theo quy định tại Phụ lục A"
+   },
+   "khoi": {
+    "phai_co": true,
+    "can_cu": "QCVN 06:2022/BXD D.2 e), g)",
+    "trich": "Các phòng đọc và lưu trữ sách của thư viện, các gian triển lãm, bảo tàng có diện tích từ 50 m2 trở lên"
+   },
+   "thoat-nan": {
+    "phai_co": true,
+    "can_cu": "QCVN 06:2022/BXD 3.2.6.1",
+    "trich": "Các tầng nhà sau đây phải có không ít hơn hai lối ra thoát nạn"
+   },
+   "ngan-chay": {
+    "phai_co": true,
+    "can_cu": "QCVN 06:2022/BXD Phụ lục H, Bảng H.2",
+    "trich": "Bảng này được áp dụng cho các loại nhà công cộng được đề cập trong H.2.1"
+   },
+   "dien": {
+    "phai_co": true,
+    "can_cu": "QCVN 10:2025/BCA H.3.2",
+    "trich": "Các máy bơm chữa cháy sử dụng động cơ điện phải được kết nối với hai nguồn điện độc lập"
+   },
+   "binh": {
+    "phai_co": true,
+    "can_cu": "QCVN 10:2025/BCA 2.6.1",
+    "trich": "Tất cả các khu vực trong nhà, công trình kể cả những nơi đã được trang bị hệ thống chữa cháy phải trang bị bình chữa cháy"
+   }
+  }
+ },
+ "ghi_chu": [
+  "Chỉ vẽ mặt bằng tầng 1; số liệu, khối lượng tính cho cả ba tầng (tầng 2, 3 mặt bằng tương tự, có ô thông tầng bán kính 3400 tại tâm 24000,12000)."
+ ],
+ "hinh": {
+  "BC-T1": {
+   "loai": "pccc",
+   "ten": "MẶT BẰNG BÁO CHÁY TẦNG 1",
+   "goc": [
+    0,
+    0
+   ],
+   "khung_nhin": [
+    -9000,
+    -16000,
+    57000,
+    30000
+   ],
+   "tang": "T1",
+   "nen": "MB-T1"
+  },
+  "TN-T1": {
+   "loai": "pccc",
+   "ten": "MẶT BẰNG THOÁT NẠN TẦNG 1",
+   "goc": [
+    70000,
+    0
+   ],
+   "khung_nhin": [
+    -9000,
+    -16000,
+    57000,
+    30000
+   ],
+   "tang": "T1",
+   "nen": "MB-T1"
+  },
+  "HN-T1": {
+   "loai": "pccc",
+   "ten": "MẶT BẰNG HỌNG NƯỚC CHỮA CHÁY TẦNG 1",
+   "goc": [
+    140000,
+    0
+   ],
+   "khung_nhin": [
+    -9000,
+    -16000,
+    57000,
+    30000
+   ],
+   "tang": "T1",
+   "nen": "MB-T1"
+  },
+  "BC-SD": {
+   "loai": "so-do",
+   "ten": "SƠ ĐỒ NGUYÊN LÝ BÁO CHÁY",
+   "goc": [
+    -9000,
+    -50000
+   ],
+   "khung_nhin": [
+    0,
+    0,
+    66000,
+    30000
+   ]
+  },
+  "TN-BANG": {
+   "loai": "so-do",
+   "ten": "TÍNH TOÁN THOÁT NẠN",
+   "goc": [
+    61000,
+    -50000
+   ],
+   "khung_nhin": [
+    0,
+    0,
+    66000,
+    30000
+   ]
+  },
+  "HN-SD": {
+   "loai": "so-do",
+   "ten": "SƠ ĐỒ ĐỨNG CẤP NƯỚC CHỮA CHÁY",
+   "goc": [
+    131000,
+    -50000
+   ],
+   "khung_nhin": [
+    0,
+    0,
+    66000,
+    30000
+   ]
+  },
+  "TB-SD": {
+   "loai": "so-do",
+   "ten": "SƠ ĐỒ NGUYÊN LÝ TRẠM BƠM",
+   "goc": [
+    -9000,
+    -84000
+   ],
+   "khung_nhin": [
+    0,
+    0,
+    66000,
+    30000
+   ]
+  }
+ },
+ "doi": [
+  {
+   "ma": "AI-01",
+   "vai": "pccc-ht-bao-chay",
+   "he": [
+    "bao-chay"
+   ],
+   "viec": "Báo cháy tự động",
+   "dot": 1,
+   "giao": [
+    {
+     "hinh": "BC-T1",
+     "lop": [
+      "F-DETC",
+      "F-WIRE",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    },
+    {
+     "hinh": "BC-SD",
+     "lop": [
+      "F-DETC",
+      "F-WIRE",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-02",
+   "vai": "pccc-ht-thoat-nan",
+   "he": [
+    "thoat-nan"
+   ],
+   "viec": "Thoát nạn, đèn chỉ dẫn",
+   "dot": 1,
+   "giao": [
+    {
+     "hinh": "TN-T1",
+     "lop": [
+      "F-PATH",
+      "F-EGRS",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    },
+    {
+     "hinh": "TN-BANG",
+     "lop": [
+      "F-EGRS",
+      "F-PATH",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-03",
+   "vai": "pccc-ht-hong-nuoc",
+   "he": [
+    "hong-nuoc"
+   ],
+   "viec": "Họng nước trong nhà",
+   "dot": 1,
+   "giao": [
+    {
+     "hinh": "HN-T1",
+     "lop": [
+      "F-HYDR",
+      "F-PIPE",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    },
+    {
+     "hinh": "HN-SD",
+     "lop": [
+      "F-HYDR",
+      "F-PIPE",
+      "F-PUMP",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-04",
+   "vai": "pccc-ht-bom-be",
+   "he": [
+    "bom-be"
+   ],
+   "viec": "Trạm bơm, bể",
+   "dot": 2,
+   "giao": [
+    {
+     "hinh": "TB-SD",
+     "lop": [
+      "F-PUMP",
+      "F-PIPE",
+      "F-HYDR",
+      "F-ELEC",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    }
+   ]
+  }
+ ]
+}

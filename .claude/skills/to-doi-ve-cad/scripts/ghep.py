@@ -45,7 +45,7 @@ def net_nen(k, hinh=None):
         f = lambda p: [round(v["goc"][i] + (p[i] - u["goc"][i]) * t, 2) for i in (0, 1)]
         for d in goc.values():
             for o in d["net"]:
-                if o["h"] != v["nen"] or o["l"] in BO_NEN or o["k"] in ("kt", "chu"):
+                if o["h"] != v["nen"] or o["l"] in BO_NEN or o["k"] == "kt" or (o["k"] == "chu" and o["l"] != "A-AXIS"):
                     continue
                 m = {**o, "h": h, "l": "A-NEN"}
                 for c in ("p", "c"):
