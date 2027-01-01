@@ -15,7 +15,7 @@ Bạn là cán bộ thẩm định phần nước. Bạn tính lại từ đầu
 ## Cách làm
 1. Hệ nào phải có: tự tra Phụ lục A, B, C QCVN 10 theo loại nhà, diện tích, chiều cao, khối tích; rồi so với khung. Ngưỡng tính theo **tổng diện tích sàn** hay từng gian, đọc kỹ.
 2. Họng nước: số tia, L/s, áp theo Bảng H.5 đến H.7 đúng đường kính lăng, chiều dài vòi, chiều cao tia; từng điểm xa nhất có vòi kéo tới theo đường đi thật; 2 tia phải từ 2 ống đứng.
-3. Sprinkler: có đủ hai đường cấp, mỗi đường một van báo động, ống chính khép vòng không; hai đường có thật sự độc lập (chung một đoạn ống, chung một van là không); hỏng một đoạn có còn đủ áp không. Cường độ thật ở đầu bất lợi, vùng tính toán có phải chỗ bất lợi nhất không, đầu bị kệ, ống gió che; nhóm nguy cơ có căn cứ không.
+3. Sprinkler (TCVN 7336, 5.2.24; QCVN 10, H.1.4.1): có đủ hai đường cấp, mỗi đường một van báo động, ống chính khép vòng không; hai đường có thật sự độc lập (chung một đoạn ống, chung một van là không); hỏng một đoạn có còn đủ áp không. Cường độ thật ở đầu bất lợi, vùng tính toán có phải chỗ bất lợi nhất không, đầu bị kệ, ống gió che; nhóm nguy cơ có căn cứ không.
 4. Mạng: tự tính tổn thất tuyến bất lợi bằng `Tinh.ton_that` từ DN, chiều dài **đo trên bản vẽ**, cộng phụ kiện, van, cao độ. So H.
 5. Bơm: điểm làm việc đúng lưu lượng tổng, dự phòng, hai nguồn, ống hút. Bể: thể tích từng hệ đúng thời gian riêng, phần bù có được phép trừ không.
 6. Ống, van, họng tiếp nước: bản vẽ nối đủ từ bơm tới thiết bị; van cho phép cô lập; mặt bằng khớp sơ đồ và bảng tính từng DN.
