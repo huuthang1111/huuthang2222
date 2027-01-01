@@ -1,0 +1,699 @@
+{
+ "du_an": "NHÀ XƯỞNG MẪU 40 × 48 m",
+ "ky_hieu": "NX",
+ "ty_le": 100,
+ "ho_so": {
+  "chu_dau_tu": "",
+  "cong_trinh": "NHÀ XƯỞNG MẪU 40 × 48 m",
+  "dia_diem": "",
+  "hang_muc": "NHÀ XƯỞNG",
+  "tu_van": "",
+  "giai_doan": "BẢN VẼ MẪU",
+  "ngay": "01/2027",
+  "dong_chu": "BẢN MẪU THỬ CÔNG CỤ, SỐ LIỆU MINH HỌA, KHÔNG DÙNG ĐỂ NỘP"
+ },
+ "truc": {
+  "x": [
+   [
+    "1",
+    0
+   ],
+   [
+    "2",
+    8000
+   ],
+   [
+    "3",
+    16000
+   ],
+   [
+    "4",
+    24000
+   ],
+   [
+    "5",
+    32000
+   ],
+   [
+    "6",
+    40000
+   ],
+   [
+    "7",
+    48000
+   ]
+  ],
+  "y": [
+   [
+    "A",
+    0
+   ],
+   [
+    "B",
+    10000
+   ],
+   [
+    "C",
+    20000
+   ],
+   [
+    "D",
+    30000
+   ],
+   [
+    "E",
+    40000
+   ]
+  ]
+ },
+ "cot": {
+  "rong": 300,
+  "cao": 500,
+  "bo": [
+   "2-B",
+   "2-C",
+   "2-D",
+   "3-B",
+   "3-C",
+   "3-D",
+   "4-B",
+   "4-C",
+   "4-D",
+   "5-B",
+   "5-C",
+   "5-D",
+   "6-B",
+   "6-C",
+   "6-D"
+  ]
+ },
+ "tang": [
+  {
+   "ma": "T1",
+   "ten": "Nền xưởng",
+   "cot_san": 0,
+   "cao": 8000,
+   "san_day": 200,
+   "tuong": [
+    {
+     "ma": "S",
+     "tu": [
+      0,
+      0
+     ],
+     "den": [
+      48000,
+      0
+     ],
+     "day": 200
+    },
+    {
+     "ma": "E",
+     "tu": [
+      48000,
+      0
+     ],
+     "den": [
+      48000,
+      40000
+     ],
+     "day": 200
+    },
+    {
+     "ma": "N",
+     "tu": [
+      48000,
+      40000
+     ],
+     "den": [
+      0,
+      40000
+     ],
+     "day": 200
+    },
+    {
+     "ma": "W",
+     "tu": [
+      0,
+      40000
+     ],
+     "den": [
+      0,
+      0
+     ],
+     "day": 200
+    },
+    {
+     "ma": "V1",
+     "tu": [
+      40000,
+      34000
+     ],
+     "den": [
+      48000,
+      34000
+     ],
+     "day": 200
+    },
+    {
+     "ma": "V2",
+     "tu": [
+      40000,
+      40000
+     ],
+     "den": [
+      40000,
+      34000
+     ],
+     "day": 200
+    }
+   ],
+   "cua": [
+    {
+     "ma": "DC1",
+     "loai": "di",
+     "tuong": "W",
+     "cach": 13000,
+     "rong": 4000,
+     "cao": 4500,
+     "canh": 2,
+     "phia": "phai"
+    },
+    {
+     "ma": "DC1",
+     "loai": "di",
+     "tuong": "E",
+     "cach": 13000,
+     "rong": 4000,
+     "cao": 4500,
+     "canh": 2,
+     "phia": "phai"
+    },
+    {
+     "ma": "D1",
+     "loai": "di",
+     "tuong": "S",
+     "cach": 11400,
+     "rong": 1200,
+     "cao": 2200,
+     "canh": 1,
+     "phia": "phai"
+    },
+    {
+     "ma": "D1",
+     "loai": "di",
+     "tuong": "S",
+     "cach": 35400,
+     "rong": 1200,
+     "cao": 2200,
+     "canh": 1,
+     "phia": "phai"
+    },
+    {
+     "ma": "D1",
+     "loai": "di",
+     "tuong": "N",
+     "cach": 11400,
+     "rong": 1200,
+     "cao": 2200,
+     "canh": 1,
+     "phia": "phai"
+    },
+    {
+     "ma": "D1",
+     "loai": "di",
+     "tuong": "N",
+     "cach": 35400,
+     "rong": 1200,
+     "cao": 2200,
+     "canh": 1,
+     "phia": "phai"
+    },
+    {
+     "ma": "D2",
+     "loai": "di",
+     "tuong": "V2",
+     "cach": 2500,
+     "rong": 1000,
+     "cao": 2200,
+     "phia": "trai"
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "S",
+     "cach": 1500,
+     "rong": 5000,
+     "cao": 1200,
+     "be": 5200
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "S",
+     "cach": 17500,
+     "rong": 5000,
+     "cao": 1200,
+     "be": 5200
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "S",
+     "cach": 25500,
+     "rong": 5000,
+     "cao": 1200,
+     "be": 5200
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "S",
+     "cach": 41500,
+     "rong": 5000,
+     "cao": 1200,
+     "be": 5200
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "N",
+     "cach": 1500,
+     "rong": 5000,
+     "cao": 1200,
+     "be": 5200
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "N",
+     "cach": 17500,
+     "rong": 5000,
+     "cao": 1200,
+     "be": 5200
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "N",
+     "cach": 25500,
+     "rong": 5000,
+     "cao": 1200,
+     "be": 5200
+    },
+    {
+     "ma": "S1",
+     "loai": "so",
+     "tuong": "N",
+     "cach": 41500,
+     "rong": 5000,
+     "cao": 1200,
+     "be": 5200
+    }
+   ],
+   "phong": [
+    {
+     "ma": "01",
+     "ten": "KHU SẢN XUẤT",
+     "bien": [
+      [
+       0,
+       0
+      ],
+      [
+       48000,
+       0
+      ],
+      [
+       48000,
+       34000
+      ],
+      [
+       40000,
+       34000
+      ],
+      [
+       40000,
+       40000
+      ],
+      [
+       0,
+       40000
+      ]
+     ],
+     "nhan": [
+      20000,
+      17000
+     ]
+    },
+    {
+     "ma": "02",
+     "ten": "PHÒNG KỸ THUẬT",
+     "bien": [
+      [
+       40000,
+       34000
+      ],
+      [
+       48000,
+       34000
+      ],
+      [
+       48000,
+       40000
+      ],
+      [
+       40000,
+       40000
+      ]
+     ],
+     "nhan": [
+      44000,
+      37000
+     ]
+    }
+   ]
+  }
+ ],
+ "mai": {
+  "dang": "doc",
+  "song_song": "x",
+  "noc": 20000,
+  "doc_pt": 10,
+  "day": 60
+ },
+ "chung": {
+  "keo": {
+   "cao_dau_cot": 900,
+   "cao_nhip": 550,
+   "cao_noc": 700,
+   "rong_canh": 250,
+   "u_nhip": 7500
+  },
+  "cot_chan": {
+   "cao": 400
+  },
+  "xa_go": {
+   "buoc": 1500,
+   "cao": 200,
+   "rong": 65
+  },
+  "giang": {
+   "khoang": [
+    1,
+    6
+   ],
+   "d": 25
+  },
+  "dam_tuong": {
+   "z": [
+    2500,
+    4800,
+    6700
+   ]
+  }
+ },
+ "ghi_chu": [
+  "Tiết diện thép là số minh họa, chưa tính kết cấu.",
+  "Cột hồi B, C, D chỉ có ở trục 1 và 7."
+ ],
+ "hinh": {
+  "MB": {
+   "loai": "mat-bang",
+   "tang": "T1",
+   "ten": "MẶT BẰNG NỀN XƯỞNG",
+   "goc": [
+    0,
+    0
+   ],
+   "khung_nhin": [
+    -8000,
+    -9000,
+    56000,
+    47500
+   ]
+  },
+  "KC-MAI": {
+   "loai": "ket-cau",
+   "ten": "MẶT BẰNG KẾT CẤU MÁI",
+   "goc": [
+    80000,
+    0
+   ],
+   "khung_nhin": [
+    -8000,
+    -9000,
+    56000,
+    47500
+   ]
+  },
+  "MC": {
+   "loai": "mat-cat",
+   "truc": "x",
+   "tai": 16000,
+   "ten": "MẶT CẮT KHUNG CHÍNH TRỤC 2 ĐẾN 6",
+   "goc": [
+    0,
+    -40000
+   ],
+   "khung_nhin": [
+    -6000,
+    -6000,
+    46000,
+    13000
+   ]
+  },
+  "MD-NAM": {
+   "loai": "mat-dung",
+   "huong": "NAM",
+   "ten": "MẶT ĐỨNG TRỤC 1-7",
+   "goc": [
+    80000,
+    -40000
+   ],
+   "khung_nhin": [
+    -6000,
+    -6000,
+    54000,
+    13000
+   ]
+  },
+  "MD-TAY": {
+   "loai": "mat-dung",
+   "huong": "TAY",
+   "ten": "MẶT ĐỨNG TRỤC E-A",
+   "goc": [
+    200000,
+    -40000
+   ],
+   "khung_nhin": [
+    -46000,
+    -6000,
+    6000,
+    13000
+   ]
+  },
+  "3D-KHUNG": {
+   "loai": "3d",
+   "ten": "MÔ HÌNH 3D KHUNG THÉP",
+   "goc": [
+    40000,
+    -100000
+   ],
+   "khung_nhin": [
+    -40000,
+    -7000,
+    47000,
+    60000
+   ],
+   "phong_to": 0.75
+  },
+  "3D-NHA": {
+   "loai": "3d",
+   "ten": "PHỐI CẢNH BÓC LỚP MÁI, VÁCH",
+   "goc": [
+    135000,
+    -102000
+   ],
+   "khung_nhin": [
+    -43000,
+    -8000,
+    50000,
+    61000
+   ],
+   "phong_to": 0.72
+  }
+ },
+ "doi": [
+  {
+   "ma": "AI-01",
+   "vai": "cad-khung-nha",
+   "viec": "Trục, cột, tường, cửa",
+   "dot": 1,
+   "giao": [
+    {
+     "hinh": "MB",
+     "lop": [
+      "A-AXIS",
+      "A-COLS",
+      "A-WALL",
+      "A-DOOR",
+      "A-GLAZ"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-02",
+   "vai": "cad-nha-thep",
+   "viec": "Kết cấu mái, khung chính",
+   "dot": 1,
+   "giao": [
+    {
+     "hinh": "KC-MAI",
+     "lop": [
+      "A-AXIS",
+      "S-FRAM",
+      "S-PURL",
+      "S-BRAC",
+      "A-TEXT",
+      "A-DIMS"
+     ]
+    },
+    {
+     "hinh": "MC",
+     "lop": [
+      "A-AXIS",
+      "S-FRAM",
+      "S-PURL",
+      "S-FNDN",
+      "A-SECT",
+      "A-TEXT",
+      "A-DIMS"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-03",
+   "vai": "cad-mat-dung-cat",
+   "viec": "Mặt đứng",
+   "dot": 2,
+   "giao": [
+    {
+     "hinh": "MD-NAM",
+     "lop": [
+      "A-AXIS",
+      "A-ELEV",
+      "A-GLAZ",
+      "A-HATC",
+      "A-TEXT",
+      "A-DIMS"
+     ]
+    },
+    {
+     "hinh": "MD-TAY",
+     "lop": [
+      "A-AXIS",
+      "A-ELEV",
+      "A-GLAZ",
+      "A-HATC",
+      "A-TEXT",
+      "A-DIMS"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-04",
+   "vai": "cad-nha-thep",
+   "viec": "3D khung thép",
+   "dot": 2,
+   "giao": [
+    {
+     "hinh": "3D-KHUNG",
+     "lop": [
+      "A-MODL",
+      "A-TEXT"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-05",
+   "vai": "cad-mo-hinh-3d",
+   "viec": "3D bóc lớp",
+   "dot": 2,
+   "giao": [
+    {
+     "hinh": "3D-NHA",
+     "lop": [
+      "A-MODL",
+      "A-TEXT"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-06",
+   "vai": "cad-ghi-chu",
+   "viec": "Kích thước, tên phòng, mã cửa",
+   "dot": 3,
+   "giao": [
+    {
+     "hinh": "MB",
+     "lop": [
+      "A-TEXT",
+      "A-DIMS"
+     ]
+    }
+   ]
+  }
+ ],
+ "to": [
+  {
+   "so": "KT-01",
+   "ten": "Mặt bằng nền xưởng",
+   "hinh": [
+    "MB"
+   ]
+  },
+  {
+   "so": "KT-02",
+   "ten": "Mặt đứng nhà xưởng",
+   "hinh": [
+    "MD-NAM",
+    "MD-TAY"
+   ]
+  },
+  {
+   "so": "KC-01",
+   "ten": "Mặt bằng kết cấu mái",
+   "hinh": [
+    "KC-MAI"
+   ]
+  },
+  {
+   "so": "KC-02",
+   "ten": "Mặt cắt khung chính",
+   "kho": "A1",
+   "hinh": [
+    "MC"
+   ]
+  },
+  {
+   "so": "3D-01",
+   "ten": "Mô hình 3D khung thép",
+   "hinh": [
+    "3D-KHUNG"
+   ]
+  },
+  {
+   "so": "3D-02",
+   "ten": "Phối cảnh bóc lớp mái, vách",
+   "hinh": [
+    "3D-NHA"
+   ]
+  }
+ ]
+}

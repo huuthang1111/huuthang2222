@@ -1,6 +1,7 @@
 """Bút vẽ của một agent. Script DIR/ve/AI-xx.py nhận sẵn hai biến: b (But) và k (Khung).
 Vẽ sai lớp, sai hình hoặc ra ngoài vùng được giao là báo lỗi ngay, không ghi gì."""
 import json, math, os
+import numpy as np
 from shapely.geometry import LineString, Polygon
 from shapely.ops import unary_union
 from khung import chieu, rong_chu
@@ -202,6 +203,10 @@ class Hinh:
             return
         self._ghi(lop, diem, k="net", p=[self._w(p) for p in diem], kin=bool(kin))
 
+    def ong(self, lop, diem, dn, kin=False):
+        """Tuyến ống, máng, cáp có cỡ ghi kèm ("DN100", "600x300", "2x1,5"): như net(), thêm dữ liệu cho bảng khối lượng."""
+        self._ghi(lop, diem, k="net", p=[self._w(p) for p in diem], kin=bool(kin), dn=str(dn))
+
     def hcn(self, lop, x0, y0, x1, y1):
         self.net(lop, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], kin=True)
 
@@ -341,12 +346,36 @@ class Hinh:
                 self.cung(lop_di, o, R, *((a, m) if (m - a) % 360 < 180 else (m, a)))
 
     def dun(self, diem, z0, z1, rgb="#dfe7ef", lop="A-MODL"):
-        """Khối đùn 3D trong hình loại '3d': đáy là đa giác điểm (x, y) lồi, từ cao z0 đến z1. Tọa độ nhà."""
+        """Khối đùn 3D trong hình loại '3d': đáy là đa giác điểm (x, y) lồi, từ cao z0 đến z1. Tọa độ nhà.
+        z0, z1 là số, hoặc hàm phẳng (x, y) → z cho mặt dốc (kèo, xà gồ, tôn mái, ống theo dốc)."""
         if self.v["loai"] != "3d":
             raise ValueError("dun() chỉ dùng trong hình loại 3d")
-        if z1 <= z0:
-            raise ValueError("z1 phải lớn hơn z0")
-        self._ghi(lop, [], k="dun", p=[[round(x, 1), round(y, 1)] for x, y in diem], z=[z0, z1], rgb=rgb)
+        p = [[round(x, 1), round(y, 1)] for x, y in diem]
+        if not (callable(z0) or callable(z1)):
+            if z1 <= z0:
+                raise ValueError("z1 phải lớn hơn z0")
+            self._ghi(lop, [], k="dun", p=p, z=[z0, z1], rgb=rgb)
+            return
+        zz = [[round(f(x, y) if callable(f) else f, 1) for x, y in p] for f in (z0, z1)]
+        giua = [((a[0] + c[0]) / 2, (a[1] + c[1]) / 2) for i, a in enumerate(p) for c in p[i + 1:]]  # vắt qua nóc: góc bằng nhau mà giữa vồng
+        for f, z in zip((z0, z1), zz):
+            if not phang(p + giua, z + [f(*q) if callable(f) else f for q in giua]):
+                raise ValueError("mặt dốc không phẳng trên đáy này: chia khối tại nóc mái")
+        if any(b <= a for a, b in zip(*zz)):
+            raise ValueError("z1 phải lớn hơn z0 tại mọi đỉnh")
+        self._ghi(lop, [], k="dun", p=p, z=[min(zz[0]), max(zz[1])], zz=zz, rgb=rgb)
+
+    def thanh(self, a, b, rong, cao, rgb="#6fb4ff", lop="A-MODL"):
+        """Thanh 3D từ a đến b (x, y, z là tim): bề rộng ngang `rong`, bề cao `cao`. Cho kèo, xà gồ, giằng, ống, máng.
+        Thanh đứng thì rong × cao là tiết diện."""
+        (x0, y0, zA), (x1, y1, zB) = a, b
+        L = math.hypot(x1 - x0, y1 - y0)
+        if L < 1:
+            return self.hop(x0 - rong / 2, y0 - cao / 2, x0 + rong / 2, y0 + cao / 2, min(zA, zB), max(zA, zB), rgb)
+        ux, uy, r = (x1 - x0) / L, (y1 - y0) / L, rong / 2
+        z = lambda d: lambda x, y: zA + (zB - zA) * ((x - x0) * ux + (y - y0) * uy) / L + d
+        self.dun([(x0 + uy * r, y0 - ux * r), (x1 + uy * r, y1 - ux * r), (x1 - uy * r, y1 + ux * r), (x0 - uy * r, y0 + ux * r)],
+                 z(-cao / 2), z(cao / 2), rgb, lop)
 
     def chieu(self, x, y, z=0):
         """Điểm (x, y, z) của nhà → tọa độ (u, v) của hình 3d, để đặt chữ."""
@@ -354,6 +383,17 @@ class Hinh:
 
     def hop(self, x0, y0, x1, y1, z0, z1, rgb="#dfe7ef"):
         self.dun([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], z0, z1, rgb)
+
+
+def mat_phang(p, z):
+    """(a, b, c) của mặt z = ax + by + c gần nhất qua các đỉnh."""
+    M = np.array([[x, y, 1] for x, y in p], float)
+    return np.linalg.lstsq(M, np.array(z, float), rcond=None)[0]
+
+
+def phang(p, z, sai=2.0):
+    a, b, c = mat_phang(p, z)
+    return all(abs(a * x + b * y + c - t) <= sai for (x, y), t in zip(p, z))
 
 
 def bao_khoi(phan):

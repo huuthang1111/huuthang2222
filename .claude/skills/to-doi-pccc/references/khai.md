@@ -58,6 +58,7 @@ Kết quả tính in ra bằng `print()` để tự soát, và ghi lên bản v�
 - Hình loại `pccc` có `nen`: kiến trúc hiện mờ sẵn, kèm tên phòng. Không vẽ lại kiến trúc.
 - Mỗi mặt bằng: thiết bị, tuyến nối **đủ đến từng thiết bị**, nhãn, chú thích ký hiệu (chỉ ký hiệu đã dùng, kèm số lượng), một bảng kết quả tính hoặc yêu cầu chính, `h.ten_hinh(p, lop="F-TEXT")`.
 - Bong bóng trục của nền chiếm tới khoảng 6200 mm ngoài tường; đặt bảng, chú thích từ y = -7000 trở xuống.
+- Ống, cáp, máng vẽ bằng `h.ong(lớp, [điểm], "DN100")` để có bảng khối lượng; đoạn đổi cỡ thì tách lệnh. Chữ DN vẫn ghi riêng.
 - Chỉ rõ chỗ bất lợi nhất: điểm xa nhất, đường đi tới đó, số mét.
 - Ký hiệu cỡ 1:100. Không ghi hãng, model.
 

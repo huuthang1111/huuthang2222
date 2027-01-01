@@ -6,7 +6,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 from khung import C30, LOP, LOP_VAT, S30, chieu, rong_chu
-from but import KHOI, bao_khoi, xoay
+from but import KHOI, bao_khoi, mat_phang, xoay
 
 
 def doc_phan(k, chi_ai=None):
@@ -83,6 +83,22 @@ def _to_mau(rgb, he_so):
     return "#" + "".join(f"{min(255, int(int(rgb[i:i + 2], 16) * he_so)):02x}" for i in (1, 3, 5))
 
 
+def mat_khoi(o):
+    """((a, b, c) mặt dưới, (a, b, c) mặt trên) của một khối đùn."""
+    return tuple(mat_phang(o["p"], z) for z in o["zz"]) if "zz" in o else tuple((0, 0, z) for z in o["z"])
+
+
+def tren_duoi(giao, m1, m2, sai=3.0):
+    """1: khối 1 nằm dưới khối 2 trên phần đáy chung; -1: nằm trên; 0: không chung đáy hoặc xuyên nhau."""
+    if giao.area < 1:
+        return 0
+    ds = [p for g in getattr(giao, "geoms", [giao]) if g.geom_type == "Polygon" for p in g.exterior.coords]
+    z = lambda m, p: m[0] * p[0] + m[1] * p[1] + m[2]
+    if all(z(m1[1], p) <= z(m2[0], p) + sai for p in ds):
+        return 1
+    return -1 if all(z(m2[1], p) <= z(m1[0], p) + sai for p in ds) else 0
+
+
 def truc_do(k, h, duns):
     """duns: [(ai, op dun)] → [(ai, op mat)] xếp từ xa đến gần, mặt khuất bị che."""
     if not duns:
@@ -98,6 +114,18 @@ def truc_do(k, h, duns):
     def sau(i):  # khối i không thể che khối j nào: xa hơn theo x, theo y, hoặc nằm dưới
         return (B[i, 0] >= B[:, 1] - e) | (B[i, 2] >= B[:, 3] - e) | (B[i, 5] <= B[:, 4] + e)
     F = np.stack([sau(i) for i in range(n)])
+    # khối dốc: hộp bao chồng nhau theo z nên so cao độ thật ở chỗ hai đáy giao nhau
+    doc = [i for i, (_, o) in enumerate(duns) if "zz" in o]
+    if doc:
+        day, mp = [Polygon(o["p"]) for _, o in duns], [mat_khoi(o) for _, o in duns]
+        cay = STRtree(day)
+        for i in doc:
+            for j in cay.query(day[i]):
+                if j == i or ("zz" in duns[j][1] and j < i):
+                    continue
+                s = tren_duoi(day[i].intersection(day[j]), mp[i], mp[j])
+                if s:
+                    F[i, j], F[j, i] = s > 0, s < 0
     chung = np.stack([(U[i, 0] < U[:, 1]) & (U[:, 0] < U[i, 1]) & (U[i, 2] < U[:, 3]) & (U[:, 2] < U[i, 3]) for i in range(n)])
     T = F & ~F.T & chung  # T[i, j]: i phải tô trước j
     np.fill_diagonal(T, False)
@@ -120,14 +148,19 @@ def truc_do(k, h, duns):
                 heapq.heappush(hang, (khoa[j], int(j)))
     # cạnh trên trùng nhau của hai khối đồng phẳng, cùng màu: đường ghép, không kẻ
     canh = {}
-    khoa_canh = lambda o, a, b: (*sorted((tuple(a), tuple(b))), o["z"][1], o["rgb"])
+    def khoa_canh(o, a, b):
+        t = o["zz"][1] if "zz" in o else None
+        z = lambda q: t[o["p"].index(q)] if t else o["z"][1]
+        return (*sorted(((*a, z(a)), (*b, z(b)))), o["rgb"])
     for _, o in duns:
         for a, b in zip(o["p"], o["p"][1:] + o["p"][:1]):
             canh[khoa_canh(o, a, b)] = canh.get(khoa_canh(o, a, b), 0) + 1
     kq = []
     for i in thu_tu:
         ai, o = duns[i]
-        p, (z0, z1) = o["p"], o["z"]
+        p, (z0, z1) = o["p"], o["zz"] if "zz" in o else [[z] * len(o["p"]) for z in o["z"]]
+        z0, z1 = ({tuple(q): z for q, z in zip(p, zs)} for zs in (z0, z1))
+        C = lambda q, z: chieu(q, z[tuple(q)])
         if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(p, p[1:] + p[:1])) < 0:
             p = p[::-1]
         mat = []
@@ -136,8 +169,8 @@ def truc_do(k, h, duns):
             if nx + ny < 0:
                 L = math.hypot(nx, ny) or 1
                 an = [2] if canh[khoa_canh(o, a, b)] > 1 else []
-                mat.append(([chieu(a, z0), chieu(b, z0), chieu(b, z1), chieu(a, z1)], .62 + .24 * max(0, -ny / L), an))
-        mat.append(([chieu(q, z1) for q in p], 1,
+                mat.append(([C(a, z0), C(b, z0), C(b, z1), C(a, z1)], .62 + .24 * max(0, -ny / L), an))
+        mat.append(([C(q, z1) for q in p], 1,
                     [j for j, (a, b) in enumerate(zip(p, p[1:] + p[:1])) if canh[khoa_canh(o, a, b)] > 1]))
         for q, sang, an in mat:
             kq.append((ai, {"an": an, "h": h, "l": o["l"], "k": "mat", "rgb": _to_mau(o["rgb"], sang),
@@ -324,6 +357,8 @@ def dung_dxf(k, phan, hinh=None):
 def dung_3d(k, phan):
     """File 3D riêng: mỗi khối đùn là một MESH đúng tọa độ nhà. None nếu không có khối nào."""
     import ezdxf
+    from ezdxf.math import Vec3
+    from ezdxf.render import MeshBuilder
     from ezdxf.render.forms import extrude
     ds = [(ai, o) for ai, d in phan.items() for o in d["net"] if o["k"] == "dun"]
     if not ds:
@@ -336,7 +371,12 @@ def dung_3d(k, phan):
         ten = f"3D-{o['h']}"
         if ten not in doc.layers:
             doc.layers.add(ten)
-        m = extrude([(x, y, o["z"][0]) for x, y in o["p"]], [(0, 0, 0), (0, 0, o["z"][1] - o["z"][0])], close=True, caps=True)
+        if "zz" in o:
+            m, n = MeshBuilder(), len(o["p"])
+            m.vertices = [Vec3(x, y, z) for zs in o["zz"] for (x, y), z in zip(o["p"], zs)]
+            m.faces = [tuple(range(n))[::-1], tuple(range(n, 2 * n))] + [(i, (i + 1) % n, (i + 1) % n + n, i + n) for i in range(n)]
+        else:
+            m = extrude([(x, y, o["z"][0]) for x, y in o["p"]], [(0, 0, 0), (0, 0, o["z"][1] - o["z"][0])], close=True, caps=True)
         e = m.render_mesh(msp, dxfattribs={"layer": ten, "true_color": int(o["rgb"][1:], 16)})
         e.set_xdata("TO_DOI_VE", [(1000, ai)])
     return doc
@@ -406,7 +446,8 @@ def khoi_sai(ds):
         for j in cay.query(day[i]):
             b = ds[j][1]
             if j > i and min(o["z"][1], b["z"][1]) - max(o["z"][0], b["z"][0]) > 1 and day[i].is_valid and day[j].is_valid \
-                    and day[i].intersection(day[j]).area > 1000:
+                    and day[i].intersection(day[j]).area > 1000 \
+                    and not (("zz" in o or "zz" in b) and tren_duoi(day[i].intersection(day[j]), mat_khoi(o), mat_khoi(b))):
                 kq.append((ai, f"khối tại {tai(o)} xuyên khối tại {tai(b)}"))
     return kq
 

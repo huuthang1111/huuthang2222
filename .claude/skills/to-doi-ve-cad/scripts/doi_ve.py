@@ -7,6 +7,10 @@ Cần: pip install ezdxf shapely matplotlib
   doi_ve.py anh   --goc DIR --ra FILE.png [--hinh MB-T1] [--ai AI-04]   ảnh từ DXF để xem mắt
                                                  --vung X0 Y0 X1 Y1: chỉ một vùng, tọa độ của hình
   doi_ve.py ghep  --goc DIR                      ra/ban-ve.dxf, ra/mo-hinh-3d.dxf, ra/xem.html
+  doi_ve.py to    --goc DIR [--truoc DIR0 ...] [--ra THƯ_MỤC_ẢNH]   đóng tờ có khung tên: ra/ho-so.dxf, ra/ho-so.pdf
+                                                 --truoc: bản vẽ xếp trước trong cùng bộ (kiến trúc, kết cấu)
+  doi_ve.py khoi-luong --goc DIR                 ra/khoi-luong.xlsx từ thiết bị, tuyến ống đã vẽ
+  doi_ve.py thuyet-minh --goc DIR                ra/thuyet-minh.docx từ DIR/thuyet-minh.md, số lấy từ bản khai
   doi_ve.py xem   --goc DIR [--cong 8765]        xem trực tiếp trong khi các agent đang vẽ
 """
 import argparse, http.server, json, os, runpy, sys, traceback
@@ -125,11 +129,12 @@ def main():
     for s in (sys.stdout, sys.stderr):
         s.reconfigure(encoding="utf-8")
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("lenh", choices=["kiem-khung", "ve", "kiem", "anh", "ghep", "xem"])
+    a.add_argument("lenh", choices=["kiem-khung", "ve", "kiem", "anh", "ghep", "xem", "to", "khoi-luong", "thuyet-minh"])
     a.add_argument("ma", nargs="*")
     a.add_argument("--goc", required=True)
     a.add_argument("--ai", action="append")
     a.add_argument("--hinh", action="append")
+    a.add_argument("--truoc", action="append", default=[])
     a.add_argument("--ra")
     a.add_argument("--vung", type=float, nargs=4, metavar=("X0", "Y0", "X1", "Y1"))
     a.add_argument("--rong", type=int, default=2200)
@@ -148,6 +153,27 @@ def main():
     if a.lenh == "xem":
         return phuc_vu(k, a.cong)
     import ghep
+    if a.lenh == "to":
+        import dong_to
+        ks = [(os.path.basename(x.goc), x) for x in [Khung(d) for d in a.truoc] + [k]]
+        kq = dong_to.kiem(ks)
+        phan = [ghep.doc_phan(x) for _, x in ks]
+        for (ten, x), p in zip(ks, phan):
+            thieu = [m for m in x.doi if m not in p]
+            if thieu:
+                kq.append(("LOI", f"{ten}: AI chưa vẽ: {', '.join(thieu)}"))
+        for x in kq:
+            print(" | ".join(x))
+        if any(x[0] == "LOI" for x in kq):
+            sys.exit(1)
+        dong_to.dong([(t, x, p) for (t, x), p in zip(ks, phan)], a.ra)
+        return
+    if a.lenh in ("khoi-luong", "thuyet-minh"):
+        try:
+            import khoi_luong, thuyet_minh
+        except ModuleNotFoundError as e:
+            sys.exit(f"thiếu {e.name}: cần skill to-doi-pccc và pip install openpyxl python-docx")
+        sys.exit((khoi_luong if a.lenh == "khoi-luong" else thuyet_minh).chay(k, ghep.doc_phan(k)))
     for h in a.hinh or []:
         if h not in k.hinh:
             sys.exit(f"không có hình {h}; có: {', '.join(k.hinh)}")

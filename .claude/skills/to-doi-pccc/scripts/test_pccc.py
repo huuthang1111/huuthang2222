@@ -228,6 +228,39 @@ class KiemCheo(unittest.TestCase):
         ds = [x[3] for x in ghep.kiem(k, ghep.doc_phan(k)) if "trong tường" in x[3]]
         self.assertEqual(len(ds), 1)
 
+    def test_khoi_luong_va_thuyet_minh(self):
+        import khoi_luong, thuyet_minh
+        from docx import Document
+        from openpyxl import load_workbook
+        k = self.khung(hong_nuoc={"phai_co": True, **CC})
+        k.d["doi"][0]["giao"][0]["lop"].append("F-PIPE")
+        b = But(k, "AI-01")
+        h = b.hinh("P")
+        h.khoi("F-HYDR", "hong-nuoc", (2000, 1000))
+        h.khoi("F-HYDR", "hong-nuoc", (2000, -2000), chu_thich=True)
+        h.ong("F-PIPE", [(0, 1000), (2000, 1000), (2000, 4000)], "DN50")
+        h.net("F-PIPE", (0, 0), (1000, 0))
+        b.khai("hong-nuoc", [yc()], thong_so={"dem": {"hong-nuoc": 1}, "L_m3h": 12500, "ap": 0.35})
+        b.luu()
+        ph = ghep.doc_phan(k)
+        tb, tuyen, chu_y = khoi_luong.tinh(k, ph)
+        self.assertEqual(tb, {("hong-nuoc", "hong-nuoc"): {"P": 1}})  # ký hiệu chú thích không tính
+        self.assertEqual(tuyen, {("F-PIPE", "DN50"): 5})
+        self.assertEqual(len(chu_y), 1)
+        self.assertEqual(khoi_luong.chay(k, ph), 0)
+        self.assertEqual(load_workbook(os.path.join(k.goc, "ra", "khoi-luong.xlsx")).worksheets[1]["D4"].value, 5)
+        md = os.path.join(k.goc, "thuyet-minh.md")
+        with open(md, "w", encoding="utf-8") as f:
+            f.write("# A\n## B\nLưu lượng {{hong-nuoc.L_m3h}} và {{hong-nuoc.ap}}.\n{{bang:hong-nuoc}}\n{{dem:hong-nuoc}}\n")
+        self.assertFalse(thuyet_minh.chay(k, ph))
+        d = Document(os.path.join(k.goc, "ra", "thuyet-minh.docx"))
+        self.assertIn("Lưu lượng 12.500 và 0,35.", [p.text for p in d.paragraphs])
+        self.assertEqual([len(t.rows) for t in d.tables], [2, 2])
+        with open(md, "a", encoding="utf-8") as f:
+            f.write("Thiếu {{hong-nuoc.khong_co}}\n")
+        self.assertTrue(thuyet_minh.chay(k, ph))
+        self.assertEqual(thuyet_minh.SO_TAY.findall("bể 15,3 m³, QCVN 10:2025 điều 5.1, cao 3 m"), ["15,3 m³", "3 m"])
+
     def test_thieu_he(self):
         loi = self.loi(self.khung(hong_nuoc={"phai_co": True, **CC}))
         self.assertIn("phải có họng nước trong nhà nhưng chưa AI nào khai", loi)

@@ -120,9 +120,9 @@ F_cua = 30 + CUA_W * CUA_H * dp * CUA_W / (2 * (CUA_W - .08))   # N, tay co th�
 DINH_CB = (DAY_CB + CAO_CB) / 1000
 
 # ================= thông gió tự nhiên phòng 106; quãng cách khác
-s1 = next(c for c in k.cua("T1") if c["ma"] == "S1" and 30000 < c["a"][0] < 38000)
+s1 = next(c for c in k.cua("T1") if c["ma"] == "S4" and 30000 < c["a"][0] < 38000)
 L106 = 8.0                                                  # tường ngoài theo tim trục
-can106, co106 = .24 * L106, s1["rong"] / 2000
+can106, co106 = .24 * L106, s1["rong"] / 1000  # S4 mở quay, mở hết rộng
 sau106 = (p106.bounds[3] - p106.bounds[1]) / 1000
 QM = [(12000, 6000), (12000, 14000), (36000, 6000), (36000, 14000)]   # quạt mái, tim
 M3 = [(x + d, y) for x, y in QM for d in (-8000, 0, 8000)]
@@ -219,10 +219,10 @@ h.chu(TX, (25900, 7300), f"hạ tới +{vn(DAY_MAN, 2)}, cuốn dưới sàn t�
 h.chu(TX, (ox, 5000), f"VÙNG KHÓI 1: {vn(A_khu)} m²", 2.8)
 h.chu(TX, (ox, 4500), f"biên khói ≥ +{vn(YS)}; hút {tron(V1 * 3600)} m³/h ở {T_KHOI} °C", 2)
 h.chu(TX, (34000, 19600), "106: THÔNG GIÓ TỰ NHIÊN", 2.2)
-h.chu(TX, (34000, 19200), f"cần cửa mở {vn(can106, 2)} m, hiện {vn(co106)} m: ĐỔI CỬA", 2)
+h.chu(TX, (34000, 19200), f"cần cửa mở {vn(can106, 2)} m, có {vn(co106)} m", 2)
 sx = (s1["a"][0] + s1["b"][0]) / 2
 h.net(TX, (sx, 24150), (sx, 25000), (sx + 700, 25000))
-h.chu(TX, (sx + 800, 25000), "S1 phòng 106: đổi cửa trượt sang mở quay, đủ 3,0 m", 2, "trai")
+h.chu(TX, (sx + 800, 25000), "S4 phòng 106: cửa mở quay, mở hết rộng", 2, "trai")
 KX = [0, 4000, 10500, W1, E1, 37500, 44000, 48000]
 h.kt_ngang(KX, -3100, -2400, lop=KT)
 h.kt_dung([0, 6400, 12500, 20000, 24000], -1900, -700, lop=KT)
@@ -252,7 +252,7 @@ mau = [["Mục", "Cần", "Thiết kế", "Kết luận", "QCVN 06"],
        ["Màn: cao làm việc", f"≥ {vn(TRAN - YS, 2)} m (lớp khói)", f"{vn(TRAN - DAY_MAN, 2)} m", "Đạt", "4.35 c"],
        ["Miệng hút cao hơn cửa gió", "≥ 1,5 m", f"{vn(Z_MIENG - DINH_CB, 2)} m", "Đạt", "D.13 f"],
        ["Áp chênh trên cửa thoát", "≤ 50 Pa", f"{vn(dp)} Pa", "Đạt", "D.12 d"],
-       ["Cửa mở phòng 106", f"≥ {vn(can106, 2)} m", f"{vn(co106)} m", "KHÔNG: sửa KT", "D.2 CT 3"]]
+       ["Cửa mở phòng 106", f"≥ {vn(can106, 2)} m", f"{vn(co106)} m", "đạt" if co106 >= can106 else "KHÔNG: sửa KT", "D.2 CT 3"]]
 h.bang(TB, (12200, y0 + 200), [44, 42, 30, 30, 22], mau, cao=6.5, lop_chu=TX)
 GC = ["1. Nhà cao 9,75 m, không hầm, không thang N2, N3: không cần tăng áp (D.10).",
       "2. Trình tự: hạ màn, mở van tầng cháy, mở cửa chớp, sau đó mới chạy quạt.",
@@ -381,7 +381,7 @@ X2 = 26600
 de(X2, 29300, "3. XÉT TỪNG KHU THEO D.2, D.3")
 XD = [["Khu (cả 3 tầng)", "m²", "Thoát khói", "Lý do"],
       ["101 đến 105, sảnh thông tầng", vn(A_khu), "PHẢI, cơ khí", "D.2 e; D.2 g (phòng đọc ≥ 50 m²)"],
-      ["106 Thảo luận", vn(p106.area / 1e6), "Tự nhiên", "D.2 g, CT 3: phải đổi cửa S1"],
+      ["106 Thảo luận", vn(p106.area / 1e6), "Tự nhiên", "D.2 g, CT 3: cửa S4 mở quay"],
       ["107 Sảnh thang máy", vn(p.phong("T1", "107").area / 1e6), "Không", "D.2 a: nhà ≤ 28 m; LT mở vào vùng đã hút"],
       ["109, 110 WC", "29,4 × 2", "Không", "Không có trong D.2; < 50 m²"],
       ["111, 108 Buồng thang L1", "29,4; 41,0", "Không", "D.2, D.10 không nêu; cửa S2 2,25 m² (3.4.8)"],
@@ -468,7 +468,7 @@ Y = [
     yc("Áp trên cửa thoát nạn", "D.12 d)", "Áp suất dư trên các cửa đóng của lối ra thoát nạn không được vượt quá 50 Pa", "≤ 50 Pa",
        f"{vn(dp)} Pa; lực mở khoảng {vn(F_cua, 0)} N", dp <= 50),
     yc("Phòng 106: chiều rộng cửa mở", "D.2 CHÚ THÍCH 3", "với chiều rộng tối thiểu 0,24 m cho mỗi m chiều dài tường ngoài", f"≥ {vn(can106, 2)} m",
-       f"{vn(co106)} m (S1 trượt, mở nửa); đổi sang mở quay thì 3,0 m", co106 >= can106, sua_kt=True),
+       f"{vn(co106)} m (S4 mở quay, mở hết rộng)", co106 >= can106, sua_kt=True),
     yc("Phòng 106: chiều sâu, cao cửa", "D.2 CHÚ THÍCH 3", "khoảng cách từ tường ngoài này đến tường ngăn bên trong không được lớn hơn 20 m", "≤ 20 m; mép trên ≥ 2,5, dưới ≤ 1,5 m",
        f"{vn(sau106)} m; +{vn((s1['be'] + s1['cao']) / 1000)} và +{vn(s1['be'] / 1000)}", sau106 <= 20 and s1["be"] + s1["cao"] >= 2500 and s1["be"] <= 1500),
     yc("Sảnh thang máy, hành lang", "D.2 a)", "nhà hỗn hợp có chiều cao PCCC lớn hơn 28 m", "Chỉ khi cao > 28 m", "Không làm: nhà cao 9,75 m, không có hành lang khép kín", 9.75 <= 28),
@@ -479,7 +479,7 @@ Y = [
 NGAN = {"Giếng đứng": ("EI 45", "EI 120"), "Cấp bù": ("Bù đủ, ở phần dưới", f"{sum(map(len, CB.values()))} cụm cửa chớp, đủ cho 6 quạt"),
         "Lưu lượng, cháy dưới ô thông tầng": (f"{tron(V2 * 3600)} m³/h", f"{ng(NQ3 * L3)} m³/h"), "Biên dưới lớp khói": ("≥ 2,5 m", "2,5 m (số đưa vào tính)"),
         "Lưu lượng, cháy dưới sàn": (f"{tron(V1 * 3600)} m³/h", f"{ng(NQ * L12)}; T3 {ng(NQ3 * L3)} m³/h"), "Quạt chịu nhiệt": ("450 °C; 105 °C", "600 °C 1 h; 400 °C 1 h"),
-        "Phòng 106: chiều rộng cửa mở": (f"≥ {vn(can106, 2)} m", f"{vn(co106)} m, đổi cửa thì 3,0 m"), "Không hút thủng lớp khói": (f"≤ {vn(h1, 2)}; T3 {vn(h3, 2)} m³/s", f"{vn(q1, 2)}; T3 {vn(q3, 2)} m³/s"),
+        "Phòng 106: chiều rộng cửa mở": (f"≥ {vn(can106, 2)} m", f"{vn(co106)} m"), "Không hút thủng lớp khói": (f"≤ {vn(h1, 2)}; T3 {vn(h3, 2)} m³/s", f"{vn(q1, 2)}; T3 {vn(q3, 2)} m³/s"),
         "Phòng 106: chiều sâu, cao cửa": ("≤ 20 m; trên ≥ 2,5 m", f"{vn(sau106)} m; +2,7 m"), "Sảnh thang máy, hành lang": ("Khi cao > 28 m", "Không làm: cao 9,75 m"),
         "WC": ("Gian ≥ 50 m², đông", "Không làm: 29,4 m²"), "Tăng áp": ("Khi có thang N2, N3, hầm", "Không làm: thang L1"), "Miệng hút": ("≤ 1 000 m²/miệng", f"{vn(A_khu / NM)}; T3 {vn(A_khu / NM3)} m²")}
 de(X3, 22300, "8. YÊU CẦU CHÍNH")
@@ -502,7 +502,6 @@ b.khai("khoi", Y,
            "Công thức lưu lượng: cần bản gốc TCVN 5687 (cháy dưới sàn) và NFPA 92 (cột khói). Lưu lượng, biên khói, số miệng chưa kết luận được cho tới khi đối chiếu.",
            f"Cháy dưới ô thông tầng quyết định cỡ hệ. (a) Giữ ghế, cây, lấy {ng(Q_CHAY)} kW: 4 quạt mái {ng(NQ3 * L3)} m³/h, đang vẽ. (b) Màn ngang E 45 tự đóng kín ô ở sàn tầng 2: "
            f"cụm mái giảm còn khoảng {tron(V1 * RO_RI['mai'] * 3600)} m³/h, nhưng 4.35 c nói màn hạ xuống, cần cơ quan thẩm định đồng ý.",
-           "Phòng 106, cả ba tầng: (a) đổi S1 sang cửa mở quay đủ 3,0 m, rẻ; (b) giữ cửa trượt thì phải thêm miệng hút, van, ống cho phòng. Đang lấy (a).",
            f"Cửa chớp cấp bù thay {vn(CAO_CB / 1000)} m chân vách kính phía Nam: 6 cụm tầng 1, 2 cụm tầng 2, 4 cụm tầng 3 (tầng 2, 3 phải có lan can). "
            "Phương án khác: quạt cấp bù, giữ nguyên vách nhưng thêm quạt, ống và điện.",
            "Hai giếng khói ốp ngoài tường Bắc giữa các cửa sổ: không mất diện tích nhưng đổi mặt đứng. Đưa vào trong thì mất khoảng 1,5 m² mỗi giếng mỗi tầng và phải khoét sàn.",

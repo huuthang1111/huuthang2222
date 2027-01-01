@@ -1,13 +1,13 @@
 ---
 name: to-doi-ve-cad
-description: Điều phối một tổ đội nhiều sub agent cad-* cùng vẽ song song một bộ bản vẽ kiến trúc CAD (mặt bằng, mặt đứng, mặt cắt, chi tiết, bảng cửa, khối 3D), ghép thành file DXF mở được bằng AutoCAD và trang phát lại có con trỏ từng AI đang vẽ. Dùng khi người dùng muốn vẽ mới mặt bằng, bộ bản vẽ từ mô tả hoặc ảnh phác, muốn nhiều AI cùng vẽ, hoặc nhắc "tổ đội vẽ", "vẽ như video". Không dùng để sửa file DWG có sẵn (pccc-ban-ve).
+description: Điều phối một tổ đội nhiều sub agent cad-* cùng vẽ song song một bộ bản vẽ kiến trúc, kết cấu thép CAD (mặt bằng, mặt đứng, mặt cắt, chi tiết, bảng cửa, khối 3D, nhà xưởng khung thép mái dốc), ghép thành file DXF mở được bằng AutoCAD, đóng tờ A1 có khung tên và PDF, kèm trang phát lại có con trỏ từng AI đang vẽ. Dùng khi người dùng muốn vẽ mới mặt bằng, bộ bản vẽ từ mô tả hoặc ảnh phác, muốn nhiều AI cùng vẽ, hoặc nhắc "tổ đội vẽ", "vẽ như video". Không dùng để sửa file DWG có sẵn (pccc-ban-ve).
 ---
 
 # Tổ đội vẽ CAD
 
 Nhiều chương trình không thể cùng ghi một file DWG. Vì vậy: hình học chung chốt trong `khung.json`, mỗi AI giữ riêng lớp và vùng, ghi phần riêng, rồi ghép. Nhờ khung đã chốt, mọi AI chạy **cùng lúc**, không phải chờ nhau.
 
-`QT` = thư mục chứa file này. `DIR` = thư mục bản vẽ. `DV` = `python "QT/scripts/doi_ve.py"`. Cần `pip install ezdxf shapely matplotlib`; Windows đặt `PYTHONUTF8=1`. Không cần AutoCAD để vẽ.
+`QT` = thư mục chứa file này. `DIR` = thư mục bản vẽ. `DV` = `python "QT/scripts/doi_ve.py"`. Cần `pip install ezdxf shapely matplotlib pymupdf`; Windows đặt `PYTHONUTF8=1`. Không cần AutoCAD để vẽ.
 
 | Agent | Vẽ |
 |---|---|
@@ -17,6 +17,8 @@ Nhiều chương trình không thể cùng ghi một file DWG. Vì vậy: hình 
 | `cad-mat-dung-cat` | Mặt đứng, mặt cắt; mỗi hình một AI |
 | `cad-chi-tiet` | Chi tiết phóng to, bảng cửa, khung tên |
 | `cad-mo-hinh-3d` | Khối 3D, phối cảnh trục đo; mỗi hình một AI |
+| `cad-nha-thep` | Nhà thép tiền chế: mặt bằng kết cấu mái, khung, xà gồ, giằng, nút, 3D khung |
+| `cad-dong-to` | Đóng tờ A0 đến A3, khung tên, danh mục, PDF cả bộ; chạy sau khi soát |
 | `cad-soat-ve` | Soát độc lập, không vẽ |
 
 ## Các bước
@@ -26,7 +28,8 @@ Nhiều chương trình không thể cùng ghi một file DWG. Vì vậy: hình 
 4. **Vẽ.** Gọi mọi AI trong `doi` **trong cùng một lượt**, mỗi mã một agent đúng `vai`. Nhiều hơn số agent chạy cùng lúc được thì chia lượt, khung nhà đi trước. AI đã chạy rồi thì gửi tiếp cho chính nó, đừng gọi mới.
 5. **Ghép.** `DV ghep --goc "DIR"`. Còn `LOI` thì giao lại đúng AI đó, kèm nguyên văn dòng lỗi. Đọc mục lệch nhau trong các báo cáo: số nào hai AI hiểu khác nhau thì chốt vào `chung` của khung rồi giao lại AI bị lệch. Mặt cắt và 3D vẽ nội thất theo `ve/` của `cad-noi-that`, nên thường cần một lượt khớp lại sau khi nội thất xong.
 6. **Soát.** `cad-soat-ve` xem DXF đã ghép. Lỗi giao lại cho AI giữ hình và lớp đó, rồi ghép, soát lại. Sau 3 vòng còn lỗi thì trình người dùng.
-7. **Giao.** `ra/ban-ve.dxf`, `ra/mo-hinh-3d.dxf`, `ra/xem.html`. AutoCAD mở DXF rồi `SAVEAS` thành DWG.
+7. **Đóng tờ.** `cad-dong-to` khai `to`, `ho_so` rồi chạy `DV to`. Hỏi người dùng tên chủ đầu tư, địa điểm, đơn vị tư vấn; chưa có thì để trống, không đặt tên giả.
+8. **Giao.** `ra/ho-so.pdf`, `ra/ho-so.dxf`, `ra/ban-ve.dxf`, `ra/mo-hinh-3d.dxf`, `ra/xem.html`. AutoCAD mở DXF rồi `SAVEAS` thành DWG.
 
 ## Lời giao việc
 ```

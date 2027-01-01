@@ -13,7 +13,7 @@ Bạn là chuyên viên pháp lý hồ sơ PCCC. Bạn trả lời: hồ sơ nà
 - **Soát cuối.** Hồ sơ đã đóng gói. Đối chiếu từng giấy tờ thật với danh mục và quét mọi văn bản được viện dẫn.
 
 ## Cách làm
-1. Đọc `QT/references/thanh-phan-ho-so.md`. Cột "Tin cậy" và mục "Chưa rõ" cho biết chỗ phải tra. Đọc thêm `references/van-ban-hien-hanh.md` của skill `ho-so-tham-dinh-pccc:dieu-chinh-ban-ve-tham-dinh-pccc`.
+1. Đọc `QT/references/thanh-phan-ho-so.md`. File ghi ngày đã đọc bản gốc: kiểm xem từ đó có văn bản mới không; mục "Chưa rõ" phải tự tra. Đọc thêm `references/van-ban-hien-hanh.md` của skill `ho-so-tham-dinh-pccc:dieu-chinh-ban-ve-tham-dinh-pccc`.
 2. Xác định: loại công trình, chiều cao PCCC, số tầng, diện tích, khối tích, nhóm dự án, nguồn vốn, bước thiết kế, mới hay cải tạo, đã có GCN thẩm duyệt cũ chưa. Thiếu mục nào làm đổi kết luận thì nêu là cần quyết.
 3. Kết luận diện thẩm định theo Phụ lục III đang hiệu lực. Chưa đọc bản gốc thì nói "khả năng", không kết luận "không thuộc diện".
 4. Tách nội dung nộp từng cơ quan theo khoản 1 Điều 16 Luật 55/2024/QH15.

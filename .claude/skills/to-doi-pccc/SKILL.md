@@ -1,6 +1,6 @@
 ---
 name: to-doi-pccc
-description: Điều phối tổ đội 22 sub agent pccc-ht-* thiết kế song song toàn bộ hệ thống PCCC của nhà dân dụng, nhà xưởng, kho và công trình công nghiệp nặng (lọc hóa dầu, kho xăng dầu, LPG, LNG, nhiệt điện): ngăn cháy, thoát nạn, loa, báo cháy, sprinkler, drencher, phun sương (water spray), bọt (foam), khí, họng nước, mạng vòng, bơm bể, hút khói, tăng áp, cấp bù, điện và liên động, bình, kịch bản cháy, báo khí báo lửa, khu bồn bể, bọc chịu lửa, phòng nổ; rồi 4 agent pccc-td-* thẩm định theo chuyên ngành. Mọi trị số phải trích từ văn bản gốc và được máy đối chiếu. Dùng khi người dùng muốn thiết kế PCCC mới, lập bản vẽ các hệ PCCC, hoặc thẩm định thiết kế PCCC từng hệ. Sửa DWG có sẵn và lập bộ hồ sơ nộp thì dùng quy-trinh-tham-dinh-pccc.
+description: Điều phối tổ đội 22 sub agent pccc-ht-* thiết kế song song toàn bộ hệ thống PCCC của nhà dân dụng, nhà xưởng, kho và công trình công nghiệp nặng (lọc hóa dầu, kho xăng dầu, LPG, LNG, nhiệt điện): ngăn cháy, thoát nạn, loa, báo cháy, sprinkler, drencher, phun sương (water spray), bọt (foam), khí, họng nước, mạng vòng, bơm bể, hút khói, tăng áp, cấp bù, điện và liên động, bình, kịch bản cháy, báo khí báo lửa, khu bồn bể, bọc chịu lửa, phòng nổ; rồi 4 agent pccc-td-* thẩm định theo chuyên ngành; sau cùng dựng 3D, bảng khối lượng, thuyết minh Word và PDF tờ A1 có khung tên. Mọi trị số phải trích từ văn bản gốc và được máy đối chiếu. Dùng khi người dùng muốn thiết kế PCCC mới, lập bản vẽ các hệ PCCC, hoặc thẩm định thiết kế PCCC từng hệ. Sửa DWG có sẵn và lập bộ hồ sơ nộp thì dùng quy-trinh-tham-dinh-pccc.
 ---
 
 # Tổ đội thiết kế và thẩm định PCCC
@@ -29,6 +29,15 @@ Mỗi hệ một kỹ sư, làm cùng lúc trên cùng một nền kiến trúc.
 | A, cùng đợt A ở trên | `pccc-ht-bon-be` · `pccc-ht-phong-no` · `pccc-ht-do-khi-lua` · `pccc-ht-boc-chiu-lua` | `bon-be` · `phong-no` · `do-khi-lua` · `boc-chiu-lua` |
 | B, trước bơm | `pccc-ht-mang-nuoc` | `mang-nuoc`: mạng vòng, trụ, lăng giá, thử hỏng một đoạn |
 
+**Hoàn thiện hồ sơ, sau khi thẩm định xong**
+
+| Agent | Việc |
+|---|---|
+| `pccc-mo-hinh-3d` | Mô hình 3D ống, đầu phun, ống gió, bơm trên nền công trình; chỉ ra chỗ va chạm |
+| `pccc-khoi-luong` | `DV khoi-luong`: bảng thiết bị, chiều dài ống đếm từ bản vẽ |
+| `pccc-thuyet-minh` | Thuyết minh Word, mọi con số lấy từ bản khai |
+| `cad-dong-to` | Tờ A1, khung tên, danh mục, PDF cả bộ kèm kiến trúc |
+
 **Thẩm định, song song sau khi ghép**
 
 | Agent | Phần |
@@ -47,7 +56,8 @@ Mỗi hệ một kỹ sư, làm cùng lúc trên cùng một nền kiến trúc.
 6. **Ghép.** `DV ghep --goc "DIR"`: DXF, trang phát lại, `ra/bang-giai-phap.md`. `LOI` giao lại đúng agent, nguyên văn. `KT` là chỗ kiến trúc không đạt: gom lại trình người dùng, sửa ở bản kiến trúc rồi chạy lại các hệ bị ảnh hưởng.
 7. **Thẩm định.** Các agent `pccc-td-*` liên quan, cùng lượt. Không nói cho họ biết chỗ nào vừa sửa. Lỗi giao agent thiết kế, rồi ghép, thẩm định lại. Sau 3 vòng còn lỗi thì trình người dùng.
 8. **Cần quyết.** Gom `can_quyet` và các mục "chưa đối chiếu bản gốc", hỏi người dùng một lần.
-9. **Giao, hoặc chuyển thành hồ sơ nộp** bằng `quy-trinh-tham-dinh-pccc`.
+9. **Hoàn thiện.** `pccc-mo-hinh-3d`, `pccc-khoi-luong`, `pccc-thuyet-minh` cùng lượt; xong hết mới gọi `cad-dong-to`. `DV to --goc "DIR" --truoc "<bản kiến trúc>"`. Bản vẽ hay bản khai đổi sau bước này thì chạy lại cả bước: ba lệnh `khoi-luong`, `thuyet-minh`, `to` chạy lại nhanh, không cần gọi agent nếu không đổi lời văn hay danh sách tờ.
+10. **Giao:** `ra/ho-so.pdf`, `ra/ho-so.dxf`, `ra/thuyet-minh.docx`, `ra/khoi-luong.xlsx`, `ra/bang-giai-phap.md`. Muốn nộp thì chuyển sang `quy-trinh-tham-dinh-pccc` để soát và qua cổng nộp.
 
 ## Mẫu khung PCCC
 ```json

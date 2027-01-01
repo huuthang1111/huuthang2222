@@ -28,7 +28,7 @@ NHA = {
             {"ma": "AI-03", "vai": "x", "giao": [{"hinh": "MB", "lop": ["A-TEXT", "A-DIMS"]}, {"hinh": "CT", "lop": ["A-TEXT", "A-DIMS"]}]}]}
 
 
-class Thu(unittest.TestCase):
+class Nen(unittest.TestCase):
     def setUp(self):
         self.tam = tempfile.TemporaryDirectory()
         self.addCleanup(self.tam.cleanup)
@@ -47,6 +47,8 @@ class Thu(unittest.TestCase):
             b.luu()
         return [x[3] for x in ghep.kiem(k, ghep.doc_phan(k)) if x[0] == "LOI"]
 
+
+class Thu(Nen):
     def test_khung_dung(self):
         k = self.khung()
         self.assertEqual(k.kiem(), [])
@@ -193,6 +195,93 @@ class Thu(unittest.TestCase):
         self.assertEqual({e.get_xdata("TO_DOI_VE")[0].value for e in doc.modelspace()}, {"AI-01"})
         with open(os.path.join(self.d, "ra", "xem.html"), encoding="utf-8") as f:
             self.assertEqual(f.read().count("</script>"), 1)  # tên công trình chứa </script> không phá trang
+
+
+class MaiDocVaTo(Nen):
+    DOC = {"dang": "doc", "song_song": "x", "noc": 3000, "doc_pt": 10}
+
+    def test_mai_doc(self):
+        k = self.khung(lambda n: n.update(mai=self.DOC))
+        self.assertEqual(k.kiem(), [])
+        self.assertEqual([round(k.z_mai(0, y)) for y in (0, 3000, 6000)], [7200, 7500, 7200])
+        self.assertAlmostEqual(k.cao_noc(), 7500)
+        self.assertFalse(any(s["ma"] == "MÁI" for s in k.mat_cat("x", 4000)["san"]))
+        mot = self.khung(lambda n: n.update(mai={"dang": "doc", "song_song": "x", "doc_pt": 10}))
+        self.assertEqual([round(mot.z_mai(0, y)) for y in (0, 6000)], [7800, 7200])
+        self.assertAlmostEqual(mot.cao_noc(), 7800)
+        self.assertIn("nóc mái", " ".join(self.khung(lambda n: n.update(mai={**self.DOC, "noc": 9000})).kiem()))
+
+    def test_khoi_doc_che_khuat_dung(self):
+        """Kèo dốc nằm dưới tôn, hộp bao chồng nhau: vẫn phải tô kèo trước, và không báo xuyên."""
+        k = self.khung(lambda n: n.update(mai=self.DOC))
+        b = But(k, "AI-01")
+        h = b.hinh("3D")
+        h.dun([(0, 0), (8000, 0), (8000, 3000), (0, 3000)], k.z_mai, lambda x, y: k.z_mai(x, y) + 60, "#0000ff")
+        h.dun([(3900, 0), (4100, 0), (4100, 3000), (3900, 3000)], lambda x, y: k.z_mai(x, y) - 500, k.z_mai, "#ff0000")
+        ds = [("AI-01", o) for o in b.net]
+        self.assertEqual(ghep.khoi_sai(ds), [])
+        mau = [m["rgb"] for _, m in ghep.truc_do(k, "3D", ds)]
+        self.assertTrue(mau[0][1:3] > "00" and mau[-1].endswith("ff"), mau)
+        with self.assertRaises(ValueError):  # qua nóc thì không phẳng
+            h.dun([(0, 0), (8000, 0), (8000, 6000), (0, 6000)], 0, k.z_mai)
+        h.thanh((0, 1000, 7000), (8000, 1000, 7600), 100, 100)  # ống đâm xuyên kèo và tôn
+        self.assertTrue(ghep.khoi_sai([("AI-01", o) for o in b.net]))
+        b.luu()
+        d = ghep.dung_3d(k, ghep.doc_phan(k))
+        self.assertEqual(len(d.modelspace()), 3)
+
+    def test_dong_to(self):
+        import dong_to, pymupdf
+        to = [{"so": "A-01", "ten": "Mặt bằng", "kho": "A3", "hinh": ["MB"]}, {"so": "A-02", "ten": "Chi tiết, 3D", "hinh": ["CT", "3D"]}]
+        k = self.khung(lambda n: n.update(to=to, ho_so={"chu_dau_tu": "Chủ đầu tư thử"}))
+        b = But(k, "AI-03")
+        b.hinh("MB").ten_hinh((4000, -3000))
+        b.luu()
+        ks = [("x", k)]
+        self.assertEqual([x for x in dong_to.kiem(ks) if x[0] == "LOI"], [])
+        r = dong_to.dong([("x", k, ghep.doc_phan(k))])
+        d = pymupdf.open(r)
+        mm = lambda v: round(v * 25.4 / 72)
+        self.assertEqual([(mm(p.rect.width), mm(p.rect.height)) for p in d], [(841, 594), (420, 297), (841, 594)])
+        self.assertTrue(d[1].search_for("MẶT BẰNG") and d[0].search_for("A-02"))
+        self.assertEqual(len(d.get_toc()), 3)
+        x = ezdxf.readfile(os.path.join(self.d, "ra", "ho-so.dxf"))
+        self.assertEqual([l for l in x.layouts.names() if l != "Model"], ["00", "A-01", "A-02"])
+        v = [e for e in x.layouts.get("A-01").query("VIEWPORT") if e.dxf.id != 1][0]
+        self.assertAlmostEqual(v.dxf.view_height / v.dxf.height, 100)  # đúng tỷ lệ 1:100
+
+    def test_to_sai_bi_bat(self):
+        import dong_to
+        for to, chua in (([{"so": "1", "ten": "a", "hinh": ["MB", "CT"]}], "chưa vào tờ nào: 3D"), ([{"so": "1", "ten": "a", "hinh": ["X"]}], "không có hình X"),
+                         ([{"so": "1", "ten": "a", "kho": "A3", "hinh": ["MB", "3D", "CT"]}], "không vừa A3"),
+                         ([{"so": "1", "ten": "a", "hinh": ["MB"]}, {"so": "1", "ten": "b", "hinh": ["CT", "3D"]}], "dùng hai lần")):
+            k = self.khung(lambda n: n.update(to=to))
+            self.assertIn(chua, " ".join(x[1] for x in dong_to.kiem([("x", k)]) if x[0] == "LOI"))
+
+
+class BoAgent(unittest.TestCase):
+    def test_agent_va_loi_nhac_ten(self):
+        """Mọi agent có đủ đầu file; mọi tên agent nhắc trong skill, agent đều tồn tại."""
+        import glob, re
+        goc = os.path.join(DAY, "..", "..", "..")
+        ds = glob.glob(os.path.join(goc, "agents", "*.md"))
+        if not ds:
+            self.skipTest("skill cài riêng, không có thư mục agents")
+        ten, chu = set(), {}
+        for p in ds + glob.glob(os.path.join(goc, "skills", "*", "SKILL.md")):
+            with open(p, encoding="utf-8") as f:
+                chu[p] = f.read()
+        for p in ds:
+            dau = chu[p].split("---")[1]
+            n = re.search(r"^name: (.+)$", dau, re.M)[1]
+            self.assertEqual(n + ".md", os.path.basename(p))
+            self.assertRegex(dau, r"(?m)^description: \".{40,}\"$")
+            self.assertRegex(dau, r'(?m)^tools: \["Read"')
+            ten.add(n)
+        ngoai = {"pccc-autocad-boc-khoi-luong"}  # skill, không phải agent
+        for p, t in chu.items():
+            for n in re.findall(r"`((?:cad|pccc)-[a-z0-9-]+[a-z0-9])`", t):
+                self.assertIn(n, ten | ngoai, os.path.basename(p))
 
 
 if __name__ == "__main__":

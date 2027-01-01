@@ -29,6 +29,10 @@ LOP = {
     "A-TABL": (4, "#35e0e6", 18, "Continuous"),
     "A-MODL": (7, "#dfe7ef", 9, "Continuous"),
     "A-SHET": (7, "#aebccb", 50, "Continuous"),
+    "S-FRAM": (140, "#6fb4ff", 50, "Continuous"),      # cột, kèo thép
+    "S-PURL": (4, "#35e0e6", 18, "Continuous"),      # xà gồ, dầm tường
+    "S-BRAC": (6, "#e07bff", 25, "Continuous"),      # giằng, ty giằng
+    "S-FNDN": (8, "#8fa0b2", 35, "KHUAT"),           # móng, bu lông neo
     "A-NEN": (8, "#4b5866", 9, "Continuous"),        # nền kiến trúc mờ dưới bản vẽ hệ thống
     "F-DETC": (1, "#ff5a5a", 25, "Continuous"),      # thiết bị báo cháy
     "F-WIRE": (1, "#ff8f8f", 13, "KHUAT"),           # dây báo cháy
@@ -201,8 +205,31 @@ class Khung:
 
     # ---- mặt đứng, mặt cắt: u là phương ngang của hình, z là cao độ
     def cao_mai(self):
+        """Cao độ mặt mái bằng; mái dốc: cao độ đỉnh cột (diềm mái)."""
         t = max(self.tang.values(), key=lambda t: t["cot_san"])
         return t["cot_san"] + t["cao"]
+
+    def z_mai(self, x, y):
+        """Cao độ mặt dưới tấm lợp tại (x, y). Mái dốc khai {"dang": "doc", "song_song": "x"|"y", "noc": tọa độ nóc, "doc_pt": 10};
+        bỏ "noc" là dốc một phía, thấp dần về phía tọa độ lớn."""
+        z, m = self.cao_mai(), self.mai
+        if m.get("dang") != "doc":
+            return z
+        i = 1 if m["song_song"] == "x" else 0  # phương ngang nóc
+        b = self.bien()
+        lo, hi, v, s = b[i], b[i + 2], (x, y)[i], m["doc_pt"] / 100
+        if "noc" not in m:
+            return z + (hi - v) * s
+        cao = max(m["noc"] - lo, hi - m["noc"]) * s  # nóc lệch thì diềm phía ngắn cao hơn
+        return z + cao - abs(v - m["noc"]) * s
+
+    def cao_noc(self):
+        """Cao độ điểm cao nhất của mái."""
+        b, m = self.bien(), self.mai
+        if m.get("dang") != "doc":
+            return self.cao_mai()
+        v = m.get("noc", b[1 if m["song_song"] == "x" else 0])
+        return self.z_mai(v, v)
 
     def mat_dung(self, huong):
         """Cửa nhìn thấy trên mặt NAM|BAC|DONG|TAY: [{ma, loai, tang, u0, u1, z0, z1}].
@@ -257,6 +284,8 @@ class Khung:
             for u in khoang(san):
                 them("san", ma, ma, u, z - day, z)
         zm = self.cao_mai()
+        if self.mai.get("dang") == "doc":  # mái dốc không có tấm phẳng: người vẽ lấy k.z_mai()
+            return kq
         mai = nha
         for v in self.mai.get("trong", []):
             mai = mai.difference(Point(v["tam"]).buffer(v["r"], 48) if "tam" in v else Polygon(v["bien"]))
@@ -274,6 +303,13 @@ class Khung:
     def kiem(self):
         """Danh sách lỗi của khung.json. Rỗng thì mới giao việc."""
         loi = []
+        if self.mai.get("dang") == "doc":
+            m = self.mai
+            if m.get("song_song") not in ("x", "y") or not 0 < m.get("doc_pt", 0) < 100:
+                return ["mái dốc cần song_song 'x' hoặc 'y' và doc_pt từ 0 đến 100"]
+            i = 1 if m["song_song"] == "x" else 0
+            if "noc" in m and not self.bien()[i] < m["noc"] < self.bien()[i + 2]:
+                loi.append("nóc mái nằm ngoài nhà")
 
         def thu(f, *a):
             try:

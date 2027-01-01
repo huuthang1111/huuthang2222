@@ -728,5 +728,136 @@
     }
    ]
   }
+ ],
+ "ho_so": {
+  "chu_dau_tu": "",
+  "cong_trinh": "THƯ VIỆN MẪU 3 TẦNG",
+  "dia_diem": "",
+  "hang_muc": "PHÒNG CHÁY VÀ CHỮA CHÁY",
+  "tu_van": "",
+  "giai_doan": "BẢN VẼ MẪU",
+  "ngay": "01/2027",
+  "dong_chu": "BẢN MẪU THỬ CÔNG CỤ, SỐ LIỆU MINH HỌA, KHÔNG DÙNG ĐỂ NỘP"
+ },
+ "to": [
+  {
+   "so": "NC-01",
+   "ten": "Tổng mặt bằng giao thông chữa cháy",
+   "hinh": [
+    "NC-TMB"
+   ]
+  },
+  {
+   "so": "NC-02",
+   "ten": "Mặt bằng ngăn cháy tầng 1",
+   "hinh": [
+    "NC-T1"
+   ]
+  },
+  {
+   "so": "NC-03",
+   "ten": "Giới hạn chịu lửa và khoang cháy",
+   "hinh": [
+    "NC-BANG"
+   ]
+  },
+  {
+   "so": "TN-01",
+   "ten": "Mặt bằng thoát nạn tầng 1",
+   "hinh": [
+    "TN-T1"
+   ]
+  },
+  {
+   "so": "TN-02",
+   "ten": "Tính toán thoát nạn",
+   "hinh": [
+    "TN-BANG"
+   ]
+  },
+  {
+   "so": "BC-01",
+   "ten": "Mặt bằng báo cháy tầng 1",
+   "hinh": [
+    "BC-T1"
+   ]
+  },
+  {
+   "so": "BC-02",
+   "ten": "Sơ đồ nguyên lý báo cháy",
+   "hinh": [
+    "BC-SD"
+   ]
+  },
+  {
+   "so": "HN-01",
+   "ten": "Mặt bằng họng nước chữa cháy tầng 1",
+   "hinh": [
+    "HN-T1"
+   ]
+  },
+  {
+   "so": "HN-02",
+   "ten": "Sơ đồ đứng cấp nước chữa cháy",
+   "hinh": [
+    "HN-SD"
+   ]
+  },
+  {
+   "so": "TB-01",
+   "ten": "Sơ đồ nguyên lý trạm bơm",
+   "hinh": [
+    "TB-SD"
+   ]
+  },
+  {
+   "so": "HK-01",
+   "ten": "Mặt bằng thoát khói tầng 1",
+   "hinh": [
+    "HK-T1"
+   ]
+  },
+  {
+   "so": "HK-02",
+   "ten": "Sơ đồ và tính toán thoát khói",
+   "hinh": [
+    "HK-SD"
+   ]
+  },
+  {
+   "so": "CB-01",
+   "ten": "Mặt bằng cấp không khí bù tầng 1",
+   "hinh": [
+    "CB-T1"
+   ]
+  },
+  {
+   "so": "CB-02",
+   "ten": "Cân bằng khí và mặt cắt cấp bù",
+   "hinh": [
+    "CB-SD"
+   ]
+  },
+  {
+   "so": "DI-01",
+   "ten": "Sơ đồ cấp điện PCCC",
+   "hinh": [
+    "DI-SD"
+   ]
+  },
+  {
+   "so": "DI-02",
+   "ten": "Ma trận liên động",
+   "hinh": [
+    "DI-LD"
+   ]
+  },
+  {
+   "so": "BI-01",
+   "ten": "Mặt bằng bình chữa cháy tầng 1",
+   "hinh": [
+    "BI-T1"
+   ]
+  }
  ]
 }
