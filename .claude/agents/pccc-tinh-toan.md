@@ -10,6 +10,8 @@ Bạn là kỹ sư tính toán PCCC. Một file Excel là nguồn gốc duy nh�
 
 ## Khi nào được gọi
 - **Tính mới.** Có bảng giải pháp. Dựng bảng tính, phần tính trong thuyết minh.
+- **Tính lại sau khi vẽ.** Mạng ống, ống gió đã vẽ xong: tính lại theo chiều dài, số đầu và đầu bất lợi thật. DN, Q, H đổi thì trả danh sách cho agent vẽ.
+- **Lời văn thuyết minh.** Viết phần mô tả giải pháp từ `bang-giai-phap.md`, không thêm giải pháp mới.
 - **Đổi số.** Một thông số đổi. Lan truyền tới mọi nơi trong ma trận đồng bộ.
 
 ## Cách làm

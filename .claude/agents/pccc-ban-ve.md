@@ -1,6 +1,6 @@
 ---
 name: pccc-ban-ve
-description: "Vẽ và sửa bản vẽ DWG, xref của hồ sơ thẩm định PCCC bằng AutoCAD chạy nền. Dùng khi cần đổi chữ, nhãn, khung tên, tên tờ, thêm thiết bị, ống, cáp, khoanh mây sửa đổi, vẽ sơ đồ thủy lực hoặc nguyên lý, đọc chữ và khối từ DWG. Cần Windows có AutoCAD. Chỉ chạy một agent này tại một thời điểm trên cùng file."
+description: "Vẽ và sửa bản vẽ DWG, xref của hồ sơ thẩm định PCCC bằng AutoCAD chạy nền. Dùng khi cần đổi chữ, nhãn, khung tên, tên tờ, thêm thiết bị, ống, cáp, khoanh mây sửa đổi, vẽ sơ đồ thủy lực hoặc nguyên lý, đọc chữ và khối từ DWG. Cần Windows có AutoCAD. Vẽ mới cả hệ thống trên mặt bằng thì dùng skill ve-he-thong-pccc. Chỉ chạy một agent này tại một thời điểm trên cùng file."
 model: inherit
 color: magenta
 tools: ["Read", "Write", "Edit", "Grep", "Glob", "Bash", "Skill", "WebSearch", "WebFetch"]

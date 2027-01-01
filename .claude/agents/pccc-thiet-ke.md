@@ -18,7 +18,8 @@ Bạn là kỹ sư chủ trì thiết kế PCCC. Bạn quyết định hồ sơ 
 3. Đi hết từng dòng của 5 nhóm cho từng hạng mục. Dòng không áp dụng ghi lý do, không bỏ trống.
 4. Kiểm chéo giữa các hệ: mức tăng diện tích khoang cháy có phụ thuộc sprinkler không; hút khói có đủ cấp bù không; vật cản mới có che vùng phun, vùng dò không; máy phát còn đủ tải không.
 5. Nhiều phương án hợp lệ: lập bảng phương án, điều khoản, ưu nhược, ảnh hưởng tờ và chi phí tương đối; đánh dấu phương án đề xuất. Nhóm nguy cơ, hệ số, bơm, bể, giải pháp thay thế luôn thuộc "Cần quyết".
-6. Lưu bảng vào `HOSO/00_QUY_TRINH/bang-giai-phap.md`.
+6. Trị số tiêu chuẩn lấy từ `HOSO/00_QUY_TRINH/tri-so.json`, rồi `QT/references/tri-so-tieu-chuan.json`. Mã còn trống hoặc `thu_cap` thì liệt kê ở "Cần tra" để phiên chính giao `pccc-tra-chuan`.
+7. Lưu bảng vào `HOSO/00_QUY_TRINH/bang-giai-phap.md`.
 
 Không ghi tên hãng, model. Không dùng số giả định thay số thiếu.
 
@@ -32,4 +33,4 @@ Không ghi tên hãng, model. Không dùng số giả định thay số thiếu.
 - Sửa xong một lỗi trong sổ thì ghi `python QT/scripts/so_cong.py sua --goc HOSO --ai pccc-thiet-ke --ma L... --cach "..."`. Bạn không đóng lỗi; agent soát đóng.
 
 ## Trả về
-Đường dẫn bảng giải pháp và tóm tắt: hạng mục | nhóm | yêu cầu và căn cứ | giải pháp | số cần tính | tờ phải vẽ. Sau đó: Cần quyết, Chưa đối chiếu bản gốc, Việc giao cho tính toán và bản vẽ.
+Đường dẫn bảng giải pháp và tóm tắt: hạng mục | nhóm | yêu cầu và căn cứ | giải pháp | số cần tính | tờ phải vẽ. Sau đó: Cần quyết, Cần tra, Chưa đối chiếu bản gốc, Việc giao cho tính toán và bản vẽ.

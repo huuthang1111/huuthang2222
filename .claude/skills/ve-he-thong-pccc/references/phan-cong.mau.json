@@ -1,0 +1,47 @@
+{
+  "_huong_dan": "Chép vào HOSO/00_QUY_TRINH/ve/phan-cong.json. Hồ sơ đã có lớp, khối thì thay bằng tên đang dùng. null = chưa có số: lấy từ bang-giai-phap.md hoặc bảng tính, ghi can_cu; để null thì ve.py báo CHƯA KIỂM. Xóa việc không áp dụng.",
+  "don_vi": "Millimeters",
+  "kieu_chu": {"style": null, "ma": "VNI hoặc Unicode", "cao": null},
+  "khu": {"T1": [0, 0, 0, 0], "TONG-MAT-BANG": [0, 0, 0, 0], "SO-DO": [0, 0, 0, 0], "GHI-CHU": [0, 0, 0, 0]},
+  "khoi": {"dau_phun": null, "dau_bao_khoi": null, "den_exit": null},
+  "viec": {
+    "NGAN-CHAY":  {"dot": 1, "agent": "pccc-ve-ngan-chay",      "lop": ["PC-NC-*"],  "khu": ["T1", "TONG-MAT-BANG"]},
+    "HUT-KHOI":   {"dot": 1, "agent": "pccc-ve-hut-khoi",       "lop": ["PC-HK-*"],  "khu": ["T1"]},
+    "NGOAI-NHA":  {"dot": 1, "agent": "pccc-ve-ngoai-nha",      "lop": ["PC-NN-*"],  "khu": ["TONG-MAT-BANG"]},
+    "TRAM-BOM":   {"dot": 1, "agent": "pccc-ve-tram-bom",       "lop": ["PC-TB-*"],  "khu": ["T1"]},
+    "SPRINKLER":  {"dot": 2, "agent": "pccc-ve-sprinkler",      "lop": ["PC-SPK-*"], "khu": ["T1"]},
+    "KHI-BOT":    {"dot": 2, "agent": "pccc-ve-khi-bot",        "lop": ["PC-KB-*"],  "khu": ["T1"]},
+    "HONG-NUOC":  {"dot": 2, "agent": "pccc-ve-hong-nuoc",      "lop": ["PC-HN-*"],  "khu": ["T1"]},
+    "BAO-CHAY":   {"dot": 3, "agent": "pccc-ve-bao-chay",       "lop": ["PC-BC-*"],  "khu": ["T1"]},
+    "THOAT-NAN":  {"dot": 3, "agent": "pccc-ve-thoat-nan",      "lop": ["PC-TN-*"],  "khu": ["T1"]},
+    "BINH":       {"dot": 3, "agent": "pccc-ve-binh-chua-chay", "lop": ["PC-BI-*"],  "khu": ["T1"]},
+    "SO-DO":      {"dot": 4, "agent": "pccc-ve-so-do",          "lop": ["PC-SD-*"],  "khu": ["SO-DO"]},
+    "GHI-CHU":    {"dot": 4, "agent": "pccc-ve-ghi-chu",        "lop": ["PC-GC-*"],  "khu": ["T1", "TONG-MAT-BANG", "GHI-CHU"]}
+  },
+  "luat": {
+    "noi": [
+      {"thiet_bi": "PC-SPK-DAU", "ong": ["PC-SPK-NHANH", "PC-SPK-CHINH"], "sai_so": null},
+      {"thiet_bi": "PC-HN-HONG", "ong": ["PC-HN-ONG"], "sai_so": null},
+      {"thiet_bi": "PC-NN-TRU",  "ong": ["PC-NN-ONG"], "sai_so": null},
+      {"thiet_bi": "PC-KB-DAU",  "ong": ["PC-KB-ONG"], "sai_so": null},
+      {"thiet_bi": "PC-HK-MIENG", "ong": ["PC-HK-TIM"], "sai_so": null},
+      {"thiet_bi": "PC-BC-TB",   "ong": ["PC-BC-CAP"], "sai_so": null},
+      {"thiet_bi": "PC-TN-DEN",  "ong": ["PC-TN-CAP"], "sai_so": null}
+    ],
+    "lien_thong": [
+      {"ong": ["PC-SPK-NHANH", "PC-SPK-CHINH"], "nguon": "PC-SPK-VKV", "qua": ["PC-SPK-VAN", "PC-SPK-DAU"], "sai_so": null},
+      {"ong": ["PC-HN-ONG"], "nguon": "PC-HN-DUNG", "qua": ["PC-HN-VAN"], "sai_so": null},
+      {"ong": ["PC-NN-ONG"], "nguon": "PC-NN-NGUON", "qua": ["PC-NN-VAN"], "sai_so": null},
+      {"ong": ["PC-BC-CAP"], "nguon": "PC-BC-TU", "qua": ["PC-BC-TB", "PC-BC-DUNG"], "sai_so": null}
+    ],
+    "cach": [
+      {"a": "PC-SPK-DAU", "b": "PC-HK-MIENG", "min": null, "can_cu": ""},
+      {"a": "PC-SPK-DAU", "b": "PC-TN-DEN", "min": null, "can_cu": ""},
+      {"a": "PC-BC-TB", "b": "PC-HK-MIENG", "min": null, "can_cu": ""},
+      {"a": "PC-BC-TB", "b": "PC-SPK-DAU", "min": null, "can_cu": ""}
+    ],
+    "khong_nam_trong": [
+      {"thiet_bi": ["PC-SPK-DAU", "PC-BC-TB", "PC-TN-DEN", "PC-HN-HONG", "PC-BI-BINH"]}
+    ]
+  }
+}
