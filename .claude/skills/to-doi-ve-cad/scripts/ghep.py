@@ -2,7 +2,7 @@
 import heapq, json, math, os
 import numpy as np
 from shapely.affinity import affine_transform
-from shapely.geometry import LineString, Polygon, box
+from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 from khung import C30, LOP, LOP_VAT, S30, chieu, rong_chu
@@ -17,6 +17,51 @@ def doc_phan(k, chi_ai=None):
         if os.path.exists(p) and (not chi_ai or ma in chi_ai):
             with open(p, encoding="utf-8") as f:
                 kq[ma] = json.load(f)
+    return kq
+
+
+# ---------------------------------------------------------------- nền kiến trúc
+BO_NEN = ("A-DIMS", "A-TEXT", "A-PLNT")
+
+
+def phan_nen(k):
+    """Phần vẽ của bản kiến trúc được kế thừa; {} nếu không có."""
+    if not k.nen or not any("nen" in v for v in k.hinh.values()):
+        return {}
+    ph = doc_phan(k.nen)
+    if not ph:
+        raise SystemExit(f"nền {k.nen.goc} chưa có phần vẽ: chạy `doi_ve.py ve --goc` cho bản kiến trúc trước")
+    return ph
+
+
+def net_nen(k, hinh=None):
+    """[("NEN", nét)]: nét kiến trúc chép sang các hình có khóa 'nen', một màu mờ; kèm tên phòng."""
+    kq, goc = [], phan_nen(k)
+    for h, v in k.hinh.items():
+        if "nen" not in v or (hinh and h not in hinh):
+            continue
+        u = k.nen.hinh[v["nen"]]
+        t = v.get("phong_to", 1) / u.get("phong_to", 1)
+        f = lambda p: [round(v["goc"][i] + (p[i] - u["goc"][i]) * t, 2) for i in (0, 1)]
+        for d in goc.values():
+            for o in d["net"]:
+                if o["h"] != v["nen"] or o["l"] in BO_NEN or o["k"] in ("kt", "chu"):
+                    continue
+                m = {**o, "h": h, "l": "A-NEN"}
+                for c in ("p", "c"):
+                    if c in o:
+                        m[c] = f(o[c]) if isinstance(o[c][0], (int, float)) else [f(q) for q in o[c]]
+                for c in ("r", "s"):
+                    if c in o:
+                        m[c] = o[c] * t
+                if o["k"] == "to":
+                    m["rgb"] = "#3a4552"
+                kq.append(("NEN", m))
+        if v.get("tang") and v.get("ten_phong", True):
+            kt = v.get("phong_to", 1)
+            for p in k.phong(v["tang"]):
+                kq.append(("NEN", {"h": h, "l": "A-NEN", "k": "chu", "p": [v["goc"][i] + p["nhan"][i] * kt for i in (0, 1)],
+                                   "t": p["ten"], "cao": 2 * k.ty_le, "can": "giua", "goc": 0}))
     return kq
 
 
@@ -88,8 +133,8 @@ def truc_do(k, h, duns):
 
 
 def quy_doi(k, phan, hinh=None):
-    """[(ai, nét)] của mọi phần, khối 3D đã chiếu thành mặt 2D."""
-    kq, duns = [], {}
+    """[(ai, nét)] của mọi phần, nền trước, khối 3D đã chiếu thành mặt 2D."""
+    kq, duns = net_nen(k, hinh), {}
     for ai, d in phan.items():
         for o in d["net"]:
             if hinh and o["h"] not in hinh:
@@ -170,14 +215,30 @@ def so_hoa(k, o, khoi):
     raise ValueError(f"nét lạ {t}")
 
 
+def do_dac(k):
+    """{tầng: [Polygon]} đồ đạc trên mặt bằng kiến trúc nền, tọa độ nhà: vật cản đường đi."""
+    kq, goc = {}, phan_nen(k)
+    khoi = thu_khoi(goc)
+    for h, v in (k.nen.hinh if k.nen else {}).items():
+        if v["loai"] != "mat-bang" or not v.get("tang"):
+            continue
+        kt, (gx, gy) = v.get("phong_to", 1), v["goc"]
+        for d in goc.values():
+            for o in d["net"]:
+                if o["h"] == h and o["k"] == "khoi" and o["l"] in LOP_VAT:
+                    q = xoay(bao_khoi(khoi[o["ten"]]), o["p"], o["goc"], o["s"])
+                    kq.setdefault(v["tang"], []).append(Polygon([((x - gx) / kt, (y - gy) / kt) for x, y in q]))
+    return kq
+
+
 def kt_so(o):
     i = 0 if o["goc"] == 0 else 1
     return f"{abs(o['b'][i] - o['a'][i]) * o['so']:.0f}"
 
 
-def thu_khoi(phan):
+def thu_khoi(phan, k=None):
     kq = dict(KHOI)
-    for d in phan.values():
+    for d in [*(phan_nen(k).values() if k else ()), *phan.values()]:
         kq.update(d["khoi"])
     return kq
 
@@ -197,7 +258,7 @@ def dung_dxf(k, phan, hinh=None):
     doc.appids.add("TO_DOI_VE")
     for ten, (aci, _, net, kieu) in LOP.items():
         doc.layers.add(ten, color=aci, lineweight=net, linetype=kieu)
-    for ten, q in thu_khoi(phan).items():
+    for ten, q in thu_khoi(phan, k).items():
         b = doc.blocks.new(ten)
         for p in q:
             if p[0] == "n":
@@ -317,6 +378,9 @@ def loi_di(k, tang, vat, rong=800):
     return [(c["ma"], (c["a"][0] + c["b"][0]) / 2, (c["a"][1] + c["b"][1]) / 2) for c in cua if k._o(c, 1).intersection(lon).is_empty]
 
 
+TRAN = ("bc-khoi", "bc-nhiet", "dau-phun", "dau-phun-khi", "mieng-hut", "mieng-cap")  # thiết bị gắn trần
+
+
 def khoi_sai(ds):
     """Khối đùn đáy lõm, hoặc hai khối xuyên nhau: máy xếp che khuất sẽ sai. ds: [(ai, op dun)]."""
     kq, day = [], [Polygon(o["p"]) for _, o in ds]
@@ -336,7 +400,7 @@ def khoi_sai(ds):
 
 def kiem(k, phan):
     """[(mức, ai, hình, nội dung)]. LOI phải sửa; XEM cần người nhìn ảnh quyết."""
-    kq, khoi = [], thu_khoi(phan)
+    kq, khoi = [], thu_khoi(phan, k)
     for ma in k.doi:
         if ma not in phan or not phan[ma]["net"]:
             kq.append(("LOI", ma, "", "chưa có phần vẽ"))
@@ -387,6 +451,8 @@ def kiem(k, phan):
                     if j > i and hop[i].intersection(hop[j]).area > .08 * min(hop[i].area, hop[j].area):
                         kq.append(("LOI", ai, h, f"chữ '{c[5]}' chồng chữ '{chu[j][1][5]}' của {chu[j][0]}"))
             for ai, o, g in vat:
+                if ai == "NEN":
+                    continue
                 for j in cay.query(g):
                     if g.intersection(hop[j]).area > .15 * hop[j].area:
                         kq.append(("XEM", ai, h, f"{ten(o)} nằm dưới chữ '{chu[j][1][5]}' của {chu[j][0]}"))
@@ -400,14 +466,22 @@ def kiem(k, phan):
                 thieu = sorted({x for x in ds if x not in co})
                 if thieu:
                     kq.append((muc, "", h, f"thiếu {n}: {', '.join(thieu)}"))
+        if v["loai"] == "pccc" and tang:
+            tuong = affine_transform(unary_union([k.tuong_lien(tang), *[q for _, q in k.cot()]]), [kt, 0, 0, kt, gx, gy])
+            for ai, o, g in vat:
+                if ai != "NEN" and o["ten"] in TRAN and tuong.contains(Point(o["p"])):
+                    kq.append(("LOI", ai, h, f"{ten(o)} nằm trong tường hoặc cột"))
         if v["loai"] != "khung-ten" and v.get("ten") and v["ten"] not in co:
             kq.append((muc, "", h, f"thiếu tên hình '{v['ten']}'"))
+    if k.d.get("pccc"):
+        import kiem_pccc
+        kq += kiem_pccc.kiem(k, phan)
     return kq
 
 
 # ---------------------------------------------------------------- dữ liệu trình xem
 def du_lieu_xem(k, phan):
-    khoi, lop, ai = thu_khoi(phan), list(LOP), {}
+    khoi, lop, ai = thu_khoi(phan, k), list(LOP), {}
     for ma, o in quy_doi(k, phan):
         ds, to, chu = so_hoa(k, o, khoi)
         q = {"h": o["h"], "l": lop.index(o["l"])}
@@ -423,7 +497,8 @@ def du_lieu_xem(k, phan):
             q["c"] = 1
         ai.setdefault(ma, []).append(q)
     dot = {(ma, g["hinh"]): g.get("dot", a.get("dot", 1)) for ma, a in k.doi.items() for g in a["giao"]}
-    return {"du_an": k.d["du_an"], "mau": [LOP[l][1] for l in lop], "net": [LOP[l][3] != "Continuous" for l in lop],
+    nen = ai.pop("NEN", [])
+    return {"du_an": k.d["du_an"], "nen": nen, "mau": [LOP[l][1] for l in lop], "net": [LOP[l][3] != "Continuous" for l in lop],
             "hinh": {h: {"o": [round(q) for q in k.nhin(h)], "ten": v.get("ten", h)} for h, v in k.hinh.items()},
             "ai": [{"ma": ma, "vai": k.doi[ma]["vai"], "viec": k.doi[ma].get("viec", ""),
                     "dot": {h: d for (m, h), d in dot.items() if m == ma}, "net": ds}

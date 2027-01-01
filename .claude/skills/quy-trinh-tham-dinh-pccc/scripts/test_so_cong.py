@@ -32,6 +32,11 @@ class T(unittest.TestCase):
         a = S.SOAT[0]; self.r("bat-dau", "--ai", a); self.r("xong", "--ai", a, "--pham-vi", "x")
         self.assertEqual(self.r("cong")[0], 1)
 
+    def test_chuyen_nganh_da_bat_dau_thi_phai_xong(self):
+        self.soat(); a = S.CHUYEN_NGANH[1]
+        self.r("bat-dau", "--ai", a); self.assertEqual(self.r("cong")[0], 1)
+        self.r("xong", "--ai", a, "--pham-vi", "nước"); self.assertEqual(self.r("cong")[0], 0)
+
     def test_sua_file_sau_soat(self):
         self.soat(); self.viet("a.txt", "2"); m, o = self.r("cong")
         self.assertEqual(m, 1); self.assertIn("a.txt", o)

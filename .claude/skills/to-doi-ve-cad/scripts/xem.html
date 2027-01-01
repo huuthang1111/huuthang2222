@@ -62,11 +62,12 @@ function hop(q){let a=1/0,b=1/0,c=-1/0,d=-1/0;const n=(x,y)=>{if(x<a)a=x;if(y<b)
 function duong(q){const p=new Path2D();for(const d of q.d||[]){p.moveTo(d[0],d[1]);for(let i=2;i<d.length;i+=2)p.lineTo(d[i],d[i+1])}return p}
 function dung(chiAI){
   AI=D.ai.map((a,i)=>({...a,i,mau:mauAI(i)}));
+  if(D.nen&&D.nen.length)AI.unshift({ma:'',nen:1,net:D.nen,dot:{},mau:'#888'});
   const dot=new Map(),khu=new Map();
   for(const a of AI)for(const q of a.net){
     q.hop=hop(q);q.p=duong(q);
     if(q.f){q.pf=new Path2D();const f=q.f[0];q.pf.moveTo(f[0],f[1]);for(let i=2;i<f.length;i+=2)q.pf.lineTo(f[i],f[i+1]);q.pf.closePath()}
-    if(chiAI&&!chiAI.has(a.ma)){q.t0=q.t1=-1;continue}
+    if(a.nen||chiAI&&!chiAI.has(a.ma)){q.t0=q.t1=-1;continue}
     const dq=a.dot[q.h]??1,k=chiAI||cungLuc?0:dq;
     if(cungLuc&&!chiAI){const o=D.hinh[q.h].o,h=khu.get(dq);khu.set(dq,h?[Math.min(h[0],o[0]),Math.min(h[1],o[1]),Math.max(h[2],o[2]),Math.max(h[3],o[3])]:o)}
     if(!dot.has(k))dot.set(k,new Map());
@@ -90,7 +91,7 @@ function dung(chiAI){
     DOT=ds.map(d=>{const L=D0*Math.sqrt(d.n)/tong,q={t0:u,t1:u+L,h:d.h};u+=L;return q})}
   T=t0+3;
   $("ten").textContent=D.du_an;document.title=D.du_an+" · tổ đội vẽ";
-  $("ds").replaceChildren(...AI.map(a=>{const b=document.createElement("button");b.className="ai";b.type="button";b.style.setProperty("--m",a.mau);
+  $("ds").replaceChildren(...AI.filter(a=>!a.nen).map(a=>{const b=document.createElement("button");b.className="ai";b.type="button";b.style.setProperty("--m",a.mau);
     b.innerHTML="<b></b><span></span><i></i><u></u>";b.children[0].textContent=a.ma;b.children[0].style.background=a.mau;
     b.children[1].textContent=a.viec||a.vai;b.title=a.vai+(a.viec?": "+a.viec:"");b.setAttribute("aria-pressed","false");
     b.onclick=()=>{chon=chon===a.ma?null:a.ma;for(const e of $("ds").children){const c=e===b&&chon;e.classList.toggle("chon",!!c);e.setAttribute("aria-pressed",!!c)}};a.el=b;return b}))}
@@ -119,7 +120,7 @@ function khung(){
   hoTro();g.lineJoin="round";
   const con=[],gt=[];
   for(const a of AI){
-    g.globalAlpha=chon&&chon!==a.ma?.16:1;let xong=0,dau=null,moi=null,gom=null,gl=-1;
+    g.globalAlpha=chon&&chon!==a.ma&&!a.nen?.16:1;let xong=0,dau=null,moi=null,gom=null,gl=-1;
     const xa=()=>{if(gom){net(gl);g.stroke(gom);gom=null}};
     for(const q of a.net){
       if(q.t0<0||t>=q.t1){xong++;moi=q;
@@ -157,7 +158,7 @@ function troChuot(a,x,y,d){
   g.font=`600 11px ${PHONG}`;g.textAlign="left";g.textBaseline="middle";const w=g.measureText(a.ma).width+10;
   g.fillStyle=a.mau;g.beginPath();g.roundRect(x+12,y+13,w,17,3);g.fill();g.fillStyle="#fff";g.fillText(a.ma,x+17,y+22)}
 
-function bang(){let n=0,m=0,dang=0;for(const a of AI){n+=a.xong;m+=a.net.length;if(a.xong<a.net.length&&a.vet)dang++;
+function bang(){let n=0,m=0,dang=0;for(const a of AI){if(a.nen)continue;n+=a.xong;m+=a.net.length;if(a.xong<a.net.length&&a.vet)dang++;
     a.el.style.setProperty("--p",100*a.xong/a.net.length+"%");a.el.children[2].textContent=a.xong+"/"+a.net.length}
   $("tt").textContent=`${dang?dang+" AI đang vẽ · ":""}${n}/${m} nét`;if(document.activeElement!==$("tua"))$("tua").value=1000*t/T}
 let lan=0;

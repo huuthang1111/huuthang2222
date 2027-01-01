@@ -1,0 +1,178 @@
+"""python -m unittest discover -s .claude/skills/to-doi-pccc/scripts"""
+import copy, json, math, os, sys, tempfile, unittest
+
+DAY = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [DAY, os.path.join(DAY, "..", "..", "to-doi-ve-cad", "scripts")]
+from shapely.geometry import Point, box
+import ghep, kiem_pccc, tra
+from but import But
+from khung import Khung
+from test_doi_ve import NHA
+from tinh import Tinh
+
+CC = {"can_cu": "QCVN 10:2025/BCA H.2.9", "trich": "thời gian làm việc của họng nước là 1 h"}
+
+
+def yc(**o):
+    return {"muc": "thời gian", **CC, "yeu_cau": "1 h", "thiet_ke": "1 h", "dat": True, **o}
+
+
+class Tra(unittest.TestCase):
+    def test_so_hieu(self):
+        self.assertEqual([tra.so_hieu(x) for x in ("QCVN 10:2025/BCA, H.2", "TCVN 7568-14:2025", "QCVN-06-2022-BXD-SD1-2023.txt", "TCVN 7336:2021 Bảng 1")],
+                         ["qcvn10", "tcvn756814", "qcvn06", "tcvn7336"])
+
+    def test_trich(self):
+        self.assertTrue(tra.kiem_trich(CC["can_cu"], CC["trich"]))
+        self.assertTrue(tra.kiem_trich("QCVN 10:2025/BCA H.2.9", "chỉ trang bị hệ thống họng nước chữa cháy trong nhà thì thời gian"))  # vắt dòng
+        self.assertIs(tra.kiem_trich(CC["can_cu"], "thời gian làm việc của họng nước là 2 h"), False)
+        self.assertIsNone(tra.kiem_trich("TCVN 9999:2099", "gì cũng được"))
+
+
+class CongCu(unittest.TestCase):
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        with open(os.path.join(t.name, "khung.json"), "w", encoding="utf-8") as f:
+            json.dump(NHA, f)
+        self.p = Tinh(Khung(t.name))
+
+    def test_luoi_va_phu(self):
+        v = box(0, 0, 20000, 10000)
+        ds = self.p.luoi(v, 10.2, 5.1, .5)
+        self.assertEqual(ds, [(5000, 5000), (15000, 5000)])
+        r = self.p.phu(v, ds, 7.2)
+        self.assertEqual((r["ho_pt"], r["xa_nhat_m"]), (0, 7.07))
+        r = self.p.phu(v, ds[:1], 7.2)
+        self.assertGreater(r["ho_pt"], 40)
+        self.assertAlmostEqual(r["xa_nhat_m"], math.dist((5, 5), (20, 10)), places=1)
+        self.assertEqual(self.p.phu(v, [(30000, 0)], 7.2)["ho_pt"], 100)  # đầu ở phòng khác không tính
+
+    def test_duong_di_vong_qua_tuong(self):
+        r = self.p.duong_di("T1", [(1500, -800)])
+        self.assertAlmostEqual(r.dai((1500, 3000)), 3.8, delta=.1)
+        # ngoài nhà phía Bắc, sau tường: chỉ ra được qua cửa D1 rồi vòng quanh nhà
+        self.assertGreater(r.dai((1500, 7000)), 8)
+        m, q = r.xa_nhat(self.p.phong("T1", "101"))
+        self.assertAlmostEqual(m, math.dist((1.5, 0), (7.6, 5.6)) + .8, delta=.5)
+
+    def test_duong_di_vat_can_va_bi_nhot(self):
+        t = Tinh(self.p.k, {"T1": [box(100, 2000, 7000, 2600)]})
+        thang = self.p.duong_di("T1", [(1500, -800)]).dai((1500, 5000))
+        self.assertGreater(t.duong_di("T1", [(1500, -800)]).dai((1500, 5000)), thang + 4)
+        t = Tinh(self.p.k, {"T1": [box(0, 2000, 8000, 2600)]})
+        self.assertEqual(t.duong_di("T1", [(1500, -800)]).xa_nhat(t.phong("T1", "101"))[0], math.inf)
+
+    def test_thuy_luc(self):
+        # Hazen-Williams: 2,5 L/s, DN50, C=120: khoảng 0,0495 m/m
+        self.assertAlmostEqual(self.p.ton_that(2.5, 50, 100), 4.95, delta=.02)
+        r = self.p.mang_cay("B", [("B", "1", 80, 20), ("1", "2", 50, 10), ("1", "3", 50, 30)],
+                            {"1": {"z": 3}, "2": {"z": 3, "K": 80, "Hmin": 5}, "3": {"z": 3, "K": 80, "Hmin": 5}})
+        H = {n: v["H"] for n, v in r["nut"].items()}
+        self.assertAlmostEqual(H["3"], 5, delta=.02)          # nút bất lợi vừa đủ
+        self.assertGreater(H["2"], H["3"])
+        q3 = 80 * math.sqrt(5 / 10.197) / 60
+        self.assertAlmostEqual(r["nut"]["3"]["q"], q3, delta=.005)
+        self.assertAlmostEqual(r["Q_Ls"], sum(v["q"] for v in r["nut"].values()), delta=.005)
+        o = {x["den"]: x for x in r["ong"]}
+        self.assertAlmostEqual(r["H_m"], 3 + H["1"] + o["1"]["h"], delta=.02)  # cân bằng năng lượng
+        with self.assertRaises(ValueError):
+            self.p.mang_cay("B", [("B", "1", 80, 1), ("B", "1", 80, 1)], {})
+
+    def test_dien(self):
+        self.assertAlmostEqual(self.p.ac_quy(.35, 1.2), 12)   # 1,25·(0,35·24 + 2·1,2·0,5)
+        self.assertEqual(self.p.sut_ap(.5, 100, 1.5), (1.5, 6.25))
+
+
+class KiemCheo(unittest.TestCase):
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.d = t.name
+        os.makedirs(os.path.join(self.d, "kt"))
+        with open(os.path.join(self.d, "kt", "khung.json"), "w", encoding="utf-8") as f:
+            json.dump(NHA, f)
+        k = Khung(os.path.join(self.d, "kt"))
+        b = But(k, "AI-01")
+        h = b.hinh("MB")
+        h.da_giac("A-WALL", k.tuong_lien("T1"))
+        b.luu()
+        b = But(k, "AI-02")
+        b.hinh("MB").khoi("A-FURN", "ban-tra", (3000, 4500))
+        b.luu()
+
+    def khung(self, **he):
+        mac_dinh = {h: {"phai_co": False, **CC} for h in kiem_pccc.HE}
+        n = {"ke_thua": "../kt", "du_an": "PCCC", "pccc": {"he": {**mac_dinh, **{a.replace("_", "-"): b for a, b in he.items()}}},
+             "hinh": {"P": {"loai": "pccc", "tang": "T1", "nen": "MB", "ten": "", "goc": [0, 50000], "khung_nhin": [-3000, -4000, 11000, 9000]}},
+             "doi": [{"ma": "AI-01", "vai": "x", "he": ["hong-nuoc"], "giao": [{"hinh": "P", "lop": ["F-HYDR"]}]},
+                     {"ma": "AI-02", "vai": "x", "he": ["bom-be", "dien"], "giao": [{"hinh": "P", "lop": ["F-PUMP"]}]}]}
+        d = os.path.join(self.d, "pc")
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "khung.json"), "w", encoding="utf-8") as f:
+            json.dump(n, f)
+        return Khung(d)
+
+    def loi(self, k, *but):
+        for b in but:
+            b.luu()
+        return " ".join(x[3] for x in kiem_pccc.kiem(k, ghep.doc_phan(k)) if x[0] == "LOI")
+
+    def test_nen_va_do_dac(self):
+        k = self.khung()
+        self.assertEqual(k.kiem(), [])
+        net = ghep.quy_doi(k, {})
+        self.assertTrue(net and all(ai == "NEN" for ai, _ in net))
+        self.assertTrue(all(q[1] > 46000 for _, o in net if o["k"] == "net" for q in o["p"]))  # đã dời theo gốc mới
+        self.assertTrue(ghep.do_dac(k)["T1"][0].contains(Point(3000, 4500)))
+        self.assertEqual(len(ghep.dung_dxf(k, {}).audit().errors), 0)
+
+    def test_dau_trong_tuong(self):
+        k = self.khung()
+        k.d["doi"][0]["giao"][0]["lop"].append("F-DETC")
+        b = But(k, "AI-01")
+        h = b.hinh("P")
+        h.khoi("F-DETC", "bc-khoi", (0, 3000))
+        h.khoi("F-DETC", "bc-khoi", (2000, 3000))
+        b.luu()
+        ds = [x[3] for x in ghep.kiem(k, ghep.doc_phan(k)) if "trong tường" in x[3]]
+        self.assertEqual(len(ds), 1)
+
+    def test_thieu_he(self):
+        loi = self.loi(self.khung(hong_nuoc={"phai_co": True, **CC}))
+        self.assertIn("phải có họng nước trong nhà nhưng chưa AI nào khai", loi)
+        k = self.khung()
+        del k.d["pccc"]["he"]["khoi"]
+        self.assertIn("chưa xác định có phải trang bị hút khói", self.loi(k))
+
+    def test_khai_dung_thi_sach(self):
+        k = self.khung(hong_nuoc={"phai_co": True, **CC}, bom_be={"phai_co": True, **CC}, dien={"phai_co": True, **CC})
+        a, b = But(k, "AI-01"), But(k, "AI-02")
+        a.hinh("P").khoi("F-HYDR", "hong-nuoc", (2000, 300))
+        a.khai("hong-nuoc", [yc()], {"dem": {"hong-nuoc": 1}},
+               {"bom-be": {"Q_Ls": 2.5, "H_m": 30, "t_ph": 60}, "lien_dong": [["nút ấn", "bơm chữa cháy"]]})
+        b.khai("bom-be", [yc()], {"Q_Ls": 2.5, "H_m": 35, "V_m3": 9}, {"dien": {"P_kW": 5.5}})
+        b.khai("dien", [yc()], {"P_kW": 5.5, "lien_dong": [["nút ấn", "bơm chữa cháy"]]})
+        self.assertEqual(self.loi(k, a, b), "")
+        self.assertIn("| khớp bản gốc |", kiem_pccc.bang(k, ghep.doc_phan(k)))
+
+    def test_khai_sai_bi_bat(self):
+        k = self.khung(hong_nuoc={"phai_co": True, **CC}, bom_be={"phai_co": True, **CC}, dien={"phai_co": True, **CC})
+        a, b = But(k, "AI-01"), But(k, "AI-02")
+        a.khai("hong-nuoc", [yc(trich="họng nước chạy 5 h"), yc(dat=False), yc(can_cu="")], {"dem": {"hong-nuoc": 3}},
+               {"bom-be": {"Q_Ls": 5, "H_m": 40, "t_ph": 60}, "lien_dong": [["nút ấn", "bơm chữa cháy"], ["ma", "quỷ"]]})
+        b.khai("bom-be", [yc()], {"Q_Ls": 2.5, "H_m": 35, "V_m3": 9}, {"dien": {"P_kW": 5.5}})
+        b.khai("dien", [yc()], {"P_kW": 3, "lien_dong": []})
+        loi = self.loi(k, a, b)
+        for chua in ("câu trích không có trong", "không đạt", "thiếu căn cứ", "khai 3 'hong-nuoc', trên bản vẽ có 0", "bơm Q_Ls = 2.5", "bơm H_m = 35",
+                     "các hệ cần 18.0 m³", "cần 5.5 kW", "thiếu nút ấn → bơm chữa cháy", "không đúng từ vựng"):
+            self.assertIn(chua, loi)
+
+    def test_chua_co_van_ban_thi_chi_nhac(self):
+        k = self.khung(hong_nuoc={"phai_co": True, "can_cu": "TCVN 9999:2099", "trich": "x"})
+        kq = [x for x in kiem_pccc.kiem(k, {}) if "chưa đối chiếu" in x[3]]
+        self.assertEqual([x[0] for x in kq], ["XEM"])
+
+
+if __name__ == "__main__":
+    unittest.main()

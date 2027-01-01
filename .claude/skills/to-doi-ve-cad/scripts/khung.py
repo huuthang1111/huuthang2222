@@ -29,6 +29,24 @@ LOP = {
     "A-TABL": (4, "#35e0e6", 18, "Continuous"),
     "A-MODL": (7, "#dfe7ef", 9, "Continuous"),
     "A-SHET": (7, "#aebccb", 50, "Continuous"),
+    "A-NEN": (8, "#4b5866", 9, "Continuous"),        # nền kiến trúc mờ dưới bản vẽ hệ thống
+    "F-DETC": (1, "#ff5a5a", 25, "Continuous"),      # thiết bị báo cháy
+    "F-WIRE": (1, "#ff8f8f", 13, "KHUAT"),           # dây báo cháy
+    "F-SPRK": (5, "#5aa9ff", 25, "Continuous"),      # đầu phun
+    "F-PIPE": (5, "#3d8bff", 50, "Continuous"),      # ống nước chữa cháy
+    "F-HYDR": (1, "#ff4d6d", 35, "Continuous"),      # họng, trụ, họng tiếp nước
+    "F-PUMP": (4, "#35e0e6", 35, "Continuous"),      # trạm bơm, bể, van
+    "F-GASS": (30, "#ff9a3c", 35, "Continuous"),     # khí, bọt, sol-khí
+    "F-EXTG": (1, "#ff3b3b", 25, "Continuous"),      # bình, phương tiện ban đầu
+    "F-SMOK": (6, "#e07bff", 35, "Continuous"),      # hút khói, tăng áp
+    "F-EGRS": (3, "#3be07f", 25, "Continuous"),      # đèn chỉ dẫn, chiếu sáng sự cố, loa
+    "F-PATH": (3, "#7dffb0", 35, "KHUAT"),           # đường thoát nạn
+    "F-COMP": (1, "#ff3b3b", 70, "Continuous"),      # bộ phận ngăn cháy
+    "F-ELEC": (2, "#ffd21f", 25, "Continuous"),      # điện cho PCCC
+    "F-ZONE": (8, "#7c8da0", 9, "KHUAT"),            # vùng, bán kính bảo vệ
+    "F-TEXT": (7, "#f4f7fa", 18, "Continuous"),
+    "F-DIMS": (9, "#b9c4d0", 13, "Continuous"),
+    "F-TABL": (4, "#35e0e6", 18, "Continuous"),
 }
 LOP_VAT = {"A-FURN", "A-PLNT", "A-SANR"}  # vật đặt trên sàn: kiểm va chạm
 
@@ -57,7 +75,12 @@ class Khung:
     def __init__(self, goc):
         self.goc = os.path.abspath(goc)
         with open(os.path.join(self.goc, "khung.json"), encoding="utf-8") as f:
-            d = self.d = json.load(f)
+            d = json.load(f)
+        self.nen = None  # khung của bản kiến trúc làm nền
+        if "ke_thua" in d:  # đường dẫn tới thư mục bản vẽ kiến trúc: lấy mọi khóa chưa khai
+            self.nen = Khung(os.path.join(self.goc, d["ke_thua"]))
+            d = {**self.nen.d, **d}
+        self.d = d
         self.ty_le = d.get("ty_le", 100)
         self.truc_x = [(str(a), float(b)) for a, b in d["truc"]["x"]]
         self.truc_y = [(str(a), float(b)) for a, b in d["truc"]["y"]]
@@ -277,6 +300,9 @@ class Khung:
                     vuong = [self.tuong_lien(ma), *[q for _, q in self.cot()], *[Polygon(v["bien"]) for v in t.get("co_dinh", [])]]
                     if p["o_nhan"].intersection(unary_union(vuong)).area > 100:
                         loi.append(f"{ma}: nhãn phòng {p['ma']} đè tường, cột hoặc vật cố định, dời 'nhan'")
+        for h, v in self.hinh.items():
+            if "nen" in v and (not self.nen or v["nen"] not in self.nen.hinh):
+                loi.append(f"hình {h}: không có nền {v['nen']} trong bản kế thừa")
         ho = [(h, box(*self.nhin(h))) for h in self.hinh]
         for i, (h, p) in enumerate(ho):
             for h2, p2 in ho[i + 1:]:

@@ -3,3 +3,5 @@ __pycache__/
 vi-du/*/phan/
 vi-du/*/ra/
 vi-du/*/khung.png
+.claude/skills/to-doi-pccc/van-ban/rieng/*
+!.claude/skills/to-doi-pccc/van-ban/rieng/.gitkeep

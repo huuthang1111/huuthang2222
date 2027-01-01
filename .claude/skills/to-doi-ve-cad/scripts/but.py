@@ -56,6 +56,55 @@ KHOI = {
 }
 
 
+def _o(r, them=()):
+    return [_hcn(-r, -r, r, r), *them]
+
+
+def _n(*d, kin=False):
+    return ("n", list(d), kin)
+
+
+# Ký hiệu PCCC, cỡ cho bản 1:100 (5 mm trên giấy). Hình tỷ lệ khác thì dùng ty_le=.
+KHOI.update({
+    "bc-khoi": _o(250, [_n((-150, -150), (-60, 90), (60, -90), (150, 150))]),
+    "bc-nhiet": _o(250, [_n((-130, 130), (130, 130)), _n((0, 130), (0, -150))]),
+    "bc-tia": _o(250, [_n((-170, 0), (170, 0)), _n((70, 80), (170, 0), (70, -80))]),
+    "bc-nut": _o(250, [("c", (0, 0), 130), ("c", (0, 0), 50)]),
+    "bc-chuong": [("c", (0, 0), 250), _n((-170, -60), (170, -60)), _n((-120, -60), (-90, 110), (90, 110), (120, -60))],
+    "bc-den": [("c", (0, 0), 250), _n((-177, -177), (177, 177)), _n((-177, 177), (177, -177))],
+    "bc-modun": [_hcn(-250, -150, 250, 150), _n((-250, -150), (250, 150))],
+    "bc-tu": [_hcn(-500, -250, 500, 250), _n((-500, -250), (500, 250)), _hcn(-400, -150, 400, 150)],
+    "loa": [_hcn(-250, -120, -60, 120), _n((-60, -120), (200, -250), (200, 250), (-60, 120))],
+    "dau-phun": [("c", (0, 0), 150), _n((-230, 0), (230, 0)), _n((0, -230), (0, 230))],
+    "dau-phun-tuong": [("c", (0, 0), 150), _n((-230, 0), (230, 0)), _n((-120, -260), (0, -150), (120, -260))],
+    "hong-nuoc": [_hcn(-350, -125, 350, 125), _n((-350, -125), (350, 125)), _n((-350, 125), (350, -125))],
+    "tru-nuoc": [("c", (0, 0), 300), _n((0, 300), (-260, -150), (260, -150), kin=True)],
+    "hong-tiep": [_hcn(-350, -150, 350, 150), ("c", (-170, 0), 110), ("c", (170, 0), 110)],
+    "bom": [("c", (0, 0), 300), _n((-210, 210), (300, 0), (-210, -210))],
+    "van-chan": [_n((-200, -120), (200, 120), (200, -120), (-200, 120), kin=True)],
+    "van-1-chieu": [_n((-200, -120), (200, 120), (200, -120), (-200, 120), kin=True), _n((-200, 190), (200, 190), (120, 240))],
+    "van-dien": [_n((-200, -120), (200, 120), (200, -120), (-200, 120), kin=True), _n((0, 0), (0, 200)), _hcn(-90, 200, 90, 330)],
+    "cong-tac-dong": [("c", (0, 0), 180), _n((-90, 60), (90, 60)), _n((0, 60), (0, -90))],
+    "ap-ke": [("c", (0, 120), 120), _n((0, 0), (0, -120)), _n((0, 120), (70, 190))],
+    "binh-bot": [_n((-200, -170), (200, -170), (0, 210), kin=True)],
+    "binh-khi": [_n((-200, -170), (200, -170), (0, 210), kin=True), _n((-95, 20), (95, 20))],
+    "binh-xe": [_n((-250, -170), (250, -170), (0, 250), kin=True), ("c", (-120, -260), 80), ("c", (120, -260), 80)],
+    "dung-cu": [_hcn(-250, -200, 250, 200), _n((-150, -110), (150, 110)), _n((40, 130), (170, 60))],
+    "mat-na": [("c", (0, 0), 220), ("c", (-80, 40), 50), ("c", (80, 40), 50), _n((-70, -90), (70, -90))],
+    "den-exit": [_hcn(-350, -130, 350, 130), _n((-230, 0), (230, 0)), _n((120, 70), (230, 0), (120, -70))],
+    "den-su-co": [_hcn(-250, -90, 250, 90), ("c", (-130, 0), 70), ("c", (130, 0), 70)],
+    "mui-ten": [_n((-400, 0), (400, 0)), _n((220, 110), (400, 0), (220, -110))],
+    "mieng-hut": _o(250, [_n((-250, -250), (250, 250)), _n((-250, 250), (250, -250))]),
+    "mieng-cap": _o(250, [_n((-250, -250), (250, 250))]),
+    "quat": [("c", (0, 0), 350), _n((0, 0), (160, 280)), _n((0, 0), (160, -280)), _n((0, 0), (-330, 0))],
+    "van-ngan-chay": [_hcn(-250, -150, 250, 150), _n((-250, 0), (250, 0)), ("c", (0, 0), 90)],
+    "cum-binh-khi": [_hcn(-450, -200, 450, 200), ("c", (-270, 0), 130), ("c", (0, 0), 130), ("c", (270, 0), 130)],
+    "dau-phun-khi": [("c", (0, 0), 150), _n((-150, 0), (0, 150), (150, 0), (0, -150), kin=True)],
+    "tu-dien": [_hcn(-400, -200, 400, 200), _n((60, 150), (-60, 10), (60, 10), (-60, -150))],
+    "may-phat": [_hcn(-500, -300, 500, 300), ("c", (0, 0), 200), _n((-110, 0), (-50, 80), (50, -80), (110, 0))],
+})
+
+
 def _tim(k, h):
     v = k.hinh[h]
     return v["goc"][0], v["goc"][1], v.get("phong_to", 1)
@@ -66,7 +115,7 @@ class But:
     def __init__(self, k, ma):
         if ma not in k.doi:
             raise SystemExit(f"khung.json không có {ma} trong 'doi'")
-        self.k, self.ma, self.viec, self.net, self.khoi_moi = k, ma, k.doi[ma], [], {}
+        self.k, self.ma, self.viec, self.net, self.khoi_moi, self.ho_so = k, ma, k.doi[ma], [], {}, []
 
     def hinh(self, ma):
         return Hinh(self, ma)
@@ -77,12 +126,18 @@ class But:
             raise ValueError(f"khối {ten} đã có sẵn")
         self.khoi_moi[f"{self.ma}-{ten}"] = [list(p) for p in phan]
 
+    def khai(self, he, yeu_cau, thong_so=None, giao=None, can_quyet=None):
+        """Khai một hệ thống PCCC để máy kiểm chéo với các hệ khác. Xem to-doi-pccc/references/khai.md."""
+        if any(x["he"] == he for x in self.ho_so):
+            raise ValueError(f"hệ {he} đã khai")
+        self.ho_so.append({"he": he, "yeu_cau": list(yeu_cau), "thong_so": thong_so or {}, "giao": giao or {}, "can_quyet": can_quyet or []})
+
     def luu(self):
         d = os.path.join(self.k.goc, "phan")
         os.makedirs(d, exist_ok=True)
         p = os.path.join(d, self.ma + ".json")
         with open(p + ".tam", "w", encoding="utf-8") as f:
-            json.dump({"ai": self.ma, "khoi": self.khoi_moi, "net": self.net}, f, ensure_ascii=False)
+            json.dump({"ai": self.ma, "khoi": self.khoi_moi, "net": self.net, "khai": self.ho_so}, f, ensure_ascii=False)
         os.replace(p + ".tam", p)
         return p
 

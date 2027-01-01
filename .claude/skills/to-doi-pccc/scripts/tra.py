@@ -1,0 +1,118 @@
+"""Tra văn bản gốc trong van-ban/. Chỉ dùng thư viện chuẩn; tệp PDF cần lệnh pdftotext.
+
+  tra.py                                 liệt kê văn bản đang có
+  tra.py "họng nước" "thời gian" --vb 10  dòng có ĐỦ các từ (không phân biệt hoa thường), kèm ngữ cảnh
+  tra.py --dieu H.2.9 --vb 10             toàn văn một điều
+  tra.py --bang H.5 --vb 10               một bảng, đến bảng kế tiếp
+"""
+import argparse, functools, glob, os, re, subprocess, sys, unicodedata
+
+KHO = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "van-ban")
+
+
+def so_hieu(t):
+    """'QCVN 10:2025/BCA' → 'qcvn10'; 'TCVN 7568-14:2025' → 'tcvn756814'."""
+    m = re.search(r"(QCVN|TCVN|NFPA|NĐ|TT)[\s-]*(\d+)(?:-(\d{1,2})(?=\D|$))?", unicodedata.normalize("NFC", t), re.I)
+    return "".join(x for x in m.groups() if x).lower() if m else ""
+
+
+def gon(t):
+    return re.sub(r"[^\w%,.]+", " ", unicodedata.normalize("NFC", t)).lower().strip()
+
+
+@functools.lru_cache(None)
+def doc(p):
+    if p.lower().endswith(".pdf"):
+        r = subprocess.run(["pdftotext", "-layout", p, "-"], capture_output=True)
+        if r.returncode:
+            raise SystemExit(f"không đọc được {p}: cần pdftotext (poppler)")
+        return unicodedata.normalize("NFC", r.stdout.decode("utf-8", "replace"))
+    with open(p, encoding="utf-8") as f:
+        return unicodedata.normalize("NFC", f.read())
+
+
+def kho():
+    """{số hiệu: đường dẫn}"""
+    kq = {}
+    for p in sorted(glob.glob(os.path.join(KHO, "*.txt")) + glob.glob(os.path.join(KHO, "rieng", "*.*"))):
+        h = so_hieu(os.path.basename(p))
+        if h and p.lower().endswith((".txt", ".pdf")):
+            kq.setdefault(h, p)
+    return kq
+
+
+@functools.lru_cache(None)
+def _phang(p):
+    # bỏ số trang và tiêu đề chạy giữa trang để câu vắt qua trang vẫn tìm được
+    t = re.sub(r"\f", "\n", doc(p))
+    t = re.sub(r"(?m)^\s*(\d{1,3}|Q?CVN \d+:\d+/\w+|T?CVN \d+-\d+:\d+)\s*$", "", t)
+    return gon(t)
+
+
+def kiem_trich(can_cu, trich):
+    """True: trích có trong văn bản; False: văn bản có mà không thấy câu trích; None: kho chưa có văn bản này."""
+    p = kho().get(so_hieu(can_cu))
+    return None if not p else gon(trich) in _phang(p)
+
+
+def main():
+    for s in (sys.stdout, sys.stderr):
+        s.reconfigure(encoding="utf-8")
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument("tu", nargs="*")
+    a.add_argument("--vb", help="một phần số hiệu, vd 10, 06, 7568")
+    a.add_argument("--dieu")
+    a.add_argument("--bang")
+    a.add_argument("--dong", type=int, default=2, help="số dòng ngữ cảnh")
+    a = a.parse_args()
+    ds = {h: p for h, p in kho().items() if not a.vb or a.vb.lower().replace("-", "") in h}
+    if not ds:
+        sys.exit(f"kho không có văn bản khớp '{a.vb}'; đang có: {', '.join(kho())}")
+    if not (a.tu or a.dieu or a.bang):
+        for h, p in ds.items():
+            print(h, os.path.relpath(p, KHO))
+        return
+    thay = 0
+    for h, p in ds.items():
+        trang, ds_dong = 1, []
+        for d in doc(p).split("\n"):
+            trang += d.count("\f")
+            ds_dong.append((trang, d.replace("\f", "").rstrip()))
+        if a.dieu or a.bang:
+            if a.dieu:
+                dau = re.compile(rf"^\s*{re.escape(a.dieu)}[.\s]")
+                # hết điều: gặp số hiệu điều khác không phải điều con
+                het = re.compile(rf"^\s*(?!{re.escape(a.dieu)}\.)(([A-Z]\.)?\d+(\.\d+)+\.?\s|PHỤ LỤC|Phụ lục [A-Z]\s*$)")
+            else:
+                ten = r"[a-z]?\.?\s*\d{0,3}\s*([–−-]|\((tiếp|kết))"  # có thể kèm số chú thích chân trang
+                dau = re.compile(rf"^\s*Bảng {re.escape(a.bang)}{ten}|^\s*Bảng {re.escape(a.bang)}\.? [A-ZĐ]")
+                het = re.compile(rf"^\s*(Bảng (?!{re.escape(a.bang)}\b)[A-Z]?\.?\d+{ten}|([A-Z]\.)\d+(\.\d+)+\s|PHỤ LỤC)")
+            i = 0
+            while i < len(ds_dong):
+                if dau.match(ds_dong[i][1]):
+                    j = i + 1
+                    while j < len(ds_dong) and not het.match(ds_dong[j][1]):
+                        j += 1
+                    print(f"== {h} trang {ds_dong[i][0]}")
+                    print("\n".join(d for _, d in ds_dong[i:j]))
+                    thay += 1
+                    i = j
+                else:
+                    i += 1
+            continue
+        can, truoc = [gon(t) for t in a.tu], -99
+        for i in range(len(ds_dong)):
+            # một câu thường vắt qua hai dòng
+            doan = gon(" ".join(d for _, d in ds_dong[i:i + 2]))
+            if i - truoc > a.dong and all(c in doan for c in can):
+                truoc, thay = i, thay + 1
+                print(f"== {h} trang {ds_dong[i][0]}")
+                print("\n".join(d for _, d in ds_dong[max(0, i - a.dong):i + 2 + a.dong]))
+                if thay >= 40:
+                    sys.exit("... còn nữa, thêm từ để lọc")
+    if not thay:
+        sys.exit("không thấy")
+
+
+if __name__ == "__main__":
+    main()

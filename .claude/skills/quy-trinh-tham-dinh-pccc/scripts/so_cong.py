@@ -21,6 +21,7 @@ CHAN, SUA, HOI chưa đóng thì cổng không mở.
 import argparse, contextlib, datetime, hashlib, json, os, sys, time
 
 SOAT = ("pccc-phap-ly", "pccc-soat-loi", "pccc-tham-dinh-vien")
+CHUYEN_NGANH = ("pccc-td-kien-truc", "pccc-td-nuoc", "pccc-td-dien-khoi")  # không bắt buộc, nhưng đã bắt đầu thì phải xong
 MUC = ("CHAN", "SUA", "HOI", "GOIY")  # nặng đến nhẹ
 CHUA_XONG = ("mở", "đã sửa")
 THU_MUC = "00_QUY_TRINH"
@@ -105,8 +106,8 @@ def them(so, ai, muc, vi_tri, noi_dung, can_cu=""):
 
 
 def phai_la_soat(ai):
-    if ai not in SOAT:
-        sys.exit(f"{ai} không phải agent soát ({', '.join(SOAT)})")
+    if ai not in SOAT + CHUYEN_NGANH:
+        sys.exit(f"{ai} không phải agent soát ({', '.join(SOAT + CHUYEN_NGANH)})")
 
 
 def buoc(x, tt, ai, cach):
@@ -119,7 +120,7 @@ def ly_do_chan(so, vt):
          for x in so["loi"] if x["muc"] != "GOIY" and x["trang_thai"] in CHUA_XONG]
     if not vt:
         r.append("Hồ sơ không có file nào")
-    for a in SOAT:
+    for a in SOAT + tuple(x for x in CHUYEN_NGANH if x in so["soat"]):
         s = so["soat"].get(a, {}).get("xong")
         if not s:
             r.append(f"{a} chưa soát xong lượt nào")

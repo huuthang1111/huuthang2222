@@ -1,0 +1,258 @@
+"""Công cụ tính cho agent PCCC, có sẵn trong script vẽ dưới tên `p`. Kết quả hình học theo mét, mét vuông.
+Hàm chỉ tính; giới hạn (7,2 m, 45 m...) agent tự tra văn bản rồi đưa vào."""
+import heapq, math
+import numpy as np
+from shapely.geometry import LineString, MultiPoint, Point, Polygon, box
+from shapely.ops import nearest_points, unary_union
+from shapely.prepared import prep
+
+
+class Tinh:
+    def __init__(self, k, vat=None):
+        """vat: {tầng: [Polygon]} đồ đạc trên mặt bằng kiến trúc, tọa độ nhà (mm)."""
+        self.k, self.vat, self._luoi = k, vat or {}, {}
+
+    # ---- hình học phòng
+    def phong(self, tang, ma):
+        for q in self.k.phong(tang):
+            if q["ma"] == ma:
+                return q["long"]
+        raise ValueError(f"tầng {tang} không có phòng {ma}")
+
+    def khu(self, tang, *ma):
+        """Gộp các khu không có tường ngăn thành một vùng."""
+        return unary_union([self.phong(tang, m).buffer(1) for m in ma])
+
+    @staticmethod
+    def luoi(vung, buoc, mep_max, mep_min=0):
+        """Lưới điểm thưa nhất cho vùng (Polygon, mm): cách nhau ≤ buoc, cách mép ≤ mep_max, mọi số đơn vị m.
+        Vùng không phải chữ nhật thì bỏ điểm rơi ra ngoài: phải kiểm lại bằng phu()."""
+        x0, y0, x1, y1 = vung.bounds
+
+        def chia(a, b):
+            L, n = (b - a) / 1000, 1
+            while L / n > buoc + 1e-9 or L / n / 2 > mep_max + 1e-9:
+                n += 1
+            return [a + (i + .5) * (b - a) / n for i in range(n)]
+        trong = vung.buffer(-mep_min * 1000)
+        return [(x, y) for y in chia(y0, y1) for x in chia(x0, x1) if trong.contains(Point(x, y))]
+
+    @staticmethod
+    def phu(vung, diem, r):
+        """Mức phủ bán kính r (m) trong một vùng, chỉ tính thiết bị nằm trong vùng đó.
+        → {'ho_m2', 'ho_pt', 'xa_nhat_m', 'diem_xa'}; đạt khi xa_nhat_m ≤ r."""
+        ds = [Point(d) for d in diem if vung.buffer(1).contains(Point(d))]
+        if not ds:
+            return {"ho_m2": round(vung.area / 1e6, 2), "ho_pt": 100.0, "xa_nhat_m": math.inf, "diem_xa": tuple(vung.representative_point().coords[0])}
+        ho = vung.difference(unary_union([q.buffer(r * 1000, 64) for q in ds]))
+        x0, y0, x1, y1 = vung.bounds
+        b, pv, D = 250, prep(vung), np.array([q.coords[0] for q in ds])
+        xa = (0, None)
+        for g in getattr(vung, "geoms", [vung]):  # đỉnh và lưới 250 mm
+            ung = list(g.exterior.coords) + [(x, y) for x in np.arange(x0 + b / 2, x1, b) for y in np.arange(y0 + b / 2, y1, b) if pv.contains(Point(x, y))]
+            A = np.array(ung)
+            m = np.sqrt(((A[:, None, :] - D[None]) ** 2).sum(2)).min(1)
+            i = int(m.argmax())
+            if m[i] > xa[0]:
+                xa = (float(m[i]), tuple(float(v) for v in A[i]))
+        return {"ho_m2": round(ho.area / 1e6, 2), "ho_pt": round(100 * ho.area / vung.area, 1), "xa_nhat_m": round(xa[0] / 1000, 2), "diem_xa": xa[1]}
+
+    @staticmethod
+    def khoang_cach(vung, diem):
+        """{'giua_max_m','giua_min_m','tuong_max_m','tuong_min_m'}: tới thiết bị gần nhất và tới mép vùng gần nhất."""
+        ds = [d for d in diem if vung.buffer(1).contains(Point(d))]
+        g = [min(math.dist(a, b) for b in ds if b is not a) / 1000 for a in ds] if len(ds) > 1 else [0]
+        t = [vung.boundary.distance(Point(d)) / 1000 for d in ds] or [0]
+        return {"giua_max_m": round(max(g), 2), "giua_min_m": round(min(g), 2), "tuong_max_m": round(max(t), 2), "tuong_min_m": round(min(t), 2)}
+
+    # ---- đường đi bộ thật, vòng qua tường, cột, đồ đạc
+    def _o_luoi(self, tang, than, co_vat):
+        khoa = (tang, than, co_vat)
+        if khoa not in self._luoi:
+            k, b = self.k, 100
+            x0, y0, x1, y1 = k.bien(tang)
+            x0, y0, x1, y1 = x0 - 1500, y0 - 1500, x1 + 1500, y1 + 1500
+            can = [k.tuong_lien(tang)] + [q for _, q in k.cot()] + k.o_trong(tang) + [
+                k._o(c) for c in k.cua(tang) if c["loai"] in ("so", "vach")]
+            # thang máy không phải đường thoát
+            can += [Polygon(v["bien"]) for v in k.tang[tang].get("co_dinh", []) if v["loai"] == "thang-may"]
+            can = unary_union(can).buffer(than)
+            if co_vat:
+                can = can.union(unary_union([v.buffer(50) for v in self.vat.get(tang, [])]))
+            nx, ny = int((x1 - x0) / b), int((y1 - y0) / b)
+            import matplotlib.path as mp
+            X, Y = np.meshgrid(x0 + (np.arange(nx) + .5) * b, y0 + (np.arange(ny) + .5) * b, indexing="ij")
+            P, chan = np.column_stack([X.ravel(), Y.ravel()]), np.zeros(nx * ny, bool)
+            for g in getattr(can, "geoms", [can]):
+                if g.is_empty:
+                    continue
+                t = mp.Path(g.exterior.coords).contains_points(P)
+                for h in g.interiors:
+                    t &= ~mp.Path(h.coords).contains_points(P)
+                chan |= t
+            self._luoi[khoa] = (x0, y0, b, ~chan.reshape(nx, ny), prep(can), can)
+        return self._luoi[khoa]
+
+    def duong_di(self, tang, dich, than=200, co_vat=True):
+        """Trường khoảng cách đi bộ tới điểm đích gần nhất. than: nửa bề rộng chừa quanh vật cản (mm)."""
+        return DuongDi(self, tang, [tuple(d) for d in dich], than, co_vat)
+
+    # ---- thủy lực (Hazen-Williams); áp lực m cột nước, Q L/s, D trong mm
+    @staticmethod
+    def ton_that(Q, D, L, C=120):
+        """Tổn thất dọc đường, m. L gồm chiều dài tương đương của phụ kiện."""
+        return 10.67 * (Q / 1000) ** 1.852 * L / (C ** 1.852 * (D / 1000) ** 4.8704)
+
+    @staticmethod
+    def van_toc(Q, D):
+        return Q / 1000 / (math.pi * (D / 1000) ** 2 / 4)
+
+    def mang_cay(self, goc, ong, nut, C=120):
+        """Mạng nhánh. ong: [(từ, đến, D_mm, L_m)], đi từ gốc ra. nut: {tên: {'z': cao độ m, 'K': hệ số, 'Hmin': m} hoặc {'z', 'Q', 'Hmin'}}.
+        K theo q[L/min] = K·√P[bar]; Q: lưu lượng cố định L/s. Tìm cột áp tại gốc nhỏ nhất để mọi nút đạt Hmin.
+        → {'H_m', 'Q_Ls', 'nut': {tên: {H, q}}, 'ong': [{tu, den, D, L, Q, v, h}]}"""
+        con = {}
+        for o in ong:
+            con.setdefault(o[0], []).append(o)
+        if len({o[1] for o in ong}) != len(ong):
+            raise ValueError("mạng có vòng hoặc một nút có hai đường cấp")
+        z = lambda n: nut.get(n, {}).get("z", 0)
+
+        def giai(H0):
+            q = {n: v.get("Q", 0) for n, v in nut.items()}
+            for _ in range(200):
+                H, duong = {goc: H0}, []
+
+                def tai(n):
+                    return q.get(n, 0) + sum(tai(o[1]) for o in con.get(n, []))
+
+                def di(n):
+                    for o in con.get(n, []):
+                        Q = tai(o[1])
+                        h = self.ton_that(Q, o[2], o[3], C)
+                        H[o[1]] = H[n] - h - (z(o[1]) - z(n))
+                        duong.append({"tu": o[0], "den": o[1], "D": o[2], "L": o[3], "Q": round(Q, 3), "v": round(self.van_toc(Q, o[2]), 2), "h": round(h, 3)})
+                        di(o[1])
+                di(goc)
+                moi = {n: (v["K"] * math.sqrt(max(H[n], 0) / 10.197) / 60 if "K" in v else v.get("Q", 0)) for n, v in nut.items() if n in H}
+                lech = max((abs(moi[n] - q.get(n, 0)) for n in moi), default=0)
+                q = {n: (q.get(n, 0) + moi[n]) / 2 for n in moi}
+                if lech < 1e-4:
+                    break
+            return H, q, duong
+        thieu = [n for n in nut if n != goc and n not in {o[1] for o in ong}]
+        if thieu:
+            raise ValueError(f"nút không nối với mạng: {thieu}")
+        can = {n: v["Hmin"] for n, v in nut.items() if "Hmin" in v}
+        a, b = 0.0, 400.0
+        for _ in range(50):
+            m = (a + b) / 2
+            H, *_ = giai(m)
+            a, b = (a, m) if all(H[n] >= h for n, h in can.items()) else (m, b)
+        H, q, duong = giai(b)
+        if b > 399:
+            raise ValueError("cần cột áp trên 400 m: xem lại đường kính hoặc số liệu")
+        return {"H_m": round(b, 2), "Q_Ls": round(sum(q.values()), 3), "nut": {n: {"H": round(H[n], 2), "q": round(q[n], 3)} for n in q}, "ong": duong}
+
+    # ---- điện
+    @staticmethod
+    def ac_quy(I_tinh, I_bao, t_tinh=24, t_bao=.5, he_so=1.25, Fc=2):
+        """Ah theo TCVN 7568-14:2025 công thức A.1: he_so·(I_tinh·t_tinh + Fc·I_bao·t_bao)."""
+        return he_so * (I_tinh * t_tinh + Fc * I_bao * t_bao)
+
+    @staticmethod
+    def sut_ap(I, L, S, U=24, ro=.0225):
+        """(V, %) trên đường dây hai sợi dài L (m), tiết diện S (mm²); ro đồng nóng Ω·mm²/m."""
+        dU = 2 * I * L * ro / S
+        return round(dU, 2), round(100 * dU / U, 2)
+
+
+class DuongDi:
+    def __init__(self, t, tang, dich, than, co_vat):
+        self.t, self.tang = t, tang
+        self.x0, self.y0, self.b, self.mo, self.can, self.hinh_can = t._o_luoi(tang, than, co_vat)
+        nx, ny = self.mo.shape
+        D = np.full((nx, ny), np.inf)
+        self.truoc, hang = {}, []
+        for d in dich:
+            o = self._gan(d)
+            if o is None:
+                raise ValueError(f"điểm đích {d} nằm trong vật cản, không có ô trống trong 1,2 m quanh đó")
+            D[o] = math.dist(self._tam(o), d)
+            self.truoc[o] = d
+            heapq.heappush(hang, (D[o], o))
+        buoc = [(i, j, math.hypot(i, j) * self.b) for i, j in
+                ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1), (2, 1), (2, -1), (-2, 1), (-2, -1), (1, 2), (1, -2), (-1, 2), (-1, -2))]
+        mo = self.mo
+        while hang:
+            d, (i, j) = heapq.heappop(hang)
+            if d > D[i, j]:
+                continue
+            for a, c, l in buoc:
+                u, v = i + a, j + c
+                if 0 <= u < nx and 0 <= v < ny and mo[u, v] and d + l < D[u, v]:
+                    if abs(a) + abs(c) == 3 and not (mo[i + a // 2 if abs(a) == 2 else i, j + c // 2 if abs(c) == 2 else j]
+                                                     and mo[u - (a // 2 if abs(a) == 2 else 0), v - (c // 2 if abs(c) == 2 else 0)]):
+                        continue
+                    D[u, v] = d + l
+                    self.truoc[u, v] = (i, j)
+                    heapq.heappush(hang, (d + l, (u, v)))
+        self.D = D
+
+    def _tam(self, o):
+        return self.x0 + (o[0] + .5) * self.b, self.y0 + (o[1] + .5) * self.b
+
+    def _gan(self, p, r=12):
+        i, j = int((p[0] - self.x0) / self.b), int((p[1] - self.y0) / self.b)
+        ds = [(math.dist(self._tam((a, c)), p), (a, c)) for a in range(max(0, i - r), min(self.mo.shape[0], i + r + 1))
+              for c in range(max(0, j - r), min(self.mo.shape[1], j + r + 1)) if self.mo[a, c]]
+        return min(ds)[1] if ds else None
+
+    def duong(self, p):
+        """Đường đi từ p tới đích gần nhất, đã kéo thẳng: [điểm] mm. None nếu không tới được."""
+        o = self._gan(p)
+        if o is None or not np.isfinite(self.D[o]):
+            return None
+        ds = [tuple(p)]
+        while o in self.truoc:
+            ds.append(self._tam(o))
+            o = self.truoc[o]
+            if isinstance(o[0], float) or o not in self.truoc:
+                ds.append(tuple(o))
+                break
+        kq, i = [ds[0]], 0
+        while i < len(ds) - 1:
+            j = len(ds) - 1
+            while j > i + 1 and self.can.intersects(LineString([ds[i], ds[j]])):
+                j = max(i + 1, j - max(1, (j - i) // 8))
+            kq.append(ds[j])
+            i = j
+        return kq
+
+    def dai(self, p):
+        """Mét đi bộ từ p tới đích gần nhất; inf nếu không tới được."""
+        d = self.duong(p)
+        return math.inf if d is None else round(LineString(d).length / 1000, 2)
+
+    def xa_nhat(self, vung):
+        """(mét, điểm) xa nhất trong vùng (Polygon mm), xét mọi ô 100 mm. Chỗ không đứng được (dưới bàn, kệ) bỏ qua;
+        chỗ đứng được mà không có đường tới thì trả inf."""
+        import matplotlib.path as mp
+        I, J = np.nonzero(self.mo)
+        P = np.column_stack([self.x0 + (I + .5) * self.b, self.y0 + (J + .5) * self.b])
+        trong = np.zeros(len(P), bool)
+        for g in getattr(vung, "geoms", [vung]):
+            t = mp.Path(g.exterior.coords).contains_points(P)
+            for h in g.interiors:
+                t &= ~mp.Path(h.coords).contains_points(P)
+            trong |= t
+        P, d = P[trong], self.D[I[trong], J[trong]]
+        if not len(P):
+            return math.inf, None
+        kin = ~np.isfinite(d)
+        # vài ô lọt giữa chân ghế không phải chỗ người đứng: cần ít nhất 2% vùng mới coi là bị nhốt
+        if kin.mean() > .02:
+            return math.inf, tuple(map(float, P[kin][0]))
+        P, d = P[~kin], d[~kin]
+        ds = [tuple(map(float, P[i])) for i in np.argsort(-d)[:25]]
+        return max((self.dai(q), q) for q in ds)

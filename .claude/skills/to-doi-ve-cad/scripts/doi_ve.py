@@ -11,7 +11,8 @@ Cần: pip install ezdxf shapely matplotlib
 """
 import argparse, http.server, json, os, runpy, sys, traceback
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+DAY = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [DAY, os.path.join(DAY, "..", "..", "to-doi-pccc", "scripts")]  # bộ PCCC, nếu có cài
 from khung import Khung
 
 
@@ -22,11 +23,15 @@ def ve(k, ma):
         sys.exit(f"chưa có {p}")
     b = But(k, ma)
     try:
-        runpy.run_path(p, init_globals={"b": b, "k": k})
+        san = {"b": b, "k": k}
+        if k.d.get("pccc"):
+            import ghep, tinh
+            san["p"] = tinh.Tinh(k, ghep.do_dac(k))
+        runpy.run_path(p, init_globals=san)
     except Exception:
         traceback.print_exc()
         sys.exit(f"{ma}: script lỗi, phần cũ giữ nguyên")
-    if not b.net:
+    if not b.net and not b.ho_so:
         sys.exit(f"{ma}: script không vẽ nét nào")
     b.luu()
     print(f"{ma}: {len(b.net)} nét")
@@ -163,6 +168,11 @@ def main():
     if d3:
         d3.saveas(os.path.join(ra, "mo-hinh-3d.dxf"))
         print(f"mo-hinh-3d.dxf: {len(d3.modelspace())} khối")
+    if k.d.get("pccc"):
+        import kiem_pccc
+        with open(os.path.join(ra, "bang-giai-phap.md"), "w", encoding="utf-8") as f:
+            f.write(kiem_pccc.bang(k, phan))
+        print("bang-giai-phap.md")
     with open(os.path.join(ra, "xem.html"), "w", encoding="utf-8") as f:
         f.write(trang_xem(ghep.du_lieu_xem(k, phan)))
     sys.exit(bool(loi or sai.errors))
