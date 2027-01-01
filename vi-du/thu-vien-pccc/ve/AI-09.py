@@ -149,14 +149,14 @@ for x0, e in ((18000, 1), (30000, -1)):                     # gió tới ô thô
     mt(h, S, (x0, 2900), (x0, 7200), (x0 + e * 1500, 8900), (ox - e * 2200, 11000), s=160)
 h.chu(TX, (ox, 12500), "GIÓ LÊN TẦNG 2, 3", 2.2)
 h.chu(TX, (ox, 12050), f"tới {vn(max(x['vo'] for x in KB), 2)} m/s qua ô", 2)
-mt(h, S, (12350, 8000), (12350, 11500), (14200, 14000), (16600, 16600), s=160)
-mt(h, S, (36025, 7000), (36025, 8900), (33300, 10500), (30600, 14400), (28600, 16800), s=160)
+mt(h, S, (12350, 7900), (15900, 8900), (16350, 9700), (16350, 13500), (16900, 16800), s=160)
+mt(h, S, (36025, 6900), (35400, 7900), (33000, 8900), (32300, 9900), (32000, 13200), (29000, 16900), s=160)
 h.chu(TX, (ox, 6900), f"VÙNG ĐƯỢC HÚT KHÓI: {vn(khu.area / 1e6)} m²", 2.8)
 h.chu(TX, (ox, 6400), f"cửa chớp +{vn(DAY_CB / 1000, 2)} đến +{vn(DINH, 2)}; biên khói +{vn(YS)}", 2)
 h.net(TX, (35300, 480), (36000, 2850), (36300, 2850))
 h.chu(TX, (36400, 2850), "4 BÀN SÁT KÍNH: dời vào 0,5 m", 2, "trai")
-h.net(TX, (LX[3], -450), (LX[3] + 200, -2750), (LX[3] + 400, -2750))
-h.chu(TX, (LX[3] + 500, -2750), f"Lam đứng {LAM['rong']}×{LAM['sau']} cách {LAM['cach']}, che 1/6 mặt gió", 2, "trai")
+h.net(TX, (LX[1], -450), (LX[1] + 200, -2750), (LX[1] + 400, -2750))
+h.chu(TX, (LX[1] + 500, -2750), f"Lam đứng {LAM['rong']}×{LAM['sau']} cách {LAM['cach']}, che 1/6 mặt gió", 2, "trai")
 h.chu(TX, (ox, -3350), "D1: cửa thoát nạn, không tính vào diện tích bù", 2)
 h.chu(TX, (34000, 19700), "106: thông gió tự nhiên,", 2)
 h.chu(TX, (34000, 19300), "không hút, không cần bù", 2)
@@ -183,7 +183,7 @@ for i, c in enumerate(CB["T1"]):
 hang.append(["Cộng", f"{vn(THO['T1'])} m²", str(sum(c["lam"] for c in CB["T1"])), vn(sum(c["ban"] for c in CB["T1"]) / 1000, 2), vn(F["T1"]), vn(q_max["q1"]), "≤ 6 Đạt"])
 h.bang(TB, (11600, y0 + 200), [20, 32, 24, 28, 32, 20, 22], hang, cao=6.4, lop_chu=TX)
 h.chu(TX, (11600, y0 + 200 - len(hang) * 640 - 300), "Lưu lượng: cả 6 quạt cùng chạy, khí còn lạnh; cửa tầng 1 và tầng 3 mở.", 2, "trai")
-GC = ["1. Cửa mở hết rồi quạt hút mới chạy; báo cháy ra lệnh, có nút mở tay ở quầy trực.",
+GC = ["1. Báo cháy mở cửa, rồi quạt hút mới chạy (CB-SD mục 7); có nút mở tay ở quầy trực.",
       f"2. Thông thủy = 0,60 diện tích cửa, nhân hệ số lam, trừ chỗ bàn chắn.",
       "3. Dải 0,5 m phía trong cửa chớp để trống. Bàn, kệ, rèm không che.",
       "4. Xe chữa cháy đỗ nổ máy: không quay ống xả vào cửa chớp.",
@@ -212,7 +212,8 @@ for z1, d in ((T2["cot_san"], T2["san_day"]), (T3["cot_san"], T3["san_day"]), (Z
 g.net(S, *[(X(oy - r0 * math.cos(math.pi * i / 16)), U(ZM + k.mai["vom"]["cao"] * math.sin(math.pi * i / 16))) for i in range(17)])
 g.hcn(Z, X(-450), U(LAM["z"][0]), X(-250), U(LAM["z"][1]))
 g.net(S, (X(W1), U(-450)), (X(W1), U(ZM)))
-g.net(S, (X(W1 - 220), U(0)), (X(W1 - 220), U(T2["cot_san"] - 150)))
+for t in (T1, T2, T3):
+    g.net(S, (X(W1 - 220), U(t["cot_san"])), (X(W1 - 220), U(t["cot_san"] + t["cao"] - (200 if t is T3 else 150))))
 for t, mo in ((T1, 1), (T2, 0), (T3, 1)):
     z = t["cot_san"]
     for y_ in (-110, 110):
@@ -255,15 +256,13 @@ for t, s_ in ((T1, f"Tầng 1 MỞ: {vn(C['q1'])} m³/s, {vn(C['v1'], 2)} m/s"),
     g.chu(TX, (X(600), U(t["cot_san"] + 1750)), s_, 2.2, "trai")
 g.chu(TX, (X(oy), U(6700)), f"{vn(C['vo'], 2)} m/s", 2.2)
 g.chu(TX, (X(oy), U(6300)), "qua ô", 2)
-g.chu(TX, (X(oy), U(z3 + 3300)), f"LỚP KHÓI, hút {vn(V3)} m³/s", 2.2)
-g.chu(TX, (X(18800), U(z3 + 1750)), "", 2) if False else None
+g.chu(TX, (X(10000), U(z3 + 3300)), f"LỚP KHÓI, hút {vn(V3)} m³/s", 2.2)
 g.chu(TX, (X(19200), U(5700)), "Tầng 2: màn hạ, van đóng", 2.2)
 g.chu(TX, (X(19200), U(1500)), "Gió qua phòng đọc vào ô", 2.2)
 g.chu(TX, (X(-950), U(ZM + 350)), "Lam đứng", 2)
 # cao độ, khoảng cách
-g.kt_dung([U(0), U(DAY_CB), U(DINH * 1000), U(Z_MIENG * 1000)], X(9000), X(9500), lop=KT) if False else None
-g.kt_dung([U(DINH * 1000), U(Z_MIENG * 1000)], X(5300), X(5500), lop=KT)
-g.chu(TX, (X(5150), U(2950)), "≥ 1,5 m", 2, "phai")
+g.kt_dung([U(DINH * 1000), U(Z_MIENG * 1000)], X(5750), X(5900), lop=KT)
+g.chu(TX, (X(5300), U(3000)), "≥ 1,5 m", 2, "phai")
 pA, pB = (X(W0), U(z3 + DINH * 1000)), (X(Y_QUAT), U(mai_xa))
 g.net(KT, pA, pB)
 gq = math.degrees(math.atan2(pB[1] - pA[1], pB[0] - pA[0]))
@@ -314,9 +313,9 @@ for j in range(5):
 g.net(Z, B(0, 75), B(2400, 75))
 for j in range(4):
     g.hcn(Z, *B(250 + j * 600, -400), *B(350 + j * 600, -200))
-    mt(g, S, B(600 * j + 560 if j < 3 else 2250, -520), B(600 * j + 560 if j < 3 else 2250, 260), s=140)
-g.chu(TX, B(300, -480), "lam 100", 2)
-g.chu(TX, B(1250, -480), "khe 500", 2)
+    mt(g, S, B(600 * j + 560 if j < 3 else 2250, -420), B(600 * j + 560 if j < 3 else 2250, 260), s=140)
+g.chu(TX, B(300, -500), "lam 100", 2)
+g.chu(TX, B(1200, -500), "khe 500", 2)
 g.chu(TX, B(1500, 330), "trong nhà", 2)
 DT = [["Tầng", "Cụm", "Ô cửa (m²)", "Sau lam, bàn", "Thông thủy", "Cần ≥", "Khi dời bàn"]]
 for t, n in (("T1", "1"), ("T2", "2"), ("T3", "3")):
@@ -336,7 +335,7 @@ for x in KB:
                 vn(max(x["v1"], x["v2"]), 2), vn(x["dp"])])
 CBG.append(["E, kẹt 1 cụm mỗi tầng", "lạnh", vn(KET["ra"]), vn(KET["m"]), vn(KET["q1"]), f"T3: {vn(KET['q2'])}", vn(v_ket, 2), vn(KET["dp"])])
 CBG.append(["Giới hạn", "", "", "", "", "", "≤ 6", "≤ 50"])
-g.bang(TB, (X2, 29000), [38, 14, 20, 27, 25, 25, 21, 12], CBG, cao=6.4, lop_chu=TX)
+g.bang(TB, (X2, 29000), [38, 14, 20, 26, 24, 24, 24, 12], CBG, cao=6.4, lop_chu=TX)
 yy = 29000 - len(CBG) * 640 - 350
 for i, t in enumerate(["Lạnh: quạt vừa chạy, khí 20 °C, khối lượng lớn nhất. Nóng: nhiệt làm khói nở, gió vào ít hơn nhiệt (kW) / 353.",
                        f"A, B, C, E: {ng(Q1)} kW theo khói {vn(G1, 2)} kg/s ở {T_KHOI} °C; D: {ng(QC2)} kW (số của AI-06).",
@@ -371,7 +370,7 @@ LD = [["Báo cháy", "Cửa T1", "Cửa T2", "Cửa T3", "Rồi mới chạy"],
 g.bang(TB, (X3, 29000), [36, 24, 24, 24, 40], LD, cao=6.4, lop_chu=TX)
 for i, t in enumerate(["Không mở cửa chớp ở tầng nằm trên tầng cháy: khói theo mặt ngoài không bị hút vào.",
                        "Ngoại lệ: cháy dưới ô thông tầng, quạt mái hút ở tầng 3 nên cửa tầng 3 phải mở.",
-                       "Cửa không báo mở hết sau 60 s: vẫn chạy quạt, báo lỗi về quầy trực; kẹt 1 cụm mỗi tầng vẫn đạt."]):
+                       "Sau 60 s còn thiếu không quá 1 cụm mỗi tầng: vẫn chạy quạt, báo lỗi. Thiếu hơn: chưa chạy, người trực xử lý."]):
     g.chu(TX, (X3, 24800 - i * 410), t, 2, "trai")
 
 yc = lambda muc, dieu, trich, can, tk, dat, **o: {"muc": muc, "can_cu": dieu if dieu[:2] == "NF" else V06 + dieu, "trich": trich, "yeu_cau": can, "thiet_ke": tk, "dat": dat, **o}
@@ -413,9 +412,10 @@ b.khai("cap-bu", Y,
        can_quyet=[
            "Bàn khu đọc nhóm tầng 1: 4 bàn đặt cách kính 90 mm, chắn 7,8 m cửa chớp CB-5, CB-6. (a) Dời vào trong 0,45 m, còn lối khoảng 0,7 m tới hàng bàn tròn, đề nghị làm. "
            "(b) Để nguyên: số liệu đã trừ nên vẫn đạt, nhưng gió thổi thẳng vào người ngồi và giấy tờ, dễ bị chặn thêm.",
-           f"Tầng 2, 3 chưa có bản bố trí đồ: đang giả định như tầng 1. Diện tích thông thủy không được dưới {vn(CAN['T2'])} và {vn(CAN['T3'])} m².",
+           f"Tầng 2, 3 chưa có bản bố trí đồ: đang giả định như tầng 1. Khi có bản bố trí, đồ chắn cửa chớp không được nhiều hơn mức đã trừ (3,9 m ở tầng 2; 7,8 m ở tầng 3).",
            "Lam gỗ mặt Nam: theo AI-05 phải đổi nhôm, thép. Giữ lam rộng 100, cách 600. Dày hơn thì phải tính lại; bỏ lam ở dải +0,15 đến +1,35 trước cửa chớp thì thông thủy tăng 1/5.",
            f"Giữ cấp bù tự nhiên, hay dùng quạt: quạt giữ nguyên vách kính nhưng thêm khoảng {vn(P_QUAT, 0)} kW, ống EI 30, nguồn dự phòng. Đang lấy tự nhiên.",
+           "Cửa chớp kẹt: AI-06 ghi đủ cửa mở mới chạy quạt. Đề nghị cho thiếu 1 cụm mỗi tầng vẫn chạy (đã tính đạt), vì một cơ cấu hỏng không nên làm mất cả hệ hút khói. Hệ điện lập trình theo mức này.",
            "Gió ngoài trời chưa tính: gió Nam đẩy thêm khí vào, gió Bắc hút ngược ở mặt Nam. Mọi cửa đều ở một mặt nên phải kiểm bằng mô hình; nếu không đạt thì thêm cụm mặt Đông hoặc Tây.",
            "Cần bản gốc NFPA 92 (hoặc tiêu chuẩn được chấp nhận) để kết luận vận tốc gió chạm cột khói, và TCVN 5687 cho lưu lượng của hệ khoi. Lưu lượng đổi thì tính lại bảng này.",
            "Lan can tầng 2, 3 sau cửa chớp: chiều cao, khe hở theo quy chuẩn an toàn sử dụng nhà, kho chưa có bản gốc; kiến trúc quyết định."])
