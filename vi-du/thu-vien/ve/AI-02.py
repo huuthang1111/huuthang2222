@@ -67,6 +67,17 @@ def thang(bien, dong, len_dong):
 thang(CD["ST-1"], False, True)
 thang(CD["ST-2"], True, False)
 
+# ---- chiếu nghỉ và bậc ngoài cửa D3
+B3 = k.d["chung"]["bac_d3"]
+for c in k.cua("T1"):
+    if c["ma"] == "D3":
+        s, (y0, y1) = (1 if c["a"][0] > 0 else -1), sorted((c["a"][1], c["b"][1]))
+        x, y0, y1 = c["a"][0] + s * B3["cach_truc"], y0 - B3["ria"], y1 + B3["ria"]
+        xs = [x + s * (B3["sau_chieu_nghi"] + B3["rong"] * i) for i in range(B3["so_bac"])]
+        h.hcn("A-STRS", min(x, xs[-1]), y0, max(x, xs[-1]), y1)
+        for q in xs[:-1]:
+            h.net("A-STRS", (q, y0), (q, y1))
+
 # ---- thang máy: cabin, đối trọng, cửa tầng
 tm = [c for c in k.cua("T1") if c["ma"] == "TM"]
 for ma in ("TM-1", "TM-2"):

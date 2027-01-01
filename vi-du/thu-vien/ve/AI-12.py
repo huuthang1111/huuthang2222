@@ -171,8 +171,9 @@ def lam_go(ma, z, z0):
             h.hop(x - r, Y0 - HO - sau, x + r, Y0 - HO, z + z0, z + CAT, LAM)
     for i in range(int((Y1 - Y0 - d0) // t) + 1):
         y = Y0 + d0 + t * i
-        if not bi_che(ma, X1, y):
-            h.hop(X1 + HO, y - r, X1 + HO + sau, y + r, z + z0, z + CAT, LAM)
+        ho = L["ho"]["z"] if ma == "T1" and L["ho"]["y"][0] < y < L["ho"]["y"][1] else z0      # hở trước cửa D3
+        if ho < CAT and not bi_che(ma, X1, y):
+            h.hop(X1 + HO, y - r, X1 + HO + sau, y + r, z + ho, z + CAT, LAM)
 
 
 # Thang hai vế như mặt bằng: vế 1500, mặt bậc 280; vế lên phía Đông ở ST-1, phía Tây ở ST-2
@@ -335,6 +336,8 @@ for ma, t in k.tang.items():
 z = ZM + len(k.tang) * TACH
 san(M["trong"], [], z - M["day"], z, k.tang["T1"]["tuong"][0]["day"] / 2)
 r, zc = 110, z + M["tuong_chan"]
+LM = CH["loi_mai"]                                          # cửa nắp lên mái trên thang 1
+h.hop(*[LM["tam"][i] - LM["kich"][i] / 2 for i in (0, 1)], *[LM["tam"][i] + LM["kich"][i] / 2 for i in (0, 1)], z, z + LM["go_cao"], COT)
 for q in ((X0 - r, Y0 - r, X1 + r, Y0 + r), (X0 - r, Y1 - r, X1 + r, Y1 + r),
           (X0 - r, Y0 + r, X0 + r, Y1 - r), (X1 - r, Y0 + r, X1 + r, Y1 - r)):
     h.hop(*q, z, zc, TUONG)

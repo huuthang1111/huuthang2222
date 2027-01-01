@@ -278,10 +278,17 @@ for r in (RC, RC - 70):                        # vòm kính bị cắt
 for q in VONG + [-q for q in VONG]:            # vòng đai bị cắt
     g = math.pi / 2 - math.asin(q / RC)
     h.net("A-SECT", [(CX + r * math.cos(g), ZC + r * math.sin(g)) for r in (RC - 130, RC + 20)])
-lx = X1 + CR                                   # lam gỗ mặt Đông, thấy cạnh 200
+lx = X1 + CR                                   # lam nhôm mặt Đông, thấy cạnh 200
 h.hcn("A-BEYD", lx, LAM["z"][0], lx + LAM["sau"], LAM["z"][1])
 for m, z, zt in TANG:
     h.net("A-BEYD", (X1 + TM, zt - 100), (lx, zt - 100))
+# bậc ngoài cửa D3 hai đầu hồi, phía sau mặt cắt
+B3 = k.d["chung"]["bac_d3"]
+for goc, s in ((X0, -1), (X1, 1)):
+    for i in range(B3["so_bac"]):
+        x = goc + s * B3["cach_truc"]
+        q = x + s * (B3["sau_chieu_nghi"] + B3["rong"] * (B3["so_bac"] - 1 - i))
+        h.hcn("A-BEYD", min(x, q), NGOAI + B3["cao"] * i, max(x, q), NGOAI + B3["cao"] * (i + 1))
 for nhom in lenh.values():
     for f in nhom:
         f()

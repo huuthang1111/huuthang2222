@@ -316,7 +316,7 @@
      "loai": "di",
      "tuong": "W2",
      "cach": 17000,
-     "rong": 1400,
+     "rong": 1500,
      "cao": 2200,
      "be": 0,
      "canh": 2,
@@ -327,7 +327,7 @@
      "loai": "di",
      "tuong": "W4",
      "cach": 5500,
-     "rong": 1400,
+     "rong": 1500,
      "cao": 2200,
      "be": 0,
      "canh": 2,
@@ -381,7 +381,7 @@
      "tuong": "W9",
      "cach": 10700,
      "rong": 1600,
-     "cao": 2600,
+     "cao": 2400,
      "be": 0
     },
     {
@@ -414,7 +414,7 @@
      "be": 0
     },
     {
-     "ma": "S1",
+     "ma": "S4",
      "loai": "so",
      "tuong": "W3",
      "cach": 11500,
@@ -1010,7 +1010,7 @@
      "tuong": "W9",
      "cach": 10700,
      "rong": 1600,
-     "cao": 2600,
+     "cao": 2400,
      "be": 0
     },
     {
@@ -1043,7 +1043,7 @@
      "be": 0
     },
     {
-     "ma": "S1",
+     "ma": "S4",
      "loai": "so",
      "tuong": "W3",
      "cach": 11500,
@@ -1234,13 +1234,43 @@
    "tru_x": [
     16000,
     32000
-   ]
+   ],
+   "vat_lieu": "nhôm, không cháy",
+   "ho": {
+    "mat": "DONG",
+    "y": [
+     16800,
+     18700
+    ],
+    "z": 2350
+   }
+  },
+  "bac_d3": {
+   "cach_truc": 250,
+   "sau_chieu_nghi": 1200,
+   "so_bac": 3,
+   "cao": 150,
+   "rong": 300,
+   "ria": 300
+  },
+  "loi_mai": {
+   "tam": [
+    700,
+    17500
+   ],
+   "kich": [
+    600,
+    800
+   ],
+   "go_cao": 300,
+   "ghi": "cửa nắp EI 30, thang thép cố định trong thang 1, tầng 3"
   }
  },
  "ghi_chu": [
   "Sảnh D1 có mái che kính vươn 3000 trước trục A, từ x=19000 đến x=29000, đáy ở +3.000.",
-  "Mặt Nam và Đông có lam gỗ đứng 100x200, cách 600, bắt ngoài kính, từ +0.300 đến cốt mái, trừ đoạn sảnh x=16000..32000.",
-  "Cốt nền ngoài nhà -0.450."
+  "Mặt Nam và Đông có lam nhôm đứng 100x200, cách 600, bắt ngoài kính, từ +0.300 đến cốt mái, trừ đoạn sảnh x=16000..32000; trước cửa D3 phía Đông (y=16800..18700) lam bắt đầu từ +2.350.",
+  "Cốt nền ngoài nhà -0.450. Ngoài mỗi cửa D3 có chiếu nghỉ cốt 0.000 sâu 1200 và ba bậc 150x300 (chung.bac_d3).",
+  "S1 là cửa trượt, mở nửa rộng; S4 (phòng 106) là cửa mở quay, mở hết rộng."
  ],
  "hinh": {
   "MB-T1": {

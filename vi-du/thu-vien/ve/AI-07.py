@@ -155,7 +155,7 @@ for t in k.tang:
                 for d in (0, 130):
                     khuat("A-GLAZ", [(a + 300 + d, z0 + 1500 - d / 2), (a + 750 + d, z0 + 2250 - d / 2)], che_cot)
 
-# ---- lam gỗ đứng 100x200; lam mặt Đông thấy cạnh 200
+# ---- lam nhôm đứng 100x200; lam mặt Đông thấy cạnh 200
 for u in LAM:
     h.hcn("A-LOUV", u - LR, L0, u + LR, L1)
 h.hcn("A-LOUV", X1 + NC, L0, X1 + NC + LM["sau"], L1)
@@ -168,6 +168,14 @@ for i in range(1, MS["so_nhip"]):
     h.net("A-ELEV", (x, SZ), (x, SZ + SD))
 for i in range(BS["so_bac"]):
     khuat("A-ELEV", ohcn(B0, DAT + BS["cao"] * i, B1, DAT + BS["cao"] * (i + 1)), truoc, True)
+
+# ---- bậc ngoài cửa D3 hai đầu hồi
+B3 = k.d["chung"]["bac_d3"]
+for goc, s in ((X0, -1), (X1, 1)):
+    for i in range(B3["so_bac"]):
+        x = goc + s * B3["cach_truc"]
+        q = x + s * (B3["sau_chieu_nghi"] + B3["rong"] * (B3["so_bac"] - 1 - i))
+        h.hcn("A-ELEV", min(x, q), DAT + B3["cao"] * i, max(x, q), DAT + B3["cao"] * (i + 1))
 
 # ---- người, bụi cây, cây
 for p in NGUOI:
@@ -215,7 +223,7 @@ def dan(p, q, r, dong, can):
         h.chu("A-TEXT", (r[0] + (100 if can == "trai" else -100), r[1] - 330 * i), t, 2.2, can)
 
 
-dan((LAM[4], 12200), (4000, 15200), (4600, 15200), [f"LAM GỖ ĐỨNG {LM['rong']}x{LM['sau']}, CÁCH {LM['cach']}"], "trai")
+dan((LAM[4], 12200), (4000, 15200), (4600, 15200), [f"LAM NHÔM ĐỨNG {LM['rong']}x{LM['sau']}, CÁCH {LM['cach']}"], "trai")
 dan((vx + 1200, 14100), (vx + 2600, 15600), (vx + 3200, 15600), ["VÒM KÍNH"], "trai")
 dan((40000, 13000), (41200, 15200), (41800, 15200), ["TƯỜNG CHẮN MÁI"], "trai")
 dan((28800, SZ + 75), (28800, -1050), (28600, -1050), ["MÁI SẢNH KÍNH", f"VƯƠN {MS['vuon']}, ĐÁY {SZ / 1000:+.3f}"], "phai")

@@ -112,7 +112,7 @@ bac(MX0, MX1, 1800, "NAM")                                  # rộng bằng mái
 for c in k.cua("T1"):
     if c["loai"] == "di" and c["ma"] != "D1" and abs(c["a"][0] - c["b"][0]) < 1 and c["a"][0] in (x0, x1):
         ys = sorted((c["a"][1], c["b"][1]))
-        bac(ys[0] - 300, ys[1] + 300, 1200, "TAY" if c["a"][0] == x0 else "DONG")
+        bac(ys[0] - 300, ys[1] + 300, k.d["chung"]["bac_d3"]["sau_chieu_nghi"], "TAY" if c["a"][0] == x0 else "DONG")
 
 # ---- thân nhà, từ dưới lên
 for i, t in enumerate(tangs):
@@ -139,6 +139,8 @@ for _, p in k.cot():                                        # phần cột nhô 
 
 # ---- mái: tường chắn, gờ và vòm kính
 TC, NAP = ZM + k.mai["tuong_chan"], 60
+LM = k.d["chung"]["loi_mai"]                                          # cửa nắp lên mái trên thang 1
+h.hop(*[LM["tam"][i] - LM["kich"][i] / 2 for i in (0, 1)], *[LM["tam"][i] + LM["kich"][i] / 2 for i in (0, 1)], ZM, ZM + LM["go_cao"], COT)
 for za, zb, mau in ((ZM, TC - NAP, TUONG), (TC - NAP, TC, COT)):
     h.hop(X0, y1 - r, X1, Y1, za, zb, mau)
     h.hop(x1 - r, y0 + r, X1, y1 - r, za, zb, mau)
@@ -156,7 +158,7 @@ for i in range(N):
     zg = (za + zb) / 2 + RC - cv
     h.dun(giac(math.sqrt(RC * RC - zg * zg)), ZM + za, ZM + zb, KINH)
 
-# ---- lam gỗ đứng 100x200 cách 600, ngoài mặt cột; trừ đoạn sảnh; hở trên cửa phía Đông
+# ---- lam nhôm đứng 100x200 cách 600, ngoài mặt cột; trừ đoạn sảnh; hở trên cửa phía Đông
 LR, LS, LC, Z0 = 100, 200, 600, 300
 sanh = (16000, 32000)
 d_dong = [(sorted((c["a"][1], c["b"][1])), c["cao"]) for c in k.cua("T1") if c["loai"] == "di" and c["a"][0] == c["b"][0] == x1]

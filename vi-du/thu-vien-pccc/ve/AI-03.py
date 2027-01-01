@@ -51,11 +51,17 @@ print("tủ vướng cửa:", cua_vuong)
 # ---- 3. Mạng ống: tuyến đo trên mặt bằng; cục bộ tính theo K từng phụ kiện
 nb = ct["nha_bom"]
 NHA_BOM = (*nb["bien"][0], *nb["bien"][2])
-Z_BOM, Z_NGAM, Z_TREO = nb["cot_san"] / 1000, -.9, 3.4  # treo dưới đáy dầm trục (+3,500)
+Z_BOM, Z_NGAM, Z_TREO = nb["cot_san"] / 1000, -1.2, 3.4  # treo dưới đáy dầm trục (+3,500)
 VAO, RE = (47700, 13900), (50200, 13900)
 NGAM = [(NHA_BOM[2], 31500), (RE[0], 31500), RE, VAO]
-TRU = (31200, -750)  # trụ cho xe lấy nước: mặt Nam, đoạn sảnh không có lam, ngoài mái sảnh
-NGAM_TRU = [RE, (RE[0], -2000), (TRU[0], -2000), TRU]
+TRU = (31200, -3100)  # trụ cho xe lấy nước: mặt Nam, ngoài mái sảnh và lối ra D1
+MEP_DUONG = -5110  # đường nội bộ: mép trong cách mặt ngoài tường 5 m
+TRU_TUONG, TRU_DUONG = (-110 - TRU[1]) / 1000, (TRU[1] - MEP_DUONG) / 1000
+VAN_TRU = (TRU[0] + 1100, TRU[1])
+VAN_TE = (RE[0], RE[1] - 700)  # cô lập nhánh trụ ngay sau tê, khóa mở
+VAN_CHAN = [(43300, mat - 320), (400, 15200), VAN_TE, VAN_TRU]  # trên mặt bằng; thêm 1 van ở mỗi ống đứng
+NGAM_TRU = [RE, (RE[0], TRU[1]), TRU]
+PHU = nb["cot_san"] / 1000 - Z_NGAM - .089 / 2  # lớp đất phủ trên lưng ống DN80
 yT = mat - 320  # ống treo, tránh mép ô thông tầng phía trên
 TREO2 = [VAO, (46700, VAO[1]), (46700, yT), (ONG_DUNG[1][0], yT)]
 TREO1 = [(ONG_DUNG[1][0], yT), (ONG_DUNG[0][0], yT)]
@@ -115,6 +121,11 @@ V = Q_BOM * 60 * .06
 a2, q2 = ap_that(H_BOM, "2", 0, lambda D: 2 if D == 80 else 1)
 Q2 = math.ceil(2 * q2 * 10) / 10
 xa106 = p.duong_di("T1", [(TU[0][0], TU[0][1] - 125)]).xa_nhat(p.phong("T1", "106"))[0]
+K_TRU = TE_T + 2 * CUT + 2 * CHAN
+H_TRU = [p.ton_that(Q_BOM, 80, dai(NGAM_TRU) + 1), K_TRU * p.van_toc(Q_BOM, 80) ** 2 / 19.62]  # nhánh trụ, từ tê tại RE
+H_KHOA_DAY = 45.45  # m tại đầu đẩy khi khóa van, bể đầy: AI-04, thong_so H_khoa_van_dau_day_max_m
+P_TINH = (H_KHOA_DAY - (Z_HONG - Z_BOM)) / MPA
+print("trụ: tường", TRU_TUONG, "đường", TRU_DUONG, "L", dai(NGAM_TRU), "h nhánh", [round(v, 2) for v in H_TRU], "| đất phủ", round(PHU, 3), "| áp tĩnh", round(P_TINH, 3))
 TRU_XA = 60 + math.hypot(k.truc_x[-1][1], k.truc_y[-1][1]) / 1000  # trụ công cộng tới góc xa nhất, cận trên
 print("bất lợi", bat_loi, {n: round(v, 2) for n, v in CAN.items()}, "H", H_BOM, "Q", Q_BOM, "V", round(V, 1), "Pmax", round(P_MAX, 3), "H giảm áp", round(H_GIAM, 1))
 print({n: (round(a / MPA, 3), round(q, 2)) for n, (a, q) in thuc.items()}, "| 2 tia", round(a2 / MPA, 3), Q2, "| HN1.1 tới 106", xa106, "| nối họng chờ", round(L_NOI, 1), "| tới trụ", round(dai(NGAM_TRU), 1))
@@ -141,14 +152,20 @@ for i, (c, cao) in enumerate((("HỌNG CHỜ TIẾP NƯỚC", TC), (f"2 x DN65, 
     h.chu(T, (-1800, 13700 - 480 * i), c, cao, "phai")
 # trụ cho xe lấy nước, mặt Nam
 h.net("F-PIPE", NGAM_TRU)
-h.khoi("F-PIPE", "van-chan", (RE[0], 12600), goc=90, ty_le=.8)
+h.khoi("F-PIPE", "van-chan", VAN_TRU, ty_le=.8)
+h.khoi("F-PIPE", "van-chan", VAN_TE, goc=90, ty_le=.8)
+h.net(T, [(VAN_TE[0] + 200, VAN_TE[1]), (51300, VAN_TE[1])])
+h.chu(T, (51400, VAN_TE[1] + 130), "van cô lập nhánh trụ DN80", 2, "trai")
+h.chu(T, (51400, VAN_TE[1] - 320), "khóa MỞ, có hộp van", 2, "trai")
 h.khoi("F-HYDR", "tru-nuoc", TRU)
-h.chu(T, (36300, -2330), f"DN80 chôn ngầm, L = {so(dai(NGAM_TRU))} m", TC)
-h.net(T, [(TRU[0] - 250, TRU[1] - 200), (30300, -3100), (30100, -3100)])
-h.chu(T, (30000, -2900), "TRỤ CHO XE LẤY NƯỚC, 2 CỬA DN65", TC, "phai")
-h.chu(T, (30000, -3400), "van chặn thường đóng (QCVN 06, 5.1.4.8)", 2, "phai")
-h.net(T, [(RE[0] + 200, 12600), (51300, 12600)])
-h.chu(T, (51400, 12600), "van chặn trụ, thường đóng", 2, "trai")
+h.chu(T, (42500, TRU[1] + 320), f"DN80 chôn ngầm {so(Z_NGAM, 2)}, L = {so(dai(NGAM_TRU))} m", TC)
+h.net(T, [(TRU[0] - 320, TRU[1]), (30100, TRU[1])])
+h.chu(T, (30000, -2850), "TRỤ CHO XE LẤY NƯỚC, 2 CỬA DN65", TC, "phai")
+h.chu(T, (30000, -3330), "QCVN 06, 5.1.4.8; van chặn sát trụ, thường đóng, có hộp van", 2, "phai")
+h.chu(T, (30000, -3810), "CHỈ MỞ TRỤ KHI KHÔNG CÒN DÙNG HỌNG TRONG NHÀ", TC, "phai")
+h.net("F-ZONE", (24500, MEP_DUONG), (38500, MEP_DUONG))
+h.chu(T, (36900, MEP_DUONG + 250), "mép đường nội bộ", 2)
+h.kt_dung([MEP_DUONG, TRU[1], -110], 34200, 33700, "F-DIMS")
 h.net(T, [VAO, (48900, 9700), (51300, 9700)])
 h.chu(T, (51400, 10050), "ỐNG CẤP VÀO NHÀ DN80", TC, "trai")
 h.chu(T, (51400, 9500), f"lên +{so(Z_TREO, 3)} treo trần", 2, "trai")
@@ -190,7 +207,7 @@ for ve, chu in ((lambda q: h.khoi("F-HYDR", "hong-nuoc", q, chu_thich=True), f"T
                 (lambda q: h.khoi("F-HYDR", "tru-nuoc", q, chu_thich=True), "Trụ cho xe lấy nước 2 cửa DN65: 1"),
                 (lambda q: h.net("F-PIPE", (q[0] - 400, q[1]), (q[0] + 400, q[1])), "Ống cấp nước chữa cháy"),
                 (lambda q: h.tron("F-PIPE", q, 90), f"Ống đứng DN65: {len(ONG_DUNG)}"),
-                (lambda q: h.khoi("F-PIPE", "van-chan", q, ty_le=.8, chu_thich=True), "Van chặn"),
+                (lambda q: h.khoi("F-PIPE", "van-chan", q, ty_le=.8, chu_thich=True), f"Van chặn: {len(VAN_CHAN)} trên mặt bằng, {len(ONG_DUNG)} ở ống đứng"),
                 (lambda q: h.khoi("F-PIPE", "van-1-chieu", q, ty_le=.8, chu_thich=True), "Van một chiều"),
                 (lambda q: (h.net("F-ZONE", (q[0] - 400, q[1]), (q[0] + 400, q[1])), h.tron("F-ZONE", q, 110)), "Đường kéo vòi; chấm tròn: hết 20 m vòi")):
     ve((-7500, y))
@@ -240,12 +257,15 @@ s.net("F-PIPE", (bx + 3900, yb), (bx + 700, yb), (bx + 700, Y(Z_NGAM)), (bx - 23
 s.khoi("F-PUMP", "van-1-chieu", (bx + 2900, yb), goc=180)
 s.khoi("F-PUMP", "van-chan", (bx + 1700, yb))
 s.chu(T, (bx + 3200, Y(1.45)), f"Q = {so(Q_BOM, 2)} L/s; H = {so(H_BOM)} m", TC)
-s.chu(T, (bx - 1000, Y(Z_NGAM) - 350), "DN80 chôn ngầm", TC)
+s.chu(T, (bx - 800, Y(Z_NGAM) - 350), f"DN80 chôn ngầm {so(Z_NGAM, 2)}", TC)
+s.chu(T, (31800, Y(-2.25)), f"Van trên: cách trụ {so((VAN_TRU[0] - TRU[0]) / 1000)} m, thường đóng. Van dưới: tại tê nhánh, khóa MỞ.", 2)
+s.chu(T, (31800, Y(-2.75)), "CHỈ MỞ TRỤ KHI KHÔNG CÒN DÙNG HỌNG TRONG NHÀ", TC)
 # trụ cho xe lấy nước
 xn = bx - 2300
 xt = xn + 1300
 s.net("F-PIPE", (xt, Y(Z_NGAM)), (xt, Y(0)))
-s.khoi("F-PUMP", "van-chan", (xt, Y(-.35)), goc=90, ty_le=.8)
+for z in (-.38, -.88):  # trên: van trụ; dưới: van cô lập tại tê
+    s.khoi("F-PUMP", "van-chan", (xt, Y(z)), goc=90, ty_le=.8)
 s.khoi("F-HYDR", "tru-nuoc", (xt, Y(.3)))
 for i, c in enumerate(("TRỤ CHO XE", "LẤY NƯỚC", "2 x DN65")):
     s.chu(T, (xn + 200, Y(2 - .45 * i)), c, 2, "trai")
@@ -318,8 +338,9 @@ for i, c in enumerate(("GHI CHÚ",
                        f"4. Ống treo +{so(Z_TREO, 3)}, dưới đáy dầm trục +3,500. Ống đứng Đ1 nằm trong WC nam, sau lưng tủ.",
                        "5. Trong trạm chỉ tính 5 m ống DN80 dọc đường; phụ kiện trong trạm do TB-SD cộng.",
                        f"6. Họng chờ: tường Tây, tâm +{so(Z_TIEP, 3)}, ống nối DN80, van một chiều, van chặn khóa MỞ có kim báo. Có biển ghi khu vực phục vụ.",
-                       "7. Trụ cho xe lấy nước: mặt Nam, phía đường khu vực; chỉ cấp được lưu lượng của bơm.")):
-    s.chu(T, (bx0, y - 480 * i), c, 2.5 if i == 0 else 2, "trai")
+                       f"7. Trụ cho xe lấy nước: chỉ mở khi không còn dùng họng trong nhà. Nhánh trụ DN80, L = {so(dai(NGAM_TRU))} m, mất {so(sum(H_TRU))} m ở {so(Q_BOM, 2)} L/s.",
+                       f"8. Ống ngầm: tim {so(Z_NGAM, 2)}, đất phủ {so(PHU)} m, không nằm dưới đường xe. Trị số 0,7 m là thiết kế chọn, chưa có bản gốc quy định.")):
+    s.chu(T, (bx0, y - 460 * i), c, 2.5 if i == 0 else 2, "trai")
 
 for i, (kh, chu) in enumerate((("van-chan", "van chặn"), ("van-1-chieu", "van một chiều"), ("ap-ke", "áp kế"), ("bom", "bơm chữa cháy"))):
     s.khoi("F-PUMP", kh, (bx0 + 300 + 6000 * i, 5700), ty_le=.8, chu_thich=True)
@@ -337,24 +358,24 @@ b.khai("hong-nuoc", [
     R("Cỡ họng", "H.2.7 chú thích 2", "Để nhận tia nước đặc lưu lượng đến 4 L/s thì sử dụng họng nước chữa cháy DN 50", "DN50 khi ≤ 4 L/s", f"DN50, lớn nhất {so(Q_BOM, 2)} L/s", Q_BOM <= 4),
     R("Tầm với mọi điểm, ba tầng", "H.2.7", "bán kính hoạt động của tia nước đặc", f"đường kéo vòi ≤ 20 + {so(TIA_BANG)} = {so(VOI_TOI)} m, đoạn phun không xuyên tường", f"xa nhất {so(XA)} m", XA <= VOI_TOI and tia_vuong == 0),
     R("Áp dư giữa van và đầu nối", "H.2.6", "lớn hơn 0,45 MPa thì phải có giải pháp giảm áp lực dư", "≤ 0,45 MPa", f"{so(P_MAX, 3)} MPa khi bơm ở {so(H_BOM)} m", P_MAX <= .45),
-    R("Áp tĩnh họng thấp nhất", "H.2.6", "đặt ở mức nước thấp nhất không được vượt quá 0,6 MPa", "≤ 0,6 MPa", f"chờ đặc tính bơm; giao AI-04 giới hạn cột áp khi khóa van ≤ {so(H_GIAM)} m (0,45 MPa)", None),
+    R("Áp tĩnh họng thấp nhất", "H.2.6", "đặt ở mức nước thấp nhất không được vượt quá 0,6 MPa", "≤ 0,6 MPa; quá 0,45 MPa phải giảm áp", f"{so(P_TINH, 3)} MPa khi bơm khóa van, bể đầy (đầu đẩy {so(H_KHOA_DAY, 2)} m theo TB-SD)", P_TINH <= .45),
     R("Khởi động bơm", "H.2.8", "Khi lắp đặt hệ thống họng nước chữa cháy trong nhà được điều khiển tự động thì không cần xem xét đến bể nước áp lực", "tự động hoặc từ xa; nếu không phải có bể áp lực", "tự động theo tụt áp và nút ấn tại tủ", True),
     R("Thời gian", "H.2.9", "thời gian làm việc của họng nước là 1 h", "1 h", f"60 min, {so(V)} m³", True),
     R("Cao miệng họng", "H.2.12", "1,20 m ± 0,15 m so với mặt sàn", "1,20 ± 0,15 m", f"{so(Z_HONG, 2)} m", abs(Z_HONG - 1.2) <= .15),
     R("Họng chờ tiếp nước", "H.2.13", "phải có họng chờ tiếp nước lắp đặt ở ngoài nhà", "ngoài nhà, ≥ DN65, van một chiều, thể hiện đóng/mở", f"tường Tây ({TIEP[0]}, {TIEP[1]}), không có lam, xe tới theo đường nội bộ; 2 x DN65, tâm +{so(Z_TIEP, 3)}, ống nối DN80; van một chiều; van chặn khóa mở có kim báo", True),
     R("Họng cho xe lấy nước (QCVN 10)", "H.2.19", "hệ thống họng nước chữa cháy và hệ thống chữa cháy sprinkler tự động phải có đường ống kết nối từ trạm bơm", "viết cho nhà có cả họng nước và sprinkler; nhà này không có sprinkler", "vẫn đặt, theo mức của QCVN 06", True),
-    {**R("Trụ cho xe lấy nước (QCVN 06)", "", "trụ cấp nước chữa cháy loại 03 cửa hoặc loại 02 cửa DN65 đặt ở vị trí mặt bên ngoài tường công trình", "≥ 1 trụ 2 cửa DN65 nối từ trạm bơm, mặt ngoài, phía đường", f"1 trụ 2 cửa DN65, mặt Nam ({TRU[0]}, {TRU[1]}), DN80 L = {so(dai(NGAM_TRU))} m", True), "can_cu": "QCVN 06:2022/BXD 5.1.4.8"},
+    {**R("Trụ cho xe lấy nước (QCVN 06)", "", "trụ cấp nước chữa cháy loại 03 cửa hoặc loại 02 cửa DN65 đặt ở vị trí mặt bên ngoài tường công trình", "≥ 1 trụ 2 cửa DN65 nối từ trạm bơm, mặt ngoài, phía đường", f"1 trụ 2 cửa DN65 đứng riêng trước mặt Nam ({TRU[0]}, {TRU[1]}), DN80 L = {so(dai(NGAM_TRU))} m; chỉ mở khi không còn dùng họng trong nhà", True), "can_cu": "QCVN 06:2022/BXD 5.1.4.8"},
+    R("Vị trí trụ cho xe lấy nước", "H.1.4.6", "không lớn hơn 2,5 m đến mép đường, nhưng không gần hơn 1 m đến tường ngôi nhà", "≤ 2,5 m tới mép đường, ≥ 1 m tới tường", f"{so(TRU_DUONG, 2)} m tới mép đường nội bộ, {so(TRU_TUONG, 2)} m tới tường", TRU_DUONG <= 2.5 and TRU_TUONG >= 1),
     R("Miễn cấp nước ngoài nhà", "2.3.2", "nằm trong bán kính 400 m tính từ trụ cấp nước chữa cháy", "trụ ≤ 400 m tới mọi điểm của nhà, đủ 15 L/s (Bảng H.2)", f"trụ công cộng cách góc Tây Nam 60 m, tới góc xa nhất ≤ {so(TRU_XA, 0)} m, bảo đảm 15 L/s", TRU_XA <= 400),
     R("Vị trí tủ", "H.2.14", "tại các sảnh, hành lang, lối đi và những chỗ dễ tiếp cận khác", "cạnh lối vào buồng thang, sảnh; không cản thoát nạn", "cạnh lối vào thang 1; cạnh lối vào sảnh thang máy và thang 2; ngoài vùng mở cửa", not cua_vuong),
-    R("Van cô lập", "H.2.17", "mỗi đoạn ống chỉ khóa nhiều nhất là 5 họng nước chữa cháy trên cùng một tầng", "≤ 5 họng/tầng", "van DN65 từng ống đứng: 1 họng/tầng", True),
+    R("Van cô lập", "H.2.17", "mỗi đoạn ống chỉ khóa nhiều nhất là 5 họng nước chữa cháy trên cùng một tầng", "≤ 5 họng/tầng", "van DN65 từng ống đứng: 1 họng/tầng; nhánh trụ có van DN80 khóa mở tại tê để cô lập", True),
     R("Phương án trang bị", "H.2.18", "Phương án 1: sử dụng các họng nước chữa cháy lưu lượng trung bình", "phương án 1 cho mọi công trình", "họng DN50, trên 1,5 L/s", min(H7[c][0] for c in tia.values()) > 1.5)],
-    thong_so={"dem": {"hong-nuoc": len(TU), "hong-tiep": 1, "tru-nuoc": 1}, "so_tia": 1, "tong_so_hong": len(HONG), "xa_nhat_m": XA, "hong_bat_loi": bat_loi, "lang_mm": 13, "voi_m": VOI},
+    thong_so={"dem": {"hong-nuoc": len(TU), "hong-tiep": 1, "tru-nuoc": 1, "van-chan": len(VAN_CHAN)}, "so_tia": 1, "tong_so_hong": len(HONG), "xa_nhat_m": XA, "hong_bat_loi": bat_loi, "lang_mm": 13, "voi_m": VOI},
     giao={"bom-be": {"Q_Ls": Q_BOM, "H_m": H_BOM, "t_ph": 60, "dong_thoi": True, "H_khoa_van_max_m": round(H_GIAM, 1), "h_tram_da_tinh_m": round(p.ton_that(Q_BOM, 80, L_TRAM), 3),
                      "ghi": "H tính từ sàn nhà bơm -0,450, đã gồm tổn thất dọc 5 m ống DN80 trong trạm, CHƯA gồm phụ kiện trong trạm; ống ra DN80; thêm nhánh DN80 tới trụ cho xe lấy nước"},
           "dien": {"P_kW": 0}, "lien_dong": [["nút ấn", "bơm chữa cháy"], ["tụt áp đường ống", "bơm chữa cháy"]]},
     can_quyet=[
         f"Chiều cao tia ở ô thông tầng. Đang lấy tới đỉnh vòm +{so(dinh)} (tia 16 m, {so(H7[16][0])} L/s, H = {so(H_BOM)} m). Nếu cơ quan thẩm duyệt cho tính tới trần tầng (tia 6 m, lăng 16: 2,6 L/s, 0,100 MPa) thì bơm nhỏ đi, nhưng họng tầng 1 không phun tới mái ô thông tầng.",
         f"Phòng thảo luận 106, ba tầng. Nếu có thiết bị nghe nhìn để hội thảo, sinh hoạt thì Bảng H.5 mục 3 (≤ 300 chỗ) đòi 2 tia x 2,5 L/s, từ 2 tủ ở 2 ống đứng khác nhau (H.2.11). HN1.1 cách điểm xa nhất của phòng {so(xa106)} m, quá tầm {so(VOI_TOI)} m, nên phải thêm ống đứng Đ3 và 3 tủ gần cửa D5; lưu lượng thành khoảng {so(Q2)} L/s, nước {so(Q2 * 3.6)} m³, H vẫn khoảng {so(H_BOM)} m (họng còn {so(a2 / MPA, 2)} MPa). Đang vẽ 1 tia, coi 106 không có thiết bị nghe nhìn: cần chủ đầu tư xác nhận.",
-        "Họng cho xe chữa cháy lấy nước ở mặt ngoài nhà. QCVN 10 H.2.19 viết cho nhà có họng nước VÀ sprinkler, loại họng hai cửa DN65; QCVN 06 5.1.4.8 viết họng nước CŨNG NHƯ sprinkler, loại trụ 03 cửa hoặc 02 cửa DN65. Đang vẽ theo QCVN 06 (1 trụ 2 cửa, mặt Nam). Nếu thống nhất áp QCVN 10 thì bỏ được trụ và khoảng " + so(dai(NGAM_TRU), 0) + " m ống DN80.",
-        "Trụ cho xe lấy nước chỉ cấp được lưu lượng bơm họng nước (" + so(Q_BOM, 2) + " L/s); hai quy chuẩn không nêu lưu lượng. Muốn cấp nhiều hơn phải tăng bơm và bể; hiện xe lấy nước chính từ trụ công cộng 15 L/s.",
+        f"Giữ hay bỏ trụ cho xe lấy nước ({TRU[0]}, {TRU[1]}). QCVN 10 H.2.19 viết cho nhà có họng nước VÀ sprinkler (nhà này không có sprinkler); QCVN 06 5.1.4.8 viết họng nước CŨNG NHƯ sprinkler. Đang giữ theo QCVN 06. Hệ quả nếu giữ: bơm chỉ có {so(Q_BOM, 2)} L/s, mở một cửa DN65 thì họng HN1.1 chỉ còn khoảng 0,7 L/s (số của thẩm định), nên chỉ mở khi không còn dùng họng trong nhà; muốn dùng đồng thời phải tăng bơm và bể. Nếu bỏ: bớt trụ, van và {so(dai(NGAM_TRU), 0)} m ống DN80; xe lấy nước từ trụ công cộng 15 L/s.",
         "Khởi động bơm theo tụt áp cần bơm bù áp. Nút ấn tại tủ là bắt buộc theo QCVN 06 5.3.3; bỏ phần tự động thì bỏ được bơm bù nhưng người dùng phải nhớ ấn nút."])

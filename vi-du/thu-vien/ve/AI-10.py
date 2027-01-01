@@ -145,10 +145,10 @@ for t in TANG:
         x, y = (c["a"][0] + c["b"][0]) / 2, (c["a"][1] + c["b"][1]) / 2
         g["o"] |= {ma for ma, pl in phong for s in (-1, 1) if pl.contains(Point(x + s * 300 * c["n"][0], y + s * 300 * c["n"][1]))}
 TEN = {"so": "Cửa sổ kính", "vach": "Vách kính cố định", "trong": "Ô chờ, không cánh"}
-GHI = {"D1": "Cửa sảnh chính trên trục A", "D2": "Cửa vào buồng thang bộ", "D3": "Cửa buồng thang ra ngoài nhà",
-       "D4": "Cửa khu vệ sinh", "D5": "Cửa phòng thảo luận", "S1": "Cửa sổ khu đọc và tra cứu", "S2": "Cửa sổ buồng thang",
+GHI = {"D1": "Cửa sảnh chính, tự đóng, có gioăng", "D2": "Cửa buồng thang bộ, EI 60, tự đóng", "D3": "Cửa buồng thang ra ngoài nhà, tự đóng",
+       "D4": "Cửa khu vệ sinh", "D5": "Cửa phòng thảo luận", "S1": "Cửa sổ khu đọc và tra cứu, trượt", "S4": "Cửa sổ phòng thảo luận, mở quay", "S2": "Cửa sổ buồng thang",
        "S3": "Cửa sổ khu vệ sinh, bệ cao", "VK1": "Vách kính trên trục A", "VK2": "Vách kính cạnh cửa D1",
-       "LT": "Lối vào sảnh thang máy", "TM": "Ô cửa tầng thang máy"}
+       "LT": "Lối vào sảnh thang máy", "TM": "Ô cửa tầng thang máy, cửa E 30"}
 
 
 def hang(ma):
