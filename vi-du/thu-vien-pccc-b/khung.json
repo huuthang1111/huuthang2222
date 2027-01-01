@@ -85,7 +85,7 @@
       40000
      ]
     ],
-    "duong": "Đường khu vực rộng 7 m, tải trọng cho xe chữa cháy, chạy dọc ranh giới phía Nam (y từ -27000 đến -20000). Đường nội bộ rộng 4 m vòng quanh nhà, mép trong cách tường 5 m; không có vật cản phía trên.",
+    "duong": "Đường khu vực rộng 7 m, tải trọng cho xe chữa cháy, chạy dọc ranh giới phía Nam (y từ -27000 đến -20000). Đường nội bộ rộng 4 m vòng quanh nhà, mép trong cách tường 5 m ở ba phía Nam, Đông, Tây; phía Bắc vòng sau nhà bơm, nhà máy phát, mép trong tại y=34500. Không có vật cản phía trên.",
     "nha_ben": "Phía Đông: nhà văn phòng 4 tầng, bậc chịu lửa II, tường gần nhất tại x=70000. Ba phía còn lại trống."
    },
    "ket_cau": "Khung, sàn bê tông cốt thép: cột 500x500, dầm 300x700, sàn T2, T3 dày 150, mái 200, lớp bảo vệ cốt thép dọc trục 40 mm; tường gạch 190 trát hai mặt; khung vòm và mái sảnh bằng thép không bọc.",
@@ -132,10 +132,40 @@
     "can_cu": "QCVN 10:2025/BCA H.3.1",
     "trich": "đều phải có máy bơm dự phòng"
    },
-   "khi-bot": {
+   "drencher": {
+    "phai_co": false,
+    "can_cu": "QCVN 06:2022/BXD H.2.12.7 (chỉ dùng khi không bố trí được tường ngăn cháy)",
+    "trich": "cho phép thay thế tường ngăn cháy bằng thiết bị tạo màn nước drencher"
+   },
+   "phun-suong": {
+    "phai_co": false,
+    "can_cu": "QCVN 10:2025/BCA 2.5.1, Phụ lục A (không có máy biến áp, bồn bể, thiết bị thuộc diện)",
+    "trich": "thiết bị chữa cháy tự động theo quy định tại Phụ lục A"
+   },
+   "bot": {
+    "phai_co": false,
+    "can_cu": "QCVN 10:2025/BCA 2.5.1, Phụ lục A (không chứa chất lỏng cháy)",
+    "trich": "thiết bị chữa cháy tự động theo quy định tại Phụ lục A"
+   },
+   "khi": {
     "phai_co": true,
     "can_cu": "QCVN 10:2025/BCA Bảng A.3 mục 5.1.2",
     "trich": "Từ 250 000 đơn vị trở lên vào diện tích vào diện tích"
+   },
+   "tang-ap": {
+    "phai_co": false,
+    "can_cu": "QCVN 06:2022/BXD D.10 (hai thang là buồng thang thường L1, cao PCCC 9,75 m; không có buồng thang N2, N3, thang máy chữa cháy, tầng hầm)",
+    "trich": "Các buồng thang bộ không nhiễm khói loại N2"
+   },
+   "cap-bu": {
+    "phai_co": true,
+    "can_cu": "QCVN 06:2022/BXD D.14.5",
+    "trich": "phải thiết kế cấp không khí vào theo cơ chế tự nhiên hoặc cưỡng bức"
+   },
+   "loa": {
+    "phai_co": false,
+    "can_cu": "QCVN 10:2025/BCA 2.2.4, Bảng G.1 mục 1 (nhà 3 tầng, không hầm)",
+    "trich": "Cao trên 10 tầng hoặc có từ 2 tầng"
    },
    "khoi": {
     "phai_co": true,
@@ -269,9 +299,9 @@
   },
   {
    "ma": "AI-02",
-   "vai": "pccc-ht-khi-bot",
+   "vai": "pccc-ht-khi",
    "he": [
-    "khi-bot"
+    "khi"
    ],
    "viec": "Khí cho kho lưu trữ",
    "dot": 1,

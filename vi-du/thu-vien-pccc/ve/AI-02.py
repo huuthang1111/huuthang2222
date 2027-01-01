@@ -28,17 +28,18 @@ D5, LT = cua("D5")[0], cua("LT")[0]
 suc = lambda *ds: int(NG_M * min(ds) / 1000)
 Q1, QT1, QT2 = suc(thong(D1[0])), suc(thong(TH1), VE, thong(RA1)), suc(thong(TH2), VE, thong(RA2))
 
-# ---- số người: A = Bảng G.9; B = số lớn hơn của chỗ ngồi đếm trên MB-T1 và hệ số hàng 2 (sảnh), 10 (thư viện)
-HS = {"101": 3.0, "102": 1.5, "103": 7.0, "104": 1.5, "105": 1.5, "106": 1.5}
+# ---- số người: chủ đầu tư chốt (G.3). Phân theo phòng: số lớn hơn của chỗ ngồi đếm trên MB-T1 và diện tích chia hệ số
+SN = CT["so_nguoi"]
+N1, N2 = SN["T1"], max(SN["T2"], SN["T3"])
+HS = {"101": 3.0, "102": 7.0, "103": 7.0, "104": 7.0, "105": 7.0, "106": 7.0}   # Bảng G.9 hàng 2 (sảnh), 10 (thư viện)
 CHO = {"101": 14, "102": 57, "103": 5, "104": 48, "105": 44, "106": 24}
 MO = ["101", "102", "103", "104", "105"]              # thông nhau, không tường ngăn: một gian phòng
-ng = lambda S, hs: math.ceil(S / hs - 1e-9)
-A1 = {m: ng(P[m]["dt"], HS[m]) for m in HS}
-B1 = {m: max(CHO[m], ng(P[m]["dt"], 3.0 if m == "101" else 7.0)) for m in HS}
-S101 = P["101"]["dt"] - k.o_trong("T2")[0].area / 1e6  # tầng 2, 3 trừ ô thông tầng
-A2 = sum(A1.values()) - A1["101"] + ng(S101, HS["101"])
-NA, NB = sum(A1.values()), sum(B1.values())
-CHAN2 = 200                                           # phương án B: số người tối đa đăng ký cho mỗi tầng 2, 3
+NG = {m: max(CHO[m], math.ceil(P[m]["dt"] / HS[m] - 1e-9)) for m in HS}
+if sum(NG.values()) != N1:
+    raise ValueError(f"phân người theo phòng {sum(NG.values())}, khung chốt {N1}")
+# chỉ để nhắc: tầng 2, 3 nếu tính phòng đọc 1,5 m2/người (Bảng G.9 hàng 3), sảnh trừ ô thông tầng
+S101 = P["101"]["dt"] - k.o_trong("T2")[0].area / 1e6
+N2_DAY = math.ceil(S101 / 3) + math.ceil(P["103"]["dt"] / 7) + sum(math.ceil(P[m]["dt"] / 1.5) for m in ("102", "104", "105", "106"))
 
 # ---- khoảng cách đi bộ tầng 1: không tính thang 2 vì phải đi qua sảnh thang máy (3.3.3)
 NUA_LOI = 350                                         # lối đi trống ít nhất 0,7 m (3.3.6, lối tới chỗ làm việc đơn lẻ)
@@ -49,7 +50,7 @@ r = di("T1", dich)
 XA = {m: r.xa_nhat(P[m]["long"]) for m in HS}
 r106 = di("T1", [tam(D5)])
 XA106 = r106.xa_nhat(P["106"]["long"])
-# khi D2 chưa nới, chỉ hai cửa D1 đủ điều kiện
+# kể cả khi thang 1 bị chặn, chỉ còn hai cửa D1
 rD1 = di("T1", dich[:2])
 LD1 = max(rD1.xa_nhat(P[m]["long"])[0] for m in HS)
 # lối đi trống 1,2 m giữa đồ đạc: nới vật cản 0,6 m mà mọi khu vẫn tới được lối ra
@@ -69,10 +70,11 @@ xa_canh = lambda c, d: max(math.dist(a, b_) for a in (c["a"], c["b"]) for b_ in 
 PT1, PT2, PTD1 = xa_canh(TH1, D1[1]), xa_canh(TH1, TH2), xa_canh(*D1)
 
 trong_ = unary_union([p.khu("T1", *MO)]).difference(unary_union(p.vat["T1"])).area / 1e6
-MATDO = NA / trong_
+MATDO = N1 / trong_
 con1 = Q1 + QT1                      # một cửa D1 bị chặn, không kể thang 2
+CAN_TT = math.ceil(N2 / NG_M * 100) / 100              # thông thủy D2, D3 để một thang thoát hết một tầng
 con2 = min(QT1, QT2)                                  # một buồng thang bị chặn
-print("người", A1, B1, NA, NB, A2, "| sức thoát", Q1, QT1, QT2, "còn", con1, con2)
+print("người", NG, N1, N2, N2_DAY, "| sức thoát", Q1, QT1, QT2, "còn", con1, con2)
 print("xa", {m: XA[m][0] for m in XA}, "106 tới D5", XA106[0], "| tầng 2", X2, "chỉ thang 1", X2x, "| tầng 1 chỉ D1", LD1)
 print("phân tán", round(NUA, 1), round(PT1, 1), round(PT2, 1), round(PTD1, 1), "| mật độ", round(MATDO, 2), "| theo lối 1,2 m:", L12)
 
@@ -159,11 +161,11 @@ def nhan(so, q, dong, can, neo):
 
 nhan("L1", (19800, -2200), ["D1 · thông thủy " + vn(thong(D1[0]) / 1000) + " m", f"tối đa {Q1} người"], "phai", (21900, -500))
 nhan("L2", (28300, -2200), ["D1 · thông thủy " + vn(thong(D1[1]) / 1000) + " m", f"tối đa {Q1} người"], "trai", (26100, -500))
-nhan("L3", (-1500, 13300), ["D2 · thang 1 · thông thủy", vn(thong(TH1) / 1000) + " m < 1,2 m", f"tối đa {QT1} người"], "phai", (1150, 15900))
+nhan("L3", (-1500, 13300), ["D2 · vào thang 1", "thông thủy " + vn(thong(TH1) / 1000) + " m", f"tối đa {QT1} người"], "phai", (1100, 15900))
 nhan("L4", (-3300, 20300), ["D3 · thông thủy " + vn(thong(RA1) / 1000) + " m", f"tối đa {suc(thong(RA1))} người"], "phai", (-250, 18300))
-nhan("L5", (43300, 26400), ["D2 · thang 2, thông thủy " + vn(thong(TH2) / 1000) + " m", "chỉ tính là lối thoát khi", "cửa tầng thang máy ≥ E 30"], "trai", (42560, 18900))
+nhan("L5", (43300, 26400), [f"D2 · vào thang 2, {vn(thong(TH2) / 1000)} m, {QT2} người", "chỉ tính là lối thoát khi", "cửa tầng thang máy ≥ E 30"], "trai", (42540, 18700))
 nhan("L6", (50800, 20300), ["D3 · thông thủy " + vn(thong(RA2) / 1000) + " m", f"tối đa {suc(thong(RA2))} người"], "trai", (48250, 18200))
-nhan("L7", (35400, 14700), ["D5: đổi chiều, mở ra sảnh"], "trai", (34500, 15850))
+nhan("L7", (35400, 14700), [f"D5 · thông thủy {vn(thong(D5) / 1000)} m, {NG['106']} người"], "trai", (34500, 15850))
 
 # phân tán
 a_, b_ = max(((a, c) for a in (TH1["a"], TH1["b"]) for c in (D1[1]["a"], D1[1]["b"])), key=lambda q: math.dist(*q))
@@ -195,13 +197,13 @@ h.net("F-ZONE", (-8400, q - 800), (-7400, q - 800))
 h.chu(TX, (-7200, q - 800), "Kiểm tra phân tán hai lối ra (3.2.8)", 2.2, "trai")
 for i, t in enumerate([f"Bất lợi nhất: {P[mx]['ten'].lower()}, {vn(Lmax, 1)} m tới lối ra gần nhất, giới hạn {L_MAX} m.",
                        "D1, D3: cả hai cánh mở bằng thanh đẩy, không chốt cánh phụ.",
-                       "D2: nới ô cửa lên 1400, cửa ngăn cháy EI 60, tự đóng, chèn kín khe."]):
+                       f"D2: cửa ngăn cháy EI 60, tự đóng, kín khe. D2, D3: thông thủy thật ≥ {vn(CAN_TT)} m."]):
     h.chu(TX, (-8500, q - 1700 - 550 * i), t, 2.2, "trai")
 h.bang(TB, (21000, Y + 700), [14, 52, 22, 26, 26, 30, 30],
-       [["Phòng", "Tên", "Người (A)", "Lối ra cần", "Có", "Giới hạn, m", "Xa nhất, m"]]
-       + [[m, P[m]["ten"], A1[m], "", "", L_MAX, vn(XA[m][0], 1)] if m in MO else
-          [m, P[m]["ten"], A1[m], 1, 1, L_MAX, vn(XA[m][0], 1)] for m in HS]
-       + [["", "Cộng tầng 1", NA, 2, "3 + 1", L_MAX, vn(Lmax, 1)]], cao=6.2, lop_chu=TX)
+       [["Phòng", "Tên", "Người", "Lối ra cần", "Có", "Giới hạn, m", "Xa nhất, m"]]
+       + [[m, P[m]["ten"], NG[m], "", "", L_MAX, vn(XA[m][0], 1)] if m in MO else
+          [m, P[m]["ten"], NG[m], 1, 1, L_MAX, vn(XA[m][0], 1)] for m in HS]
+       + [["", "Cộng tầng 1", N1, 2, "3 + 1", L_MAX, vn(Lmax, 1)]], cao=6.2, lop_chu=TX)
 h.chu(TX, (21000, Y - 4700), "101 đến 105 thông nhau, tính chung lối ra của tầng. “3 + 1”: thêm thang 2 khi cửa tầng thang máy ≥ E 30.", 2, "trai")
 h.ten_hinh((24000, -14000), lop=TX)
 
@@ -213,45 +215,42 @@ n_ex, n_sc = len(EXIT) + len(HUONG), len(SC)
 P_KW = round(k.d["pccc"]["cong_trinh"]["so_tang"] * (n_ex * 3 + n_sc * 8) / 1000, 2)
 V06, V10 = "QCVN 06:2022/BXD ", "QCVN 10:2025/BCA "
 Y_ = [  # mục, căn cứ, trích, cần, thiết kế, đạt
-    ("Số lối ra tầng 1", V06 + "3.2.6.1", "Các tầng nhà sau đây phải có không ít hơn hai lối ra thoát nạn", "≥ 2", "2 cửa D1; thang 1 sau khi nới D2; thang 2 khi cửa thang máy E 30", len(D1) >= 2),
+    ("Số lối ra tầng 1", V06 + "3.2.6.1", "Các tầng nhà sau đây phải có không ít hơn hai lối ra thoát nạn", "≥ 2", "3: hai cửa D1, thang 1; thêm thang 2 khi cửa thang máy E 30", len(D1) + 1 >= 2),
     ("Số lối ra tầng 2, 3", V06 + "3.3.3", "đáp ứng các yêu cầu như đối với bộ phận ngăn cháy", "≥ 2; cửa tầng thang máy E 30", "2 buồng thang; thang 2 qua sảnh thang máy, cửa tầng chưa rõ E", None),
-    ("Số lối ra phòng 106", V06 + "3.2.5", "Các gian phòng có mặt đồng thời từ 50 người trở lên", "1 nếu < 50 người, ≤ 25 m", f"1 lối; {A1['106']} người; {vn(XA106[0], 1)} m tới D5", A1["106"] < 50 and XA106[0] <= 25),
-    ("Phân tán tầng 1", V06 + "3.2.8", "đặt cách nhau một khoảng bằng hoặc lớn hơn một nửa chiều dài của đường chéo", f"≥ {vn(NUA, 1)} m", f"{vn(PT1, 1)} m: thang 1 (nới D2) - D1 phía Đông", PT1 >= NUA),
+    ("Số lối ra phòng 106", V06 + "3.2.5", "Các gian phòng có mặt đồng thời từ 50 người trở lên", "1 nếu < 50 người, ≤ 25 m", f"1 lối; {NG['106']} người; {vn(XA106[0], 1)} m tới D5", NG["106"] < 50 and XA106[0] <= 25),
+    ("Phân tán tầng 1", V06 + "3.2.8", "đặt cách nhau một khoảng bằng hoặc lớn hơn một nửa chiều dài của đường chéo", f"≥ {vn(NUA, 1)} m", f"{vn(PT1, 1)} m: thang 1 - D1 phía Đông", PT1 >= NUA),
     ("Phân tán tầng 2, 3", V06 + "3.2.8", "đặt cách nhau một khoảng bằng hoặc lớn hơn một nửa chiều dài của đường chéo", f"≥ {vn(NUA, 1)} m", f"{vn(PT2, 1)} m (thang 1 - thang 2)", PT2 >= NUA),
-    ("Khoảng cách tầng 1", V06 + "Bảng G.2a", "I, II, III 30 25 20 15 10", f"≤ {L_MAX} m (mật độ {vn(MATDO, 1)} ≤ 2)", f"{vn(Lmax, 1)} m từ phòng {mx}, chưa kể thang 2; {vn(LD1, 1)} m nếu chỉ tính D1", max(Lmax, LD1) <= L_MAX),
+    ("Khoảng cách tầng 1", V06 + "Bảng G.2a", "I, II, III 30 25 20 15 10", f"≤ {L_MAX} m (mật độ {vn(MATDO, 1)} ≤ 2)", f"{vn(Lmax, 1)} m từ phòng {mx}, chưa kể thang 2; {vn(LD1, 1)} m nếu thang 1 bị chặn", max(Lmax, LD1) <= L_MAX),
     ("Khoảng cách tầng 2, 3", V06 + "Bảng G.2a", "I, II, III 30 25 20 15 10", f"≤ {L_MAX} m", f"{vn(X2[0], 1)} m nếu thang 2 dùng được; {vn(X2x[0], 1)} m nếu không", None),
     ("Thông thủy D1, D3", V06 + "3.2.9", "chỉ được lấy bằng chiều rộng lối đi qua bên cánh mở", "≥ 1,2 m", f"D1 {vn(thong(D1[0]) / 1000)} m; D3 {vn(thong(RA1) / 1000)} m khi mở cả hai cánh", min(thong(D1[0]), thong(RA1), thong(RA2)) >= B_MIN),
-    ("Thông thủy D2 vào buồng thang", V06 + "3.2.9", "số người thoát nạn lớn hơn 50 người", "≥ 1,2 m", f"{vn(thong(TH1) / 1000)} m (ô cửa 1,2 m trừ khuôn, cánh)", min(thong(TH1), thong(TH2)) >= B_MIN),
-    ("Chiều mở D5, phòng 106", V06 + "3.2.10", "mở theo chiều lối thoát từ trong nhà ra ngoài", "Mở ra ngoài khi > 15 người", f"Khung cho mở vào trong; {A1['106']} người", A1["106"] <= 15 or D5["phia"] != "trai"),
+    ("Thông thủy D2 vào buồng thang", V06 + "3.2.9", "số người thoát nạn lớn hơn 50 người", "≥ 1,2 m", f"{vn(thong(TH1) / 1000)} m khi mở cả hai cánh", min(thong(TH1), thong(TH2)) >= B_MIN),
+    ("Chiều mở D5, phòng 106", V06 + "3.2.10", "mở theo chiều lối thoát từ trong nhà ra ngoài", "Mở ra ngoài khi > 15 người", f"{'Mở ra sảnh' if D5['phia'] == 'phai' else 'Mở vào trong'}; {NG['106']} người", NG["106"] <= 15 or D5["phia"] == "phai"),
     ("Chiều mở D1, D2, D3", V06 + "3.2.10", "mở theo chiều lối thoát từ trong nhà ra ngoài", "Mở theo chiều thoát", "D1, D3 mở ra ngoài nhà; D2 mở vào buồng thang", all(c["phia"] == "phai" for c in (*D1, RA1, RA2, TH2)) and TH1["phia"] == "trai"),
-    ("Sức thoát tầng 1, một D1 bị chặn", V06 + "3.2.8", "Các lối ra còn lại phải bảo đảm khả năng thoát nạn an toàn cho tất cả số người", f"≥ {NA} người (phương án A)", f"{con1} người: D1 {Q1} + thang 1 {QT1}", con1 >= NA),
-    ("Sức thoát tầng 2, 3, một thang bị chặn", V06 + "G.2.1.1", "Nhà có bậc chịu lửa I, II: 165 người/m", f"≥ {A2} người (phương án A)", f"{con2} người: D2 {vn(min(thong(TH1), thong(TH2)) / 1000)} m x 165", con2 >= A2),
+    ("Sức thoát tầng 1, một D1 bị chặn", V06 + "3.2.8", "Các lối ra còn lại phải bảo đảm khả năng thoát nạn an toàn cho tất cả số người", f"≥ {N1} người", f"{con1} người: D1 {Q1} + thang 1 {QT1}, chưa kể thang 2", con1 >= N1),
+    ("Sức thoát tầng 2, 3, một thang bị chặn", V06 + "G.2.1.1", "Nhà có bậc chịu lửa I, II: 165 người/m", f"≥ {N2} người", f"{con2} người: D2 {vn(min(thong(TH1), thong(TH2)) / 1000)} m x 165; cần thang 2 được tính", None if con2 >= N2 else False),
     ("Chiều rộng vế thang", V06 + "3.4.1", "đối với nhà có số người trên tầng bất kỳ, trừ tầng một, lớn hơn 200 người", "≥ 1,2 m và ≥ cửa trên thang", f"{vn(VE / 1000)} m", VE >= max(B_MIN, thong(TH1), thong(RA1))),
     ("Loại buồng thang", V06 + "3.4.11", "có chiều cao PCCC tới 28 m", "L1 khi cao ≤ 28 m", f"L1; nhà cao {vn(kn)} m", kn <= 28),
     ("Lỗ lấy sáng buồng thang", V06 + "3.4.8", "nhỏ hơn 1,2 m2 trên các tường ngoài ở mỗi tầng", "≥ 1,2 m² mỗi tầng", f"S2: {vn(DT_S2)} m²", DT_S2 >= 1.2),
     ("Buồng thang ra ngoài", V06 + "3.4.7", "phải có lối ra ngoài trực tiếp tới khu đất liền kề nhà", "Trực tiếp", "D3 ở cả hai buồng thang", True if RA1 and RA2 else False),
     ("Cửa buồng thang D2", V06 + "3.2.11", "các cửa ra vào phải có cơ cấu tự đóng và khe cửa phải được chèn kín", "EI 60, tự đóng, kín khe", "Ghi yêu cầu trên bản vẽ; bảng cửa kiến trúc chưa có EI", None),
-    ("Giật cấp ngoài cửa D3", V06 + "3.3.7", "bố trí bậc thang với số bậc không nhỏ hơn 3", "≥ 3 bậc hoặc dốc ≤ 1:6", "Nền ngoài thấp 0,45 m; khung chưa có bậc tại D3", None),
+    ("Giật cấp ngoài cửa D3", V06 + "3.3.7", "bố trí bậc thang với số bậc không nhỏ hơn 3", "≥ 3 bậc hoặc dốc ≤ 1:6", "Nền ngoài thấp 0,45 m; kiến trúc không có bậc, dốc tại D3", False),
     ("Lối đi giữa đồ đạc", V06 + "3.3.6", "hơn 50 người – từ các gian phòng thuộc nhóm nguy hiểm cháy", "≥ 1,2 m", f"Mọi khu có lối trống 1,2 m tới lối ra, xa nhất {vn(L12, 2)} m" if LOI12 else "Có khu không có lối 1,2 m", LOI12),
     ("Đèn chỉ dẫn", "TCVN 13456", "chưa có bản gốc", "Từ mọi điểm thấy 1 đèn", f"{n_ex} bộ; đèn gần nhất nhìn thấy ≤ {vn(thay[0] / 1000, 1)} m", None),
     ("Chiếu sáng sự cố", "TCVN 13456", "chưa có bản gốc", "≥ 1 lux trên đường thoát", f"{n_sc} bộ; trên đường ≤ {vn(DUONG_SC, 1)} m, {vn(lux(DUONG_SC), 1)} lux; pin 2 h", None),
     ("Loa thông báo", V10 + "Bảng G.1", "Cao trên 10 tầng hoặc có từ 2 tầng", "Chỉ khi > 10 tầng hoặc ≥ 2 hầm", f"Không bắt buộc ({CT['so_tang']} tầng, không hầm); dùng chuông báo cháy", CT["so_tang"] <= 10),
 ]
 b.khai("thoat-nan", [dict(zip(("muc", "can_cu", "trich", "yeu_cau", "thiet_ke", "dat", "sua_kt"), (*y, y[5] is False))) for y in Y_],
-       thong_so={"dem": {"den-exit": n_ex, "den-su-co": n_sc}, "nguoi_T1": NA, "nguoi_T2_T3_moi_tang": A2, "nguoi_T1_phuong_an_B": NB,
+       thong_so={"dem": {"den-exit": n_ex, "den-su-co": n_sc}, "nguoi_T1": N1, "nguoi_T2_T3_moi_tang": N2, "thong_thuy_D2_D3_min_m": CAN_TT,
                  "khoang_cach_max_m": Lmax, "P_ghi": "ước cho 3 tầng: 3 W mỗi đèn chỉ dẫn, 8 W mỗi đèn sự cố"},
        giao={"dien": {"P_kW": P_KW}, "lien_dong": [["báo cháy", "cửa từ, khóa điện"], ["mất điện lưới", "cửa từ, khóa điện"], ["báo cháy", "loa, chuông, đèn"],
                                                    ["mất điện lưới", "loa, chuông, đèn"], ["báo cháy", "thang máy"]]},
        can_quyet=[
-           f"Số người. A: phòng đọc 1,5 m²/người (Bảng G.9 hàng 3), tầng 1 {NA}, tầng 2 và 3 mỗi tầng {A2}: phải thêm thang thứ ba, cửa D2, D3 thông thủy ≥ {vn(math.ceil(A2 / NG_M / 2 * 100) / 100)} m. "
-           f"B: chủ đầu tư chốt số người theo thiết kế được duyệt (G.3), tầng 1 {NB}, tầng 2 và 3 tối đa {CHAN2} mỗi tầng: giữ hai thang, chỉ nới D2. Đang tính theo A.",
-           "Cửa D2 vào hai buồng thang: nới ô cửa từ 1200 lên ≥ 1400, hai cánh, cả ba tầng; thông thủy 1,22 m, 201 người mỗi thang. Không nới thì sai 3.2.9 ở cả hai phương án.",
-           "Cửa D5 phòng 106: đổi chiều mở ra sảnh, cả ba tầng; nếu giữ mở vào trong thì phòng không được quá 15 người.",
-           f"Thang 2 đi qua sảnh thang máy: cửa tầng thang máy phải ≥ E 30, giếng bao che ngăn cháy loại 1. Không làm được thì phải mở lối riêng vào thang 2; nếu không tầng 2, 3 chỉ còn một lối ra, đường đi tới {vn(X2x[0], 1)} m.",
-           f"Hai cửa D1 cách nhau {vn(PTD1, 1)} m (< 7 m): một đám cháy ở sảnh có thể chặn cả hai. Khi đó tầng 1 còn {QT1 + QT2} người theo hai thang, dưới {NA} (A), trên {NB} (B, khi thang 2 dùng được).",
-           "Ngoài cửa D3: bổ sung chiếu tới và 3 bậc 150 hoặc đường dốc ≤ 1:6 xuống nền -0,450.",
+           f"Thang 2 đi qua sảnh thang máy: cửa tầng thang máy phải ≥ E 30, giếng bao che ngăn cháy loại 1 (3.3.3, 4.23). Không làm được thì phải mở lối riêng vào thang 2; nếu không tầng 2, 3 chỉ còn một lối ra, đường đi tới {vn(X2x[0], 1)} m.",
+           f"Số người đã chốt: tầng 1 {N1}, tầng 2 và 3 mỗi tầng {N2}, phải niêm yết và giữ khi khai thác. Mỗi thang chỉ dư {con2 - N2} người, nên cửa D2, D3 phải có thông thủy thật ≥ {vn(CAN_TT)} m, cả hai cánh cùng mở. Nếu tính phòng đọc 1,5 m²/người (Bảng G.9 hàng 3) thì mỗi tầng {N2_DAY} người, phải thêm thang thứ ba.",
+           "Ngoài hai cửa D3: bổ sung chiếu tới và 3 bậc 150 hoặc đường dốc ≤ 1:6 xuống nền -0,450.",
+           f"Hai cửa D1 cách nhau {vn(PTD1, 1)} m (< 7 m), một đám cháy có thể chặn cả hai. Khi đó tầng 1 còn {QT1 + QT2} người theo hai thang, đủ cho {N1}; nếu thang 2 không được tính thì chỉ còn {QT1}, thiếu.",
            "Phòng đọc thông tầng trên 5 000 m³: Bảng G.2b hàng 2 yêu cầu luận chứng riêng nếu coi ba tầng là một gian. Đang áp 30 m cho từng tầng, không lớn hơn trị số nào của Bảng G.2b hàng 1, 2 cho bậc II.",
-           f"Khoảng cách tầng 1 chỉ dư {vn(L_MAX - Lmax, 1)} m; nếu bắt buộc đi theo lối rộng 1,2 m thì xa nhất {vn(L12, 2)} m khi chưa tính thang 2. Cho thang 2 đủ điều kiện (E 30) thì hết vướng; đồ đạc đổi chỗ phải đo lại.",
+           f"Khoảng cách tầng 1 dư {vn(L_MAX - Lmax, 1)} m; nếu bắt buộc đi theo lối rộng 1,2 m thì xa nhất {vn(L12, 2)} m khi chưa tính thang 2. Thang 2 đủ điều kiện thì hết vướng; đồ đạc đổi chỗ phải đo lại.",
            "Cần bản gốc TCVN 13456: kiểm lại độ rọi, thời gian pin (đang lấy 1 lux, 2 h), cỡ và khoảng nhìn của đèn chỉ dẫn."])
 
 # =================== TN-BANG
@@ -260,27 +259,26 @@ de = lambda x, y, t: h.chu(TX, (x, y), t, 3, "trai")
 X, y = 700, 29300
 de(X, y, "1. SỐ NGƯỜI, SỐ LỐI RA, KHOẢNG CÁCH TẦNG 1")
 h.bang(TB, (X, y - 400), [13, 50, 20, 26, 22, 22, 22, 24, 20, 28, 28],
-       [["Phòng", "Tên", "S, m²", "m²/người", "Người A", "Chỗ ngồi", "Người B", "Lối ra cần", "Có", "Giới hạn, m", "Xa nhất, m"]]
-       + [[m, P[m]["ten"], vn(P[m]["dt"], 1), vn(HS[m], 1), A1[m], CHO[m], B1[m], "" if m in MO else 1, "" if m in MO else 1, L_MAX, vn(XA[m][0], 1)] for m in HS]
-       + [["", "Cộng tầng 1", vn(sum(P[m]["dt"] for m in HS), 1), "", NA, sum(CHO.values()), NB, 2, "3 + 1", L_MAX, vn(Lmax, 1)]], cao=6.2, lop_chu=TX)
+       [["Phòng", "Tên", "S, m²", "m²/người", "Theo S", "Chỗ ngồi", "Người", "Lối ra cần", "Có", "Giới hạn, m", "Xa nhất, m"]]
+       + [[m, P[m]["ten"], vn(P[m]["dt"], 1), vn(HS[m], 1), math.ceil(P[m]["dt"] / HS[m] - 1e-9), CHO[m], NG[m], "" if m in MO else 1, "" if m in MO else 1, L_MAX, vn(XA[m][0], 1)] for m in HS]
+       + [["", "Cộng tầng 1", vn(sum(P[m]["dt"] for m in HS), 1), "", "", sum(CHO.values()), N1, 2, "3 + 1", L_MAX, vn(Lmax, 1)]], cao=6.2, lop_chu=TX)
 y -= 400 + 8 * 620 + 750
 de(X, y, "2. LỐI RA: ĐIỀU KIỆN VÀ SỨC THOÁT (165 người/m, bậc chịu lửa II)")
-ra = [("L1, L2", "D1, mỗi cửa", D1[0], "Ngoài nhà", "Có, mở cả hai cánh"), ("L3", "D2 vào thang 1", TH1, "Vào buồng thang", "Chưa: hẹp hơn 1,2 m"),
-      ("L4", "D3 thang 1", RA1, "Ngoài nhà", "Có, mở cả hai cánh"), ("L5", "D2 vào thang 2", TH2, "Vào buồng thang", "Chưa: hẹp; cửa thang máy E 30"),
-      ("L6", "D3 thang 2", RA2, "Ngoài nhà", "Có, mở cả hai cánh"), ("L7", "D5 phòng 106", D5, "Vào phòng", "Chưa: sai chiều mở")]
-h.bang(TB, (X, y - 400), [16, 42, 24, 30, 42, 62, 32, 27],
-       [["Số", "Lối ra", "Ô cửa, mm", "Thông thủy, m", "Mở về phía", "Đủ điều kiện", "Tối đa, người", "Nới tới, mm"]]
-       + [[s, t, c["rong"], vn(thong(c) / 1000), m, d, suc(thong(c)), 1400 if s in ("L3", "L5") else ""] for s, t, c, m, d in ra], cao=6.2, lop_chu=TX)
+ra = [("L1, L2", "D1, mỗi cửa", D1[0], "Ngoài nhà", "Có, mở cả hai cánh"), ("L3", "D2 vào thang 1", TH1, "Vào buồng thang", "Có, mở cả hai cánh"),
+      ("L4", "D3 thang 1", RA1, "Ngoài nhà", "Có, mở cả hai cánh"), ("L5", "D2 vào thang 2", TH2, "Vào buồng thang", "Khi cửa thang máy ≥ E 30"),
+      ("L6", "D3 thang 2", RA2, "Ngoài nhà", "Có, mở cả hai cánh"), ("L7", "D5 phòng 106", D5, "Ra sảnh", "Có")]
+h.bang(TB, (X, y - 400), [18, 48, 28, 34, 48, 64, 35],
+       [["Số", "Lối ra", "Ô cửa, mm", "Thông thủy, m", "Mở về phía", "Đủ điều kiện", "Tối đa, người"]]
+       + [[s, t, c["rong"], vn(thong(c) / 1000), m, d, suc(thong(c))] for s, t, c, m, d in ra], cao=6.2, lop_chu=TX)
 y -= 400 + 7 * 620 + 750
 de(X, y, "3. KHI MỘT LỐI RA BỊ CHẶN (QCVN 06, 3.2.8)")
-sau = suc(1400 - 2 * KHUON - 2 * CANH)
-h.bang(TB, (X, y - 400), [62, 42, 30, 36, 30, 36, 39],
-       [["Trường hợp", "Bị chặn", "Còn, người", "A cần, người", "A", "B cần, người", "B"],
-        ["Tầng 1, theo khung", "Một cửa D1", con1, NA, dv(con1 >= NA), NB, dv(con1 >= NB)],
-        ["Tầng 1, D2 nới, thang 2 dùng được", "Một cửa D1", Q1 + 2 * sau, NA, dv(Q1 + 2 * sau >= NA), NB, dv(Q1 + 2 * sau >= NB)],
-        ["Tầng 2, 3, theo khung", "Một buồng thang", con2, A2, dv(con2 >= A2), CHAN2, dv(con2 >= CHAN2)],
-        ["Tầng 2, 3, D2 nới 1400", "Một buồng thang", sau, A2, dv(sau >= A2), CHAN2, dv(sau >= CHAN2)],
-        ["Tầng 2, 3, thêm thang 3, cửa 1,5 m", "Một buồng thang", 2 * suc(VE), A2, dv(2 * suc(VE) >= A2), CHAN2, dv(2 * suc(VE) >= CHAN2)]], cao=6.2, lop_chu=TX)
+h.bang(TB, (X, y - 400), [92, 58, 44, 44, 37],
+       [["Trường hợp", "Bị chặn", "Còn thoát, người", "Cần, người", "Kết luận"],
+        ["Tầng 1, chưa kể thang 2", "Một cửa D1", con1, N1, dv(con1 >= N1)],
+        ["Tầng 2, 3, cửa thang máy ≥ E 30", "Một buồng thang", con2, N2, dv(con2 >= N2)],
+        ["Xét thêm: tầng 1, cửa thang máy ≥ E 30", "Cả hai cửa D1", QT1 + QT2, N1, dv(QT1 + QT2 >= N1)],
+        ["Xét thêm: tầng 1, thang 2 không được tính", "Cả hai cửa D1", QT1, N1, dv(QT1 >= N1)],
+        ["Xét thêm: tầng 2, 3, thang 2 không được tính", "Thang 1", 0, N2, dv(0 >= N2)]], cao=6.2, lop_chu=TX)
 y -= 400 + 6 * 620 + 750
 de(X, y, "4. SƠ ĐỒ TẦNG 2, 3 (THU NHỎ)")
 K, ox, oy = .3, X + 300, y - 8700
@@ -299,7 +297,7 @@ for (L, q), rr in ((X2, r2), (X2x, r2x)):
     h.net("F-PATH", d)
     mui("F-PATH", d[-2], d[-1], 200)
     h.tron("F-PATH", d[0], 70)
-    h.chu("F-PATH", (d[0][0] + (800 if rr is r2 else -700), d[0][1] + (200 if rr is r2 else 230)), f"{vn(L, 1)} m", 2.2)
+    h.chu("F-PATH", (d[0][0] + (800 if rr is r2 else -700), d[0][1] + (-250 if rr is r2 else 230)), f"{vn(L, 1)} m", 2.2)
 e1, e2 = M(tam(TH1)), M(tam(TH2))
 yd = oy + y1 * K + 250
 h.net("F-DIMS", (e1[0], yd - 250), (e1[0], yd), (e2[0], yd), (e2[0], yd - 250))
@@ -308,8 +306,8 @@ for i, t in enumerate([
         f"{vn(X2[0], 1)} m: xa nhất khi cả hai thang dùng được.",
         f"{vn(X2x[0], 1)} m: khi thang 2 không được tính (cửa tầng", "thang máy không đạt E 30); vượt 30 m.",
         "Mượn đồ đạc tầng 1 vì chưa có bản tầng 2, 3.", "",
-        "Người A: Bảng G.9 (sảnh 3,0; phòng đọc 1,5; kho sách mở 7,0).",
-        "Người B: số lớn hơn của chỗ ngồi và 7,0 m²/người; sảnh 3,0;", f"tầng 2, 3 đăng ký tối đa {CHAN2} người mỗi tầng.",
+        f"Người: chủ đầu tư chốt, tầng 1 {N1}, tầng 2 và 3 mỗi tầng {N2} (G.3).",
+        "Phân theo phòng: số lớn hơn của chỗ ngồi và S chia hệ số", "Bảng G.9 (sảnh 3,0; thư viện 7,0).",
         "Thông thủy = ô cửa - 2 x 50 khuôn - 40 mỗi cánh."]):
     h.chu(TX, (ox + x1 * K + 1300, y - 800 - i * 480), t, 2.2, "trai")
 
@@ -319,13 +317,12 @@ ng_ = lambda s: s.replace(V06, "06: ").replace(V10, "10: ")
 h.bang(TB, (X, 28900), [66, 34, 60, 130, 24, ], [["Mục", "Căn cứ QCVN", "Cần", "Thiết kế", "Kết luận"]]
        + [[y[0], ng_(y[1]), y[3], y[4], dv(y[5])] for y in Y_], cao=6.6, lop_chu=TX)
 y = 28900 - (len(Y_) + 1) * 660 - 700
-de(X, y, "6. PHẢI SỬA KIẾN TRÚC")
+de(X, y, "6. ĐIỀU KIỆN PHẢI GIỮ VÀ VIỆC CÒN LẠI CỦA KIẾN TRÚC")
 for i, t in enumerate([
-        "a) D2 vào hai buồng thang, cả ba tầng: ô cửa từ 1200 lên ít nhất 1400, hai cánh, EI 60, tự đóng lần lượt, kín khe.",
-        "b) D5 phòng thảo luận, cả ba tầng: đổi chiều, mở ra sảnh.",
-        "c) Cửa tầng hai thang máy: ít nhất E 30, để thang 2 được tính là lối thoát (3.3.3, 4.23).",
-        f"d) Số người: theo A phải thêm thang thứ ba; theo B đăng ký tối đa {CHAN2} người mỗi tầng 2, 3.",
-        "e) Ngoài hai cửa D3: chiếu tới và 3 bậc 150 hoặc đường dốc xuống nền -0,450.",
-        "g) D1, D3: thanh đẩy trên cả hai cánh; khóa điện (nếu có) tự nhả khi báo cháy và khi mất điện."]):
+        "a) Cửa tầng hai thang máy, cả ba tầng: ít nhất E 30, để thang 2 được tính là lối thoát (3.3.3, 4.23).",
+        "b) Ngoài hai cửa D3: chiếu tới và 3 bậc 150 hoặc đường dốc không quá 1:6 xuống nền -0,450.",
+        f"c) D2, D3: thông thủy thật không nhỏ hơn {vn(CAN_TT)} m khi mở cả hai cánh; D2 là cửa EI 60, tự đóng lần lượt, kín khe.",
+        "d) D1, D2, D3: cả hai cánh mở được ngay, không chốt cánh phụ; D1, D3 có thanh đẩy; khóa điện tự nhả khi báo cháy, mất điện.",
+        f"e) Niêm yết số người tối đa: tầng 1 {N1}, tầng 2 và 3 mỗi tầng {N2}."]):
     h.chu(TX, (X, y - 650 - i * 520), t, 2.3, "trai")
 h.ten_hinh((46500, 4200), lop=TX)

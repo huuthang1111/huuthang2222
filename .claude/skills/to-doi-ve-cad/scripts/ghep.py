@@ -302,7 +302,7 @@ def dung_dxf(k, phan, hinh=None):
             if t == "mat":
                 es += [msp.add_lwpolyline(d, dxfattribs={**at, "true_color": 0x2B3440}) for d in vien(o)]
         elif t == "chu":
-            e = msp.add_text(o["t"], height=o["cao"], rotation=o["goc"], dxfattribs={**at, "style": "CHU"})
+            e = msp.add_text(o["t"].replace("^", "^ "), height=o["cao"], rotation=o["goc"], dxfattribs={**at, "style": "CHU"})
             e.set_placement(o["p"], align=CAN[o["can"]])
             es = [e]
         elif t == "khoi":

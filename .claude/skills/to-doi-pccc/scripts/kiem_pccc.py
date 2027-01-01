@@ -13,7 +13,7 @@ HE_CN = {"kich-ban": "kịch bản cháy, nhu cầu nước, bức xạ nhiệt"
          "boc-chiu-lua": "bọc chịu lửa kết cấu thép, thiết bị", "phong-no": "vùng nguy hiểm nổ, thoát nổ"}
 VAO = ("báo cháy", "công tắc dòng chảy", "nút ấn", "tụt áp đường ống", "mất điện lưới", "báo nồng độ khí", "báo lửa", "nhiệt độ, áp suất cao")
 RA = ("bơm chữa cháy", "quạt hút khói", "quạt tăng áp", "quạt cấp bù", "van ngăn cháy", "thông gió, điều hòa", "thang máy",
-      "cửa từ, khóa điện", "cửa cuốn ngăn cháy", "loa, chuông, đèn", "xả khí", "máy phát", "truyền tin báo cháy",
+      "cửa từ, khóa điện", "cửa cuốn ngăn cháy", "màn ngăn khói", "cửa cấp bù tự nhiên", "loa, chuông, đèn", "xả khí", "máy phát", "truyền tin báo cháy",
       "van tràn", "hệ thống bọt", "van khẩn cấp ESD", "dừng bơm, máy nén công nghệ", "xả áp ra đuốc")
 
 

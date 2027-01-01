@@ -99,29 +99,39 @@ Kiểm công cụ: `python -m unittest discover -s .claude/skills/to-doi-ve-cad/
 
 # Tổ đội thiết kế và thẩm định PCCC
 
-Mỗi hệ một kỹ sư AI, làm song song trên cùng nền kiến trúc; ba AI khác thẩm định lại từ đầu.
+Mỗi hệ một kỹ sư AI (22 hệ), làm song song trên cùng nền kiến trúc hoặc thiết bị; bốn AI khác thẩm định lại từ đầu.
 
 ```
-Nền kiến trúc → xác định hệ phải có (QCVN 10, 06) → 8 hệ cùng lúc → bơm, bể → điện, liên động
-             → ghép + máy kiểm chéo → 3 agent thẩm định → sửa → bản vẽ DXF + bảng giải pháp
+Nền kiến trúc, thiết bị → xác định hệ phải có → (kịch bản cháy) → các hệ cùng lúc → mạng nước, cấp bù, bơm bể
+             → điện, liên động → ghép + máy kiểm chéo → agent thẩm định → sửa → DXF + bảng giải pháp
 ```
 
-| Thiết kế | Hệ | | Thẩm định | Phần |
-|---|---|---|---|---|
-| `pccc-ht-ngan-chay` | khoảng cách, khoang cháy, EI/REI | | `pccc-td-kien-truc` | ngăn cháy, thoát nạn, bình |
-| `pccc-ht-thoat-nan` | lối ra, đường thoát, đèn, loa | | `pccc-td-nuoc` | sprinkler, họng nước, bơm bể, khí bọt |
-| `pccc-ht-bao-chay` | đầu báo, nút ấn, tủ, ắc quy | | `pccc-td-dien-khoi` | báo cháy, khói, điện, liên động |
-| `pccc-ht-sprinkler` | chữa cháy tự động bằng nước | | | |
-| `pccc-ht-hong-nuoc` | họng trong nhà, nước ngoài nhà | | | |
-| `pccc-ht-khi-bot` | khí, bọt, sol-khí | | | |
-| `pccc-ht-khoi` | hút khói, tăng áp, cấp bù | | | |
-| `pccc-ht-binh` | bình, dụng cụ, mặt nạ | | | |
-| `pccc-ht-bom-be` | trạm bơm, bể | | | |
-| `pccc-ht-dien` | hai nguồn, ma trận liên động | | | |
+**Nhà, xưởng, kho**
+
+| Nhóm | Agent thiết kế |
+|---|---|
+| Kiến trúc, con người | `pccc-ht-ngan-chay` ngăn cháy, khoang cháy, xe chữa cháy · `pccc-ht-thoat-nan` thoát nạn, đèn · `pccc-ht-loa` loa thông báo · `pccc-ht-binh` bình, dụng cụ |
+| Phát hiện | `pccc-ht-bao-chay` báo cháy tự động |
+| Nước, bọt, khí | `pccc-ht-sprinkler` · `pccc-ht-drencher` màn nước · `pccc-ht-phun-suong` water spray, làm mát · `pccc-ht-bot` foam · `pccc-ht-khi` khí, sol-khí, bột · `pccc-ht-hong-nuoc` họng nước, nước ngoài nhà · `pccc-ht-bom-be` bơm, bể |
+| Chống khói | `pccc-ht-khoi` hút, thoát khói · `pccc-ht-tang-ap` tăng áp · `pccc-ht-cap-bu` cấp không khí bù |
+| Điện | `pccc-ht-dien` hai nguồn, ma trận liên động |
+
+**Công nghiệp nặng: lọc hóa dầu, kho xăng dầu, LPG, LNG, nhiệt điện**
+
+| Agent thiết kế | Việc |
+|---|---|
+| `pccc-ht-kich-ban` | Kịch bản cháy, vòng bức xạ nhiệt, tổng nhu cầu nước; chạy đầu tiên |
+| `pccc-ht-bon-be` | Khoảng cách bồn, đê, thoát chất lỏng |
+| `pccc-ht-mang-nuoc` | Mạng vòng, trụ, lăng giá, thử hỏng một đoạn ống |
+| `pccc-ht-do-khi-lua` | Báo nồng độ khí, báo lửa, dừng khẩn cấp ESD |
+| `pccc-ht-boc-chiu-lua` | Bọc chịu lửa kết cấu thép, chân bồn, giá ống |
+| `pccc-ht-phong-no` | Vùng nguy hiểm nổ, thiết bị phòng nổ, thoát nổ |
+
+**Thẩm định:** `pccc-td-kien-truc` · `pccc-td-nuoc` · `pccc-td-dien-khoi` · `pccc-td-cong-nghiep`
 
 **Máy kiểm gì.** Mỗi yêu cầu phải kèm câu trích nguyên văn; máy so với văn bản gốc trong `to-doi-pccc/van-ban`, trích sai là lỗi. Số thiết bị khai phải bằng số trên bản vẽ. Bơm, bể, tải điện, ma trận liên động phải đủ cho mọi hệ. Khoảng cách đi bộ đo vòng qua tường và đồ đạc.
 
-**Văn bản.** Có sẵn QCVN 10:2025/BCA (Công báo) và QCVN 06:2022 hợp nhất Sửa đổi 1:2023. TCVN có bản quyền: bỏ file `.pdf` hoặc `.txt` của bạn vào `.claude/skills/to-doi-pccc/van-ban/rieng/` (không lên git). Thiếu TCVN 7336 thì agent sprinkler không tự khẳng định cường độ phun.
+**Văn bản.** Có sẵn QCVN 10:2025/BCA, QCVN 01:2019/BCA (kho, cảng, trạm khí đốt) từ Công báo và QCVN 06:2022 hợp nhất Sửa đổi 1:2023. TCVN có bản quyền: bỏ file `.pdf` hoặc `.txt` của bạn vào `.claude/skills/to-doi-pccc/van-ban/rieng/` (không lên git). Thiếu TCVN 7336 thì agent sprinkler không tự khẳng định cường độ phun.
 
 **Tra nhanh:** `python .claude/skills/to-doi-pccc/scripts/tra.py --dieu H.2.9 --vb 10`
 

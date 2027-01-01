@@ -1,6 +1,6 @@
 """AI-03: họng nước chữa cháy trong nhà. Mặt bằng tầng 1 (HN-T1), sơ đồ đứng (HN-SD), tính cho cả ba tầng."""
 import math
-from shapely.geometry import LineString, Point
+from shapely.geometry import LineString, Point, box
 from shapely.ops import substring, unary_union
 
 so = lambda v, n=1: f"{v:.{n}f}".replace(".", ",")
@@ -24,7 +24,7 @@ VOI_TOI = VOI + TIA_BANG
 yC = dict(k.truc_y)["C"]
 mat = yC - 110  # mặt Nam tường trục C
 TU = [(5125, mat - 125), (39175, mat - 125)]
-ONG_DUNG = [(5125, yC + 220), (39640, mat - 190)]
+ONG_DUNG = [(5125, yC + 240), (39640, mat - 190)]
 for t in TANG:
     p.vat.setdefault(t, p.vat["T1"])  # tầng 2, 3 khung chưa có đồ đạc: giả định như tầng 1
 chan = {t: unary_union([k.tuong_lien(t), *[c for _, c in k.cot()]]) for t in TANG}
@@ -45,80 +45,110 @@ for t in TANG:
 XA = max(v[0] for v in xa.values())
 print("xa nhất:", sorted(((v[0], *a) for a, v in xa.items()), reverse=True)[:6], "| tầm với", round(VOI_TOI, 2), "| điểm tia bị tường chắn:", tia_vuong)
 
-# ---- 3. Mạng ống: tuyến trên mặt bằng, chiều dài đo từ tuyến
-Z_BOM, Z_NGAM, Z_TREO = -.45, -.9, 3.4
-NHA_BOM = (42600, 25700, 47600, 29000)
-VAO = (47700, 13900)
-NGAM = [(NHA_BOM[2], 27300), (50200, 27300), (50200, VAO[1]), VAO]
+cua_vuong = [c.bounds for t in TANG for c in k.quet_cua(t) for x, y in TU if c.intersects(box(x - 350, y - 125, x + 350, y + 125))]
+print("tủ vướng cửa:", cua_vuong)
+
+# ---- 3. Mạng ống: tuyến đo trên mặt bằng; cục bộ tính theo K từng phụ kiện
+nb = ct["nha_bom"]
+NHA_BOM = (*nb["bien"][0], *nb["bien"][2])
+Z_BOM, Z_NGAM, Z_TREO = nb["cot_san"] / 1000, -.9, 3.4  # treo dưới đáy dầm trục (+3,500)
+VAO, RE = (47700, 13900), (50200, 13900)
+NGAM = [(NHA_BOM[2], 31500), (RE[0], 31500), RE, VAO]
+TRU = (31200, -750)  # trụ cho xe lấy nước: mặt Nam, đoạn sảnh không có lam, ngoài mái sảnh
+NGAM_TRU = [RE, (RE[0], -2000), (TRU[0], -2000), TRU]
 yT = mat - 320  # ống treo, tránh mép ô thông tầng phía trên
 TREO2 = [VAO, (46700, VAO[1]), (46700, yT), (ONG_DUNG[1][0], yT)]
-TREO1 = [(ONG_DUNG[1][0], yT), (ONG_DUNG[0][0], yT), ONG_DUNG[0]]
+TREO1 = [(ONG_DUNG[1][0], yT), (ONG_DUNG[0][0], yT)]
+TIEP, LEN = (-260, 14500), (400, yT)  # họng chờ: tường Tây, không có lam
+Z_TIEP = .55  # cao 1,0 m so với nền -0,450
+NOI = [(-110, TIEP[1]), (LEN[0], TIEP[1]), LEN, (ONG_DUNG[0][0], yT)]
+L_NOI = LineString(NOI).length / 1000 + Z_TREO - Z_TIEP
 dai = lambda ds: LineString(ds).length / 1000
-CB = 1.3  # tổn thất cục bộ 30%
-ong = [("B", "V", 80, 5 + dai(NGAM) + (Z_BOM - Z_NGAM) + (Z_TREO - Z_NGAM)), ("V", "Đ2", 80, dai(TREO2)), ("Đ2", "Đ1", 80, dai(TREO1))]
-nut = {"V": {"z": Z_TREO}, "Đ1": {"z": Z_TREO}, "Đ2": {"z": Z_TREO}}
-HONG = []
+CUT, TE_T, TE_R, CHAN, GOC, THU = .9, .6, 1.8, .2, 5, .5  # cút 90, tê thẳng, tê rẽ, van chặn mở, van góc DN50, côn thu
+L_TRAM = 5
+TANG_Z = {t: COT[t] + Z_HONG for t in TANG}
+
+
+def tuyen(d, i):
+    """Các đoạn nối tiếp từ đầu đẩy bơm tới họng tầng i, ống đứng d: (tên, DN, L, tổng K)."""
+    z = TANG_Z[TANG[i]]
+    ds = [("Trong trạm, chỉ dọc đường", 80, L_TRAM, 0),
+          ("Chôn ngầm vào nhà", 80, dai(NGAM) + (Z_BOM - Z_NGAM) + (Z_TREO - Z_NGAM), 5 * CUT + TE_R),
+          ("Treo trần tới Đ2", 80, dai(TREO2), 2 * CUT + CHAN + (TE_R if d == "2" else TE_T))]
+    if d == "1":
+        ds.append(("Treo trần tới Đ1", 80, dai(TREO1), TE_R))
+    ngang = LineString([(ONG_DUNG[int(d) - 1][0], yT), ONG_DUNG[int(d) - 1]]).length / 1000
+    ds.append((f"Ống đứng Đ{d}", 65, ngang + abs(z - Z_TREO), CUT + CHAN + TE_R + (TE_T if i == 2 else 0) + TE_R))
+    return ds + [("Nhánh, van góc", 50, .6, THU + GOC)]
+
+
+def mat_ap(ds, q, he=lambda D: 1):
+    """[(h dọc, h cục bộ)] từng đoạn khi lưu lượng q L/s; he(DN): số họng cùng chạy qua đoạn đó."""
+    return [(p.ton_that(q * he(D), D, L), K * p.van_toc(q * he(D), D) ** 2 / 19.62) for _, D, L, K in ds]
+
+
+def ap_that(H, d, i, he=lambda D: 1):
+    """(áp còn tại họng m, lưu lượng L/s) khi bơm giữ cột áp H."""
+    Q, P = H7[tia[TANG[i]]]
+    Kv, q = Q / math.sqrt(P * MPA), Q
+    for _ in range(60):
+        con = H - sum(map(sum, mat_ap(tuyen(d, i), q, he))) - (TANG_Z[TANG[i]] - Z_BOM)
+        q = (q + Kv * math.sqrt(con)) / 2
+    return con, q
+
+
+HONG, CAN, MUC = [], {}, {}
 for d in ("1", "2"):
     for i, t in enumerate(TANG):
-        n, z = f"HN{i + 1}.{d}", COT[t] + Z_HONG
-        tu, zt = (f"Đ{d}", Z_TREO) if i < 2 else (f"n{d}", COT[TANG[1]] + Z_HONG)
-        if i == 1:
-            ong.append((tu, f"n{d}", 65, z - zt))
-            nut[f"n{d}"] = {"z": z}
-            tu, zt = f"n{d}", z
-        giua = f"m{i}{d}"
-        ong += [(tu, giua, 65, max(abs(z - zt), .1)), (giua, n, 50, .6)]
-        nut[giua], nut[n] = {"z": z}, {"z": z}
-        HONG.append((n, t, z))
-ong_tt = [(a, b_, D, L * CB) for a, b_, D, L in ong]
-bom0 = {"B": {"z": Z_BOM}}
-
-
-def chay(n, t):
-    """Chỉ họng n làm việc ở trạng thái tính toán; trả về kết quả mạng."""
-    Q, P = H7[tia[t]]
-    return p.mang_cay("B", ong_tt, {**bom0, **nut, n: {**nut[n], "Q": Q, "Hmin": P * MPA}}, C=120)
-
-
-kq = {n: chay(n, t) for n, t, z in HONG}
-bat_loi = max(kq, key=lambda n: kq[n]["H_m"])
-H_BOM = math.ceil(kq[bat_loi]["H_m"] * 2) / 2
-thuc = {}
-for n, t, z in HONG:  # bơm giữ H_BOM: lưu lượng, áp thật tại từng họng
-    Q, P = H7[tia[t]]
-    K, q = Q / math.sqrt(P * MPA), Q
-    for _ in range(40):
-        h_ong = sum(o["h"] * (q / Q) ** 1.852 for o in kq[n]["ong"])
-        q = (q + K * math.sqrt(H_BOM - h_ong - (z - Z_BOM))) / 2
-    thuc[n] = (H_BOM - h_ong - (z - Z_BOM), q)
+        n, (Q, P) = f"HN{i + 1}.{d}", H7[tia[t]]
+        HONG.append((n, t, TANG_Z[t]))
+        MUC[n] = (d, i)
+        CAN[n] = P * MPA + TANG_Z[t] - Z_BOM + sum(map(sum, mat_ap(tuyen(d, i), Q)))
+bat_loi = max(CAN, key=CAN.get)
+H_BOM = math.ceil(CAN[bat_loi] * 2) / 2
+thuc = {n: ap_that(H_BOM, *MUC[n]) for n in MUC}
 Q_BOM = math.ceil(max(q for _, q in thuc.values()) * 20) / 20
 P_MAX = max(a for a, _ in thuc.values()) / MPA
 H_GIAM = .45 * MPA + Z_HONG - Z_BOM  # cột áp đẩy bơm mà họng thấp nhất chạm 0,45 MPa
 V = Q_BOM * 60 * .06
-print("họng bất lợi", bat_loi, "H", kq[bat_loi]["H_m"], "→", H_BOM, "| Q", Q_BOM, "| V", round(V, 1), "| P max", round(P_MAX, 3), "| H giảm áp", round(H_GIAM, 1))
-print({n: (kq[n]["H_m"], round(a, 1), round(q, 2)) for n, (a, q) in thuc.items()})
+# phương án hai tia cho phòng 106: hai họng tầng 1 cùng chạy, chung ống DN80
+a2, q2 = ap_that(H_BOM, "2", 0, lambda D: 2 if D == 80 else 1)
+Q2 = math.ceil(2 * q2 * 10) / 10
+xa106 = p.duong_di("T1", [(TU[0][0], TU[0][1] - 125)]).xa_nhat(p.phong("T1", "106"))[0]
+TRU_XA = 60 + math.hypot(k.truc_x[-1][1], k.truc_y[-1][1]) / 1000  # trụ công cộng tới góc xa nhất, cận trên
+print("bất lợi", bat_loi, {n: round(v, 2) for n, v in CAN.items()}, "H", H_BOM, "Q", Q_BOM, "V", round(V, 1), "Pmax", round(P_MAX, 3), "H giảm áp", round(H_GIAM, 1))
+print({n: (round(a / MPA, 3), round(q, 2)) for n, (a, q) in thuc.items()}, "| 2 tia", round(a2 / MPA, 3), Q2, "| HN1.1 tới 106", xa106, "| nối họng chờ", round(L_NOI, 1), "| tới trụ", round(dai(NGAM_TRU), 1))
 
 # ================= MẶT BẰNG
 h = b.hinh("HN-T1")
-b.tao_khoi("kh-tu", [("n", [(-350, -125), (350, -125), (350, 125), (-350, 125)], True), ("n", [(-350, -125), (350, 125)], False), ("n", [(-350, 125), (350, -125)], False)])
-b.tao_khoi("kh-tiep", [("n", [(-350, -150), (350, -150), (350, 150), (-350, 150)], True), ("c", (-170, 0), 110), ("c", (170, 0), 110)])
 T, TC = "F-TEXT", 2.2
 h.hcn("F-ZONE", *NHA_BOM)
-h.chu(T, (45100, 27900), "NHÀ BƠM, BỂ NGẦM", 2.5)
-h.chu(T, (45100, 27100), "cốt sàn -0,450 (xem TB-SD)", 2)
+h.chu(T, (45200, 32350), "NHÀ BƠM, BỂ NGẦM", 2.5)
+h.chu(T, (45200, 31550), "cốt sàn -0,450 (xem TB-SD)", 2)
 h.net("F-PIPE", NGAM)
-h.chu(T, (50550, 20600), f"DN80 chôn ngầm {so(Z_NGAM, 2)}, L = {so(dai(NGAM))} m", TC, goc=90)
+h.chu(T, (RE[0] + 350, 20600), f"DN80 chôn ngầm {so(Z_NGAM, 2)}, L = {so(dai(NGAM))} m", TC, goc=90)
 h.tron("F-PIPE", VAO, 110)
-h.net("F-PIPE", TREO2 + TREO1[1:])
+h.net("F-PIPE", TREO2 + TREO1[1:] + [ONG_DUNG[0]])
 h.khoi("F-PIPE", "van-chan", (43300, yT), ty_le=.8)
-# họng chờ tiếp nước ở tường Đông, giữa cửa sổ S1 và cửa D3
-TIEP = (48110 + 150, 15200)
+# họng chờ tiếp nước, tường Tây
 h.khoi("F-HYDR", "hong-tiep", TIEP, goc=90)
-h.net("F-PIPE", [(48110, TIEP[1]), (VAO[0], TIEP[1]), VAO])
-h.khoi("F-PIPE", "van-1-chieu", (VAO[0], 14550), goc=-90, ty_le=.8)
-h.net(T, [(48450, 15200), (51000, 11900), (51300, 11900)])
-h.chu(T, (51400, 12250), "HỌNG CHỜ TIẾP NƯỚC", TC, "trai")
-h.chu(T, (51400, 11700), "2 cửa DN65 + van 1 chiều", 2, "trai")
+h.net("F-PIPE", NOI)
+h.khoi("F-PIPE", "van-1-chieu", (LEN[0], 14780), goc=90, ty_le=.8)
+h.khoi("F-PIPE", "van-chan", (LEN[0], 15200), goc=90, ty_le=.8)
+h.tron("F-PIPE", LEN, 110)
+h.net(T, [(-410, 14300), (-1500, 13350), (-1700, 13350)])
+for i, (c, cao) in enumerate((("HỌNG CHỜ TIẾP NƯỚC", TC), (f"2 x DN65, tâm +{so(Z_TIEP, 3)} (cao 1,0 m)", 2), (f"ống nối DN80, L = {so(L_NOI)} m", 2), ("van một chiều; van chặn khóa", 2), ("MỞ, có kim báo đóng/mở", 2))):
+    h.chu(T, (-1800, 13700 - 480 * i), c, cao, "phai")
+# trụ cho xe lấy nước, mặt Nam
+h.net("F-PIPE", NGAM_TRU)
+h.khoi("F-PIPE", "van-chan", (RE[0], 12600), goc=90, ty_le=.8)
+h.khoi("F-HYDR", "tru-nuoc", TRU)
+h.chu(T, (36300, -2330), f"DN80 chôn ngầm, L = {so(dai(NGAM_TRU))} m", TC)
+h.net(T, [(TRU[0] - 250, TRU[1] - 200), (30300, -3100), (30100, -3100)])
+h.chu(T, (30000, -2900), "TRỤ CHO XE LẤY NƯỚC, 2 CỬA DN65", TC, "phai")
+h.chu(T, (30000, -3400), "van chặn thường đóng (QCVN 06, 5.1.4.8)", 2, "phai")
+h.net(T, [(RE[0] + 200, 12600), (51300, 12600)])
+h.chu(T, (51400, 12600), "van chặn trụ, thường đóng", 2, "trai")
 h.net(T, [VAO, (48900, 9700), (51300, 9700)])
 h.chu(T, (51400, 10050), "ỐNG CẤP VÀO NHÀ DN80", TC, "trai")
 h.chu(T, (51400, 9500), f"lên +{so(Z_TREO, 3)} treo trần", 2, "trai")
@@ -131,19 +161,20 @@ for i, (c, o) in enumerate(zip(TU, ONG_DUNG), 1):
         h.net("F-PIPE", [(o[0], c[1]), (c[0] + 350, c[1])])
     h.tron("F-PIPE", o, 90)
     h.khoi("F-HYDR", "hong-nuoc", c)
-for (px, py), (qx, qy), can, n in (((5125, 15640), (6700, 14350), "trai", 1), ((39175, 15640), (37900, 14350), "phai", 2)):
+for (px, py), (qx, qy), can, n in (((5125, 15640), (7400, 13900), "trai", 1), ((39175, 15640), (37900, 14350), "phai", 2)):
     d = 1 if can == "trai" else -1
     h.net(T, [(px, py), (qx - d * 150, qy)])
     h.chu(T, (qx, qy + 130), f"TỦ HN1.{n} - DN50, VÒI 20 m, LĂNG 13", TC, can)
     h.chu(T, (qx, qy - 420), f"ống đứng Đ{n} DN65, van chặn DN65", 2, can)
 # đường kéo vòi tới các điểm xa nhất
-for ma, nhan, dx, dy, can in (("101", "ĐIỂM XA NHẤT", 400, 1300, "trai"), ("105", "", -350, -100, "phai"), ("108", "", -250, 950, "phai"), ("104", "", -300, -1300, "phai"), ("102", "", 250, -1300, "trai")):
+for ma, nhan, dx, dy, can in (("101", "", 400, 1300, "trai"), ("105", "", 350, 0, "trai"), ("108", "", -250, 950, "phai"), ("104", "", -300, -1300, "phai"), ("102", "", 250, -1300, "trai")):
     L, q = xa["T1", ma]
     d = LineString(rT1.duong(q))
     h.net("F-ZONE", list(d.coords))
     h.tron("F-ZONE", q, 180)
     if d.length > VOI * 1000:
         h.tron("F-ZONE", d.interpolate(d.length - VOI * 1000).coords[0], 110)
+    nhan = "ĐIỂM XA NHẤT" if L == XA else ""
     nd = (nhan + " " if nhan else "") + f"{so(L)} m"
     yy = max(q[1] + dy, -900) if q[1] < 12000 else q[1] + dy
     h.chu("F-ZONE", (q[0] + dx, yy), nd, 2.5 if nhan else TC, can)
@@ -154,16 +185,17 @@ h.ten_hinh((24000, -7400), lop=T)
 # chú thích ký hiệu
 y = -9300
 h.chu(T, (-8000, y + 600), "KÝ HIỆU", 2.8, "trai")
-for ve, chu in ((lambda q: h.khoi("F-HYDR", "kh-tu", q), f"Tủ họng nước DN50, vòi 20 m, lăng 13: {len(TU)} tủ/tầng, cả nhà {len(HONG)}"),
-                (lambda q: h.khoi("F-HYDR", "kh-tiep", q), "Họng chờ tiếp nước 2 x DN65: 1"),
+for ve, chu in ((lambda q: h.khoi("F-HYDR", "hong-nuoc", q, chu_thich=True), f"Tủ họng nước DN50, vòi 20 m, lăng 13: {len(TU)} tủ/tầng, cả nhà {len(HONG)}"),
+                (lambda q: h.khoi("F-HYDR", "hong-tiep", q, chu_thich=True), "Họng chờ tiếp nước 2 x DN65: 1"),
+                (lambda q: h.khoi("F-HYDR", "tru-nuoc", q, chu_thich=True), "Trụ cho xe lấy nước 2 cửa DN65: 1"),
                 (lambda q: h.net("F-PIPE", (q[0] - 400, q[1]), (q[0] + 400, q[1])), "Ống cấp nước chữa cháy"),
                 (lambda q: h.tron("F-PIPE", q, 90), f"Ống đứng DN65: {len(ONG_DUNG)}"),
-                (lambda q: h.khoi("F-PIPE", "van-chan", q, ty_le=.8), "Van chặn"),
-                (lambda q: h.khoi("F-PIPE", "van-1-chieu", q, ty_le=.8), "Van một chiều"),
+                (lambda q: h.khoi("F-PIPE", "van-chan", q, ty_le=.8, chu_thich=True), "Van chặn"),
+                (lambda q: h.khoi("F-PIPE", "van-1-chieu", q, ty_le=.8, chu_thich=True), "Van một chiều"),
                 (lambda q: (h.net("F-ZONE", (q[0] - 400, q[1]), (q[0] + 400, q[1])), h.tron("F-ZONE", q, 110)), "Đường kéo vòi; chấm tròn: hết 20 m vòi")):
     ve((-7500, y))
     h.chu(T, (-6800, y), chu, TC, "trai")
-    y -= 750
+    y -= 680
 h.chu(T, (-8000, y), "Nút ấn khởi động bơm gắn trên mặt từng tủ. Ống xuyên tường", 2, "trai")
 h.chu(T, (-8000, y - 450), "chèn bịt kín, không giảm giới hạn chịu lửa của tường.", 2, "trai")
 h.bang("F-TABL", (9500, -8900), [62, 88, 98, 42], [
@@ -171,7 +203,7 @@ h.bang("F-TABL", (9500, -8900), [62, 88, 98, 42], [
     ["Số tia, lưu lượng", "1 tia x 2,5 L/s (≤10 tầng, ≤25 000 m³)", f"1 tia x {so(H7[tia['T1']][0])} L/s", "Bảng H.5"],
     ["Tia đặc, tầng 1", f"≥ {so(cao_khu['T1'])} m (sàn tới đỉnh vòm thông tầng)", f"{tia['T1']} m: {so(H7[tia['T1']][0])} L/s, {so(H7[tia['T1']][1], 3)} MPa", "H.2.7, Bảng H.7"],
     ["Tầm với (xa nhất)", f"≤ 20 m vòi + {so(TIA_BANG)} m tia = {so(VOI_TOI)} m", f"{so(XA)} m theo đường đi, vòng kệ, bàn", "H.2.7"],
-    ["Cột áp đầu đẩy bơm", f"họng bất lợi {bat_loi}: {so(kq[bat_loi]['H_m'])} m", f"Q = {so(Q_BOM, 2)} L/s; H = {so(H_BOM)} m", "H.2.1, H.2.7"],
+    ["Cột áp đầu đẩy bơm", f"họng bất lợi {bat_loi}: {so(CAN[bat_loi])} m", f"Q = {so(Q_BOM, 2)} L/s; H = {so(H_BOM)} m", "H.2.1, H.2.7"],
     ["Thời gian, nước dự trữ", "1 h", f"60 min; {so(V)} m³", "H.2.9"],
     ["Áp giữa van và đầu nối", "≤ 0,45 MPa, quá thì giảm áp", f"{so(P_MAX, 2)} MPa khi bơm ở H tính toán", "H.2.6"],
     ["Cao miệng họng", "1,20 ± 0,15 m", f"{so(Z_HONG, 2)} m", "H.2.12"]], cao=6.5, lop_chu=T)
@@ -179,7 +211,7 @@ h.bang("F-TABL", (9500, -8900), [62, 88, 98, 42], [
 # ================= SƠ ĐỒ ĐỨNG: cao độ đúng tỷ lệ, chiều ngang ước lệ
 s = b.hinh("HN-SD")
 Y = lambda z: 7000 + z * 1000
-X0, X1, HO = 4200, 36800, (13000, 19800)  # HO: ô thông tầng
+X0, X1, HO = 4200, 37900, (14600, 21400)  # HO: ô thông tầng
 mai = k.cao_mai() / 1000
 s.net("F-ZONE", (X0, Y(0)), (X1 - 7200, Y(0)))
 for z in [COT[t] for t in TANG[1:]] + [mai]:
@@ -209,15 +241,16 @@ s.khoi("F-PUMP", "van-1-chieu", (bx + 2900, yb), goc=180)
 s.khoi("F-PUMP", "van-chan", (bx + 1700, yb))
 s.chu(T, (bx + 3200, Y(1.45)), f"Q = {so(Q_BOM, 2)} L/s; H = {so(H_BOM)} m", TC)
 s.chu(T, (bx - 1000, Y(Z_NGAM) - 350), "DN80 chôn ngầm", TC)
-# họng tiếp nước
+# trụ cho xe lấy nước
 xn = bx - 2300
-s.net("F-PIPE", (xn, Y(1)), (xn + 1150, Y(1)))
-s.khoi("F-PUMP", "van-1-chieu", (xn + 550, Y(1)), goc=180)
-s.khoi("F-HYDR", "hong-tiep", (xn + 1300, Y(1)), goc=90)
-s.chu(T, (xn + 250, Y(2.25)), "HỌNG CHỜ", 2, "trai")
-s.chu(T, (xn + 250, Y(1.8)), "2 x DN65", 2, "trai")
+xt = xn + 1300
+s.net("F-PIPE", (xt, Y(Z_NGAM)), (xt, Y(0)))
+s.khoi("F-PUMP", "van-chan", (xt, Y(-.35)), goc=90, ty_le=.8)
+s.khoi("F-HYDR", "tru-nuoc", (xt, Y(.3)))
+for i, c in enumerate(("TRỤ CHO XE", "LẤY NƯỚC", "2 x DN65")):
+    s.chu(T, (xn + 200, Y(2 - .45 * i)), c, 2, "trai")
 # ống ngang, ống đứng
-XD = {"2": 22600, "1": 8200}
+XD = {"2": 23800, "1": 9600}
 yn = Y(Z_TREO)
 s.net("F-PIPE", (xn, yn), (XD["2"] + 200, yn))
 s.cung("F-PIPE", (XD["2"], yn), 200, 0, 180)
@@ -225,6 +258,17 @@ s.net("F-PIPE", (XD["2"] - 200, yn), (XD["1"] + 1500, yn), (XD["1"] + 1500, Y(2.
 s.net("F-PIPE", (XD["2"] + 1500, yn), (XD["2"] + 1500, Y(2.7)), (XD["2"], Y(2.7)))
 s.khoi("F-PUMP", "van-chan", (XD["2"] + 2700, yn))
 s.chu(T, (g, yn + 330), f"DN80, +{so(Z_TREO, 3)}, L = {so(dai(TREO1))} m", TC)
+# họng chờ tiếp nước nối vào cuối ống treo
+xc = XD["1"] - 1900
+s.net("F-PIPE", (XD["1"] + 1500, yn), (XD["1"] + 200, yn))
+s.cung("F-PIPE", (XD["1"], yn), 200, 0, 180)
+s.net("F-PIPE", (XD["1"] - 200, yn), (xc, yn), (xc, Y(Z_TIEP)), (5450, Y(Z_TIEP)))
+s.khoi("F-PUMP", "van-1-chieu", (xc, Y(1.15)), goc=90)
+s.khoi("F-PUMP", "van-chan", (xc, Y(1.9)), goc=90)
+s.khoi("F-HYDR", "hong-tiep", (5300, Y(Z_TIEP)), goc=90)
+s.chu(T, (4300, Y(1.65)), "HỌNG CHỜ", 2, "trai")
+s.chu(T, (4300, Y(1.2)), f"2 x DN65, +{so(Z_TIEP, 2)}", 2, "trai")
+s.chu(T, (xc + 250, Y(1.9)), "khóa MỞ", 2, "trai")
 for d, x in XD.items():
     s.net("F-PIPE", (x, Y(.45)), (x, Y(COT["T3"] + 2.4)))
     s.khoi("F-PUMP", "van-chan", (x + 750, Y(2.7)))
@@ -244,39 +288,43 @@ s.chu(T, (18500, 1900), "Cao độ đúng tỷ lệ 1:100, chiều ngang ước 
 # bảng tính tuyến bất lợi
 bx0 = 38600
 s.chu(T, (bx0, 28900), f"TÍNH THỦY LỰC, HỌNG BẤT LỢI {bat_loi} (Hazen-Williams, C = 120)", 2.8, "trai")
-ten = {"B-V": "Bơm - ống đứng vào nhà", "V-Đ2": "Treo trần tới Đ2", "Đ2-Đ1": "Treo trần tới Đ1"}
-L0 = {(a, c): L for a, c, D, L in ong}
-di = [o for o in kq[bat_loi]["ong"] if o["Q"] > 0]
-hang = [[ten.get(f"{o['tu']}-{o['den']}", f"Ống đứng {o['tu']}" if o["D"] == 65 else "Nhánh vào họng"), str(o["D"]), so(L0[o["tu"], o["den"]]), so(o["L"]), so(o["Q"]), so(o["v"], 2), so(o["h"], 2)] for o in di]
-h_ong, (Qt, Pt) = sum(o["h"] for o in di), H7[tia[dict((n, t) for n, t, _ in HONG)[bat_loi]]]
-zb = dict((n, z) for n, _, z in HONG)[bat_loi]
-s.bang("F-TABL", (bx0, 28300), [66, 24, 32, 36, 30, 32, 32], [["ĐOẠN", "DN", "L (m)", "L x 1,3 (m)", "Q (L/s)", "v (m/s)", "h (m)"], *hang], cao=6.5, lop_chu=T)
-y = 28300 - 650 * (len(hang) + 1) - 700
+d0, i0 = MUC[bat_loi]
+Qt, Pt = H7[tia[TANG[i0]]]
+ds0 = tuyen(d0, i0)
+tt = mat_ap(ds0, Qt)
+hang = [[n, str(D), so(L), so(K), so(p.van_toc(Qt, D), 2), so(a, 2), so(c, 2)] for (n, D, L, K), (a, c) in zip(ds0, tt)]
+h_ong, zb = sum(map(sum, tt)), TANG_Z[TANG[i0]]
+s.bang("F-TABL", (bx0, 28300), [72, 24, 30, 30, 30, 32, 34], [["ĐOẠN", "DN", "L (m)", "TỔNG K", "v (m/s)", "h dọc (m)", "h cục bộ (m)"], *hang], cao=6.5, lop_chu=T)
+y = 28300 - 650 * (len(hang) + 1) - 300
+s.chu(T, (bx0, y), f"Q = {so(Qt)} L/s. K: cút 0,9; tê thẳng 0,6; tê rẽ 1,8; van chặn 0,2; côn thu 0,5; van góc DN50 5,0 (trị số sổ tay thủy lực).", 2, "trai")
+y -= 400
 s.bang("F-TABL", (bx0, y), [150, 102], [
     ["CỘT ÁP TẠI ĐẦU ĐẨY BƠM", "m CỘT NƯỚC"],
-    [f"Áp tại họng: tia {tia['T1']} m, lăng 13, vòi 20 m ({so(Pt, 3)} MPa, Bảng H.7)", so(Pt * MPA, 2)],
+    [f"Áp tại họng: tia {tia[TANG[i0]]} m, lăng 13, vòi 20 m ({so(Pt, 3)} MPa, Bảng H.7)", so(Pt * MPA, 2)],
     [f"Chênh cao: họng +{so(zb, 2)}, sàn nhà bơm {so(Z_BOM, 2)}", so(zb - Z_BOM, 2)],
-    ["Tổn thất đường ống, kể cả cục bộ 30%", so(h_ong, 2)],
-    ["Cộng", f"{so(kq[bat_loi]['H_m'], 2)}, lấy {so(H_BOM)}"],
+    ["Tổn thất dọc đường và cục bộ", so(h_ong, 2)],
+    ["Cộng", f"{so(CAN[bat_loi], 2)}, lấy {so(H_BOM)}"],
     ["Lưu lượng lớn nhất khi họng gần bơm mở", f"{so(Q_BOM, 2)} L/s"],
     [f"Nước dự trữ: {so(Q_BOM, 2)} L/s x 60 min", f"{so(V)} m³"]], cao=6.5, lop_chu=T)
-y -= 650 * 7 + 700
+y -= 650 * 7 + 500
 s.bang("F-TABL", (bx0, y), [30, 32, 52, 46, 46, 46], [
     ["HỌNG", "z (m)", "TRẦN CAO NHẤT (m)", "TIA ĐẶC (m)", "CẦN (MPa)", "CÓ (MPa)"],
     *[[n, f"+{so(z, 2)}", so(cao_khu[t]), str(tia[t]), so(H7[tia[t]][1], 3), so(thuc[n][0] / MPA, 3)] for n, t, z in HONG]], cao=6.5, lop_chu=T)
-y -= 650 * 7 + 600
+y -= 650 * 7 + 500
 for i, c in enumerate(("GHI CHÚ",
                        "1. Bơm khởi động từ xa bằng nút ấn tại từng tủ và tự động khi tụt áp đường ống; không đặt bể áp lực (H.2.8).",
                        f"2. Cột áp bơm khi khóa van ≤ {so(H_GIAM)} m thì không cần giảm áp ở họng; cao hơn phải giảm áp tại tủ (H.2.6).",
                        "3. Tầng 2, 3 đặt tủ, ống đứng đúng vị trí tầng 1. Đồ đạc tầng 2, 3 giả định như tầng 1.",
-                       "4. Ống đứng Đ1 nằm trong WC nam, sau lưng tủ; ống ngang chạy dưới trần tầng 1, sát trục C.",
-                       "5. Giả định: cục bộ 30%, ống trong trạm bơm 5 m, cao treo ống phải soát với dầm.")):
+                       f"4. Ống treo +{so(Z_TREO, 3)}, dưới đáy dầm trục +3,500. Ống đứng Đ1 nằm trong WC nam, sau lưng tủ.",
+                       "5. Trong trạm chỉ tính 5 m ống DN80 dọc đường; phụ kiện trong trạm do TB-SD cộng.",
+                       f"6. Họng chờ: tường Tây, tâm +{so(Z_TIEP, 3)}, ống nối DN80, van một chiều, van chặn khóa MỞ có kim báo. Có biển ghi khu vực phục vụ.",
+                       "7. Trụ cho xe lấy nước: mặt Nam, phía đường khu vực; chỉ cấp được lưu lượng của bơm.")):
     s.chu(T, (bx0, y - 480 * i), c, 2.5 if i == 0 else 2, "trai")
 
 for i, (kh, chu) in enumerate((("van-chan", "van chặn"), ("van-1-chieu", "van một chiều"), ("ap-ke", "áp kế"), ("bom", "bơm chữa cháy"))):
-    s.khoi("F-PUMP", kh, (bx0 + 300 + 6000 * i, 6900), ty_le=.8)
-    s.chu(T, (bx0 + 750 + 6000 * i, 6900), chu, TC, "trai")
-s.chu(T, (bx0, 7900), "KÝ HIỆU", 2.5, "trai")
+    s.khoi("F-PUMP", kh, (bx0 + 300 + 6000 * i, 5700), ty_le=.8, chu_thich=True)
+    s.chu(T, (bx0 + 750 + 6000 * i, 5700), chu, TC, "trai")
+s.chu(T, (bx0, 6600), "KÝ HIỆU", 2.5, "trai")
 
 # ================= BẢN KHAI
 V10 = "QCVN 10:2025/BCA "
@@ -293,17 +341,20 @@ b.khai("hong-nuoc", [
     R("Khởi động bơm", "H.2.8", "Khi lắp đặt hệ thống họng nước chữa cháy trong nhà được điều khiển tự động thì không cần xem xét đến bể nước áp lực", "tự động hoặc từ xa; nếu không phải có bể áp lực", "tự động theo tụt áp và nút ấn tại tủ", True),
     R("Thời gian", "H.2.9", "thời gian làm việc của họng nước là 1 h", "1 h", f"60 min, {so(V)} m³", True),
     R("Cao miệng họng", "H.2.12", "1,20 m ± 0,15 m so với mặt sàn", "1,20 ± 0,15 m", f"{so(Z_HONG, 2)} m", abs(Z_HONG - 1.2) <= .15),
-    R("Họng chờ tiếp nước", "H.2.13", "phải có họng chờ tiếp nước lắp đặt ở ngoài nhà", "ngoài nhà, ≥ DN65, van một chiều", "tường Đông, gần góc 7-C, 2 x DN65, van một chiều", True),
-    R("Vị trí tủ", "H.2.14", "tại các sảnh, hành lang, lối đi và những chỗ dễ tiếp cận khác", "cạnh lối vào buồng thang, sảnh; không cản thoát nạn", "cạnh lối vào thang 1; cạnh lối vào sảnh thang máy và thang 2; ngoài vùng mở cửa", not any(c.intersects(Point(*q).buffer(125)) for q in TU for c in k.quet_cua("T1"))),
+    R("Họng chờ tiếp nước", "H.2.13", "phải có họng chờ tiếp nước lắp đặt ở ngoài nhà", "ngoài nhà, ≥ DN65, van một chiều, thể hiện đóng/mở", f"tường Tây ({TIEP[0]}, {TIEP[1]}), không có lam, xe tới theo đường nội bộ; 2 x DN65, tâm +{so(Z_TIEP, 3)}, ống nối DN80; van một chiều; van chặn khóa mở có kim báo", True),
+    R("Họng cho xe lấy nước (QCVN 10)", "H.2.19", "hệ thống họng nước chữa cháy và hệ thống chữa cháy sprinkler tự động phải có đường ống kết nối từ trạm bơm", "viết cho nhà có cả họng nước và sprinkler; nhà này không có sprinkler", "vẫn đặt, theo mức của QCVN 06", True),
+    {**R("Trụ cho xe lấy nước (QCVN 06)", "", "trụ cấp nước chữa cháy loại 03 cửa hoặc loại 02 cửa DN65 đặt ở vị trí mặt bên ngoài tường công trình", "≥ 1 trụ 2 cửa DN65 nối từ trạm bơm, mặt ngoài, phía đường", f"1 trụ 2 cửa DN65, mặt Nam ({TRU[0]}, {TRU[1]}), DN80 L = {so(dai(NGAM_TRU))} m", True), "can_cu": "QCVN 06:2022/BXD 5.1.4.8"},
+    R("Miễn cấp nước ngoài nhà", "2.3.2", "nằm trong bán kính 400 m tính từ trụ cấp nước chữa cháy", "trụ ≤ 400 m tới mọi điểm của nhà, đủ 15 L/s (Bảng H.2)", f"trụ công cộng cách góc Tây Nam 60 m, tới góc xa nhất ≤ {so(TRU_XA, 0)} m, bảo đảm 15 L/s", TRU_XA <= 400),
+    R("Vị trí tủ", "H.2.14", "tại các sảnh, hành lang, lối đi và những chỗ dễ tiếp cận khác", "cạnh lối vào buồng thang, sảnh; không cản thoát nạn", "cạnh lối vào thang 1; cạnh lối vào sảnh thang máy và thang 2; ngoài vùng mở cửa", not cua_vuong),
     R("Van cô lập", "H.2.17", "mỗi đoạn ống chỉ khóa nhiều nhất là 5 họng nước chữa cháy trên cùng một tầng", "≤ 5 họng/tầng", "van DN65 từng ống đứng: 1 họng/tầng", True),
     R("Phương án trang bị", "H.2.18", "Phương án 1: sử dụng các họng nước chữa cháy lưu lượng trung bình", "phương án 1 cho mọi công trình", "họng DN50, trên 1,5 L/s", min(H7[c][0] for c in tia.values()) > 1.5)],
-    thong_so={"dem": {"hong-nuoc": len(TU), "hong-tiep": 1}, "so_tia": 1, "tong_so_hong": len(HONG), "xa_nhat_m": XA, "hong_bat_loi": bat_loi, "lang_mm": 13, "voi_m": VOI},
-    giao={"bom-be": {"Q_Ls": Q_BOM, "H_m": H_BOM, "t_ph": 60, "dong_thoi": True, "H_khoa_van_max_m": round(H_GIAM, 1),
-                     "ghi": "H tính từ sàn nhà bơm -0,450, đã gồm 5 m ống DN80 trong trạm; ống ra DN80"},
+    thong_so={"dem": {"hong-nuoc": len(TU), "hong-tiep": 1, "tru-nuoc": 1}, "so_tia": 1, "tong_so_hong": len(HONG), "xa_nhat_m": XA, "hong_bat_loi": bat_loi, "lang_mm": 13, "voi_m": VOI},
+    giao={"bom-be": {"Q_Ls": Q_BOM, "H_m": H_BOM, "t_ph": 60, "dong_thoi": True, "H_khoa_van_max_m": round(H_GIAM, 1), "h_tram_da_tinh_m": round(p.ton_that(Q_BOM, 80, L_TRAM), 3),
+                     "ghi": "H tính từ sàn nhà bơm -0,450, đã gồm tổn thất dọc 5 m ống DN80 trong trạm, CHƯA gồm phụ kiện trong trạm; ống ra DN80; thêm nhánh DN80 tới trụ cho xe lấy nước"},
           "dien": {"P_kW": 0}, "lien_dong": [["nút ấn", "bơm chữa cháy"], ["tụt áp đường ống", "bơm chữa cháy"]]},
     can_quyet=[
         f"Chiều cao tia ở ô thông tầng. Đang lấy tới đỉnh vòm +{so(dinh)} (tia 16 m, {so(H7[16][0])} L/s, H = {so(H_BOM)} m). Nếu cơ quan thẩm duyệt cho tính tới trần tầng (tia 6 m, lăng 16: 2,6 L/s, 0,100 MPa) thì bơm nhỏ đi, nhưng họng tầng 1 không phun tới mái ô thông tầng.",
-        "Cấp nước ngoài nhà. Khung ghi không bắt buộc theo Bảng C.1, nhưng 2.3.2 và Bảng C.1 mục 10 còn tùy khu đất: cần chủ đầu tư xác nhận có trụ hoặc bến lấy nước trong 400 m, đủ 15 L/s (Bảng H.2, F2, 3 tầng, 15 000 m³). Không có thì thêm hệ nuoc-ngoai, khoảng 54 m³ cho 1 h theo H.1.3.3.",
-        "Khởi động bơm theo tụt áp cần bơm bù áp. Nếu chỉ dùng nút ấn tại tủ (điều khiển từ xa, H.2.8 cho phép) thì bỏ được bơm bù nhưng người dùng phải nhớ ấn nút.",
-        "Họng chờ tiếp nước đặt ở tường Đông. Cần mặt bằng tổng thể để xác nhận xe chữa cháy tới được; QCVN 06 Bảng 14 có nêu 18 m từ đường xe tới họng tiếp nước cho trường hợp miễn bãi đỗ.",
-        "Cao treo ống +3,400 và tuyến sát trục C phải soát với dầm và trần: khung chưa có kết cấu dầm. Vướng thì đổi cao treo, H thay đổi không đáng kể."])
+        f"Phòng thảo luận 106, ba tầng. Nếu có thiết bị nghe nhìn để hội thảo, sinh hoạt thì Bảng H.5 mục 3 (≤ 300 chỗ) đòi 2 tia x 2,5 L/s, từ 2 tủ ở 2 ống đứng khác nhau (H.2.11). HN1.1 cách điểm xa nhất của phòng {so(xa106)} m, quá tầm {so(VOI_TOI)} m, nên phải thêm ống đứng Đ3 và 3 tủ gần cửa D5; lưu lượng thành khoảng {so(Q2)} L/s, nước {so(Q2 * 3.6)} m³, H vẫn khoảng {so(H_BOM)} m (họng còn {so(a2 / MPA, 2)} MPa). Đang vẽ 1 tia, coi 106 không có thiết bị nghe nhìn: cần chủ đầu tư xác nhận.",
+        "Họng cho xe chữa cháy lấy nước ở mặt ngoài nhà. QCVN 10 H.2.19 viết cho nhà có họng nước VÀ sprinkler, loại họng hai cửa DN65; QCVN 06 5.1.4.8 viết họng nước CŨNG NHƯ sprinkler, loại trụ 03 cửa hoặc 02 cửa DN65. Đang vẽ theo QCVN 06 (1 trụ 2 cửa, mặt Nam). Nếu thống nhất áp QCVN 10 thì bỏ được trụ và khoảng " + so(dai(NGAM_TRU), 0) + " m ống DN80.",
+        "Trụ cho xe lấy nước chỉ cấp được lưu lượng bơm họng nước (" + so(Q_BOM, 2) + " L/s); hai quy chuẩn không nêu lưu lượng. Muốn cấp nhiều hơn phải tăng bơm và bể; hiện xe lấy nước chính từ trụ công cộng 15 L/s.",
+        "Khởi động bơm theo tụt áp cần bơm bù áp. Nút ấn tại tủ là bắt buộc theo QCVN 06 5.3.3; bỏ phần tự động thì bỏ được bơm bù nhưng người dùng phải nhớ ấn nút."])

@@ -1,0 +1,1055 @@
+{
+ "du_an": "Kho xăng dầu và LPG mẫu",
+ "ky_hieu": "PCCC-KHO",
+ "ty_le": 100,
+ "thiet_bi": [
+  {
+   "ma": "TK-101",
+   "ten": "TK-101 XĂNG",
+   "loai": "bon-dung",
+   "tam": [
+    0,
+    0
+   ],
+   "D": 21000,
+   "H": 16000,
+   "chat": "xăng",
+   "mai": "mái cố định, phao trong nhôm",
+   "V_m3": 5000
+  },
+  {
+   "ma": "TK-102",
+   "ten": "TK-102 XĂNG",
+   "loai": "bon-dung",
+   "tam": [
+    36000,
+    0
+   ],
+   "D": 21000,
+   "H": 16000,
+   "chat": "xăng",
+   "mai": "mái cố định, phao trong nhôm",
+   "V_m3": 5000
+  },
+  {
+   "ma": "TK-103",
+   "ten": "TK-103 DẦU DO",
+   "loai": "bon-dung",
+   "tam": [
+    18000,
+    34000
+   ],
+   "D": 21000,
+   "H": 16000,
+   "chat": "dầu điêzen",
+   "mai": "mái cố định",
+   "V_m3": 5000
+  },
+  {
+   "ma": "DE-1",
+   "ten": "ĐÊ 1, CAO 2,2 m",
+   "loai": "de",
+   "bien": [
+    [
+     -24000,
+     -22000
+    ],
+    [
+     60000,
+     -22000
+    ],
+    [
+     60000,
+     58000
+    ],
+    [
+     -24000,
+     58000
+    ]
+   ],
+   "cao": 2200,
+   "nhan": [
+    -12000,
+    50000
+   ]
+  },
+  {
+   "ma": "V-201",
+   "ten": "V-201 LPG",
+   "loai": "bon-cau",
+   "tam": [
+    104000,
+    0
+   ],
+   "D": 13000,
+   "cao_tam": 9500,
+   "chat": "LPG (propan/butan 50/50)",
+   "ap_bar": 10,
+   "V_m3": 1150
+  },
+  {
+   "ma": "V-202",
+   "ten": "V-202 LPG",
+   "loai": "bon-cau",
+   "tam": [
+    130000,
+    0
+   ],
+   "D": 13000,
+   "cao_tam": 9500,
+   "chat": "LPG (propan/butan 50/50)",
+   "ap_bar": 10,
+   "V_m3": 1150
+  },
+  {
+   "ma": "NEN-2",
+   "ten": "NỀN DỐC 1% VỀ HỐ THU",
+   "loai": "nen",
+   "bien": [
+    [
+     90000,
+     -16000
+    ],
+    [
+     144000,
+     -16000
+    ],
+    [
+     144000,
+     20000
+    ],
+    [
+     90000,
+     20000
+    ]
+   ],
+   "nhan": [
+    117000,
+    16500
+   ]
+  },
+  {
+   "ma": "HT-2",
+   "ten": "HỐ THU",
+   "loai": "ho-thu",
+   "bien": [
+    [
+     112000,
+     26000
+    ],
+    [
+     122000,
+     26000
+    ],
+    [
+     122000,
+     32000
+    ],
+    [
+     112000,
+     32000
+    ]
+   ]
+  },
+  {
+   "ma": "P-301",
+   "ten": "BƠM XĂNG DẦU",
+   "loai": "bom",
+   "bien": [
+    [
+     70000,
+     36000
+    ],
+    [
+     80000,
+     36000
+    ],
+    [
+     80000,
+     42000
+    ],
+    [
+     70000,
+     42000
+    ]
+   ]
+  },
+  {
+   "ma": "P-302",
+   "ten": "BƠM, MÁY NÉN LPG",
+   "loai": "bom",
+   "bien": [
+    [
+     96000,
+     42000
+    ],
+    [
+     108000,
+     42000
+    ],
+    [
+     108000,
+     48000
+    ],
+    [
+     96000,
+     48000
+    ]
+   ]
+  },
+  {
+   "ma": "TX-1",
+   "ten": "XUẤT XE BỒN XĂNG DẦU",
+   "loai": "tram-xuat",
+   "bien": [
+    [
+     20000,
+     86000
+    ],
+    [
+     44000,
+     86000
+    ],
+    [
+     44000,
+     98000
+    ],
+    [
+     20000,
+     98000
+    ]
+   ]
+  },
+  {
+   "ma": "TX-2",
+   "ten": "XUẤT XE BỒN LPG",
+   "loai": "tram-xuat",
+   "bien": [
+    [
+     110000,
+     86000
+    ],
+    [
+     128000,
+     86000
+    ],
+    [
+     128000,
+     96000
+    ],
+    [
+     110000,
+     96000
+    ]
+   ]
+  },
+  {
+   "ma": "MBA-1",
+   "ten": "MBA",
+   "loai": "may-bien-ap",
+   "bien": [
+    [
+     164000,
+     78000
+    ],
+    [
+     168000,
+     78000
+    ],
+    [
+     168000,
+     82000
+    ],
+    [
+     164000,
+     82000
+    ]
+   ],
+   "cao": 3500,
+   "ghi": "2000 kVA, 1,8 m3 dầu"
+  },
+  {
+   "ma": "NH-1",
+   "ten": "NHÀ ĐIỀU KHIỂN",
+   "loai": "nha",
+   "bien": [
+    [
+     160000,
+     90000
+    ],
+    [
+     178000,
+     90000
+    ],
+    [
+     178000,
+     102000
+    ],
+    [
+     160000,
+     102000
+    ]
+   ]
+  },
+  {
+   "ma": "NB-1",
+   "ten": "BƠM CHỮA CHÁY",
+   "loai": "nha",
+   "bien": [
+    [
+     160000,
+     -36000
+    ],
+    [
+     172000,
+     -36000
+    ],
+    [
+     172000,
+     -28000
+    ],
+    [
+     160000,
+     -28000
+    ]
+   ]
+  },
+  {
+   "ma": "BN-1",
+   "ten": "BỂ NƯỚC CC",
+   "loai": "be-nuoc",
+   "tam": [
+    186000,
+    -32000
+   ],
+   "D": 18000
+  },
+  {
+   "ma": "D-VONG",
+   "ten": "",
+   "loai": "duong",
+   "bien": [
+    [
+     -34000,
+     -46000
+    ],
+    [
+     152000,
+     -46000
+    ],
+    [
+     152000,
+     70000
+    ],
+    [
+     -34000,
+     70000
+    ]
+   ],
+   "ghi": "tim đường vòng rộng 6 m"
+  },
+  {
+   "ma": "RG",
+   "ten": "",
+   "loai": "ranh-gioi",
+   "bien": [
+    [
+     -60000,
+     -60000
+    ],
+    [
+     210000,
+     -60000
+    ],
+    [
+     210000,
+     120000
+    ],
+    [
+     -60000,
+     120000
+    ]
+   ]
+  }
+ ],
+ "hinh": {
+  "KB-MB": {
+   "loai": "pccc",
+   "ten": "KỊCH BẢN CHÁY VÀ VÒNG BỨC XẠ",
+   "goc": [
+    12800,
+    12800
+   ],
+   "khung_nhin": [
+    -64000,
+    -64000,
+    214000,
+    126000
+   ],
+   "phong_to": 0.2,
+   "nen_thiet_bi": true
+  },
+  "KB-SD": {
+   "loai": "so-do",
+   "ten": "BẢNG KỊCH BẢN, NHU CẦU NƯỚC",
+   "goc": [
+    0,
+    -38000
+   ],
+   "khung_nhin": [
+    0,
+    0,
+    55600,
+    34000
+   ]
+  },
+  "BB-MB": {
+   "loai": "pccc",
+   "ten": "KHOẢNG CÁCH VÀ ĐÊ KHU BỒN",
+   "goc": [
+    72800,
+    12800
+   ],
+   "khung_nhin": [
+    -64000,
+    -64000,
+    214000,
+    126000
+   ],
+   "phong_to": 0.2,
+   "nen_thiet_bi": true
+  },
+  "BB-SD": {
+   "loai": "so-do",
+   "ten": "BẢNG KHOẢNG CÁCH, SỨC CHỨA ĐÊ",
+   "goc": [
+    60000,
+    -38000
+   ],
+   "khung_nhin": [
+    0,
+    0,
+    55600,
+    34000
+   ]
+  },
+  "PS-MB": {
+   "loai": "pccc",
+   "ten": "LÀM MÁT BẰNG PHUN SƯƠNG",
+   "goc": [
+    132800,
+    12800
+   ],
+   "khung_nhin": [
+    -64000,
+    -64000,
+    214000,
+    126000
+   ],
+   "phong_to": 0.2,
+   "nen_thiet_bi": true
+  },
+  "PS-SD": {
+   "loai": "so-do",
+   "ten": "SƠ ĐỒ VAN TRÀN, TÍNH PHUN SƯƠNG",
+   "goc": [
+    120000,
+    -38000
+   ],
+   "khung_nhin": [
+    0,
+    0,
+    55600,
+    34000
+   ]
+  },
+  "BO-MB": {
+   "loai": "pccc",
+   "ten": "CHỮA CHÁY BẰNG BỌT",
+   "goc": [
+    192800,
+    12800
+   ],
+   "khung_nhin": [
+    -64000,
+    -64000,
+    214000,
+    126000
+   ],
+   "phong_to": 0.2,
+   "nen_thiet_bi": true
+  },
+  "BO-SD": {
+   "loai": "so-do",
+   "ten": "SƠ ĐỒ TRẠM TRỘN, TÍNH BỌT",
+   "goc": [
+    180000,
+    -38000
+   ],
+   "khung_nhin": [
+    0,
+    0,
+    55600,
+    34000
+   ]
+  },
+  "MN-MB": {
+   "loai": "pccc",
+   "ten": "MẠNG VÒNG, TRỤ VÀ LĂNG GIÁ",
+   "goc": [
+    252800,
+    12800
+   ],
+   "khung_nhin": [
+    -64000,
+    -64000,
+    214000,
+    126000
+   ],
+   "phong_to": 0.2,
+   "nen_thiet_bi": true
+  },
+  "MN-SD": {
+   "loai": "so-do",
+   "ten": "THỦY LỰC MẠNG VÒNG",
+   "goc": [
+    240000,
+    -38000
+   ],
+   "khung_nhin": [
+    0,
+    0,
+    55600,
+    34000
+   ]
+  },
+  "KL-MB": {
+   "loai": "pccc",
+   "ten": "BÁO KHÍ, BÁO LỬA, ESD",
+   "goc": [
+    312800,
+    12800
+   ],
+   "khung_nhin": [
+    -64000,
+    -64000,
+    214000,
+    126000
+   ],
+   "phong_to": 0.2,
+   "nen_thiet_bi": true
+  },
+  "KL-SD": {
+   "loai": "so-do",
+   "ten": "BẢNG NGUYÊN NHÂN - HỆ QUẢ",
+   "goc": [
+    300000,
+    -38000
+   ],
+   "khung_nhin": [
+    0,
+    0,
+    55600,
+    34000
+   ]
+  },
+  "PN-MB": {
+   "loai": "pccc",
+   "ten": "VÙNG NGUY HIỂM NỔ",
+   "goc": [
+    372800,
+    12800
+   ],
+   "khung_nhin": [
+    -64000,
+    -64000,
+    214000,
+    126000
+   ],
+   "phong_to": 0.2,
+   "nen_thiet_bi": true
+  },
+  "PN-SD": {
+   "loai": "so-do",
+   "ten": "BẢNG NGUỒN PHÁT THẢI",
+   "goc": [
+    360000,
+    -38000
+   ],
+   "khung_nhin": [
+    0,
+    0,
+    55600,
+    34000
+   ]
+  },
+  "CL-MB": {
+   "loai": "pccc",
+   "ten": "VÙNG BỌC CHỊU LỬA",
+   "goc": [
+    432800,
+    12800
+   ],
+   "khung_nhin": [
+    -64000,
+    -64000,
+    214000,
+    126000
+   ],
+   "phong_to": 0.2,
+   "nen_thiet_bi": true
+  },
+  "CL-SD": {
+   "loai": "so-do",
+   "ten": "BẢNG CẤU KIỆN PHẢI BỌC",
+   "goc": [
+    420000,
+    -38000
+   ],
+   "khung_nhin": [
+    0,
+    0,
+    55600,
+    34000
+   ]
+  },
+  "TB-SD": {
+   "loai": "so-do",
+   "ten": "TRẠM BƠM CHỮA CHÁY",
+   "goc": [
+    240000,
+    -76000
+   ],
+   "khung_nhin": [
+    0,
+    0,
+    55600,
+    34000
+   ]
+  }
+ },
+ "doi": [
+  {
+   "ma": "AI-01",
+   "vai": "pccc-ht-kich-ban",
+   "he": [
+    "kich-ban"
+   ],
+   "viec": "Kịch bản cháy, bức xạ",
+   "dot": 1,
+   "giao": [
+    {
+     "hinh": "KB-MB",
+     "lop": [
+      "F-HAZA",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    },
+    {
+     "hinh": "KB-SD",
+     "lop": [
+      "F-HAZA",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-02",
+   "vai": "pccc-ht-bon-be",
+   "he": [
+    "bon-be"
+   ],
+   "viec": "Khoảng cách bồn, đê",
+   "dot": 2,
+   "giao": [
+    {
+     "hinh": "BB-MB",
+     "lop": [
+      "F-COMP",
+      "F-PATH",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    },
+    {
+     "hinh": "BB-SD",
+     "lop": [
+      "F-COMP",
+      "F-PATH",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-03",
+   "vai": "pccc-ht-phun-suong",
+   "he": [
+    "phun-suong"
+   ],
+   "viec": "Làm mát bồn, trạm xuất, MBA",
+   "dot": 2,
+   "giao": [
+    {
+     "hinh": "PS-MB",
+     "lop": [
+      "F-COOL",
+      "F-PIPE",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    },
+    {
+     "hinh": "PS-SD",
+     "lop": [
+      "F-COOL",
+      "F-PIPE",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-04",
+   "vai": "pccc-ht-bot",
+   "he": [
+    "bot"
+   ],
+   "viec": "Bọt bồn xăng dầu, đê, trạm xuất",
+   "dot": 2,
+   "giao": [
+    {
+     "hinh": "BO-MB",
+     "lop": [
+      "F-FOAM",
+      "F-PIPE",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    },
+    {
+     "hinh": "BO-SD",
+     "lop": [
+      "F-FOAM",
+      "F-PIPE",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-05",
+   "vai": "pccc-ht-mang-nuoc",
+   "he": [
+    "mang-nuoc"
+   ],
+   "viec": "Mạng vòng, trụ, lăng giá",
+   "dot": 3,
+   "giao": [
+    {
+     "hinh": "MN-MB",
+     "lop": [
+      "F-PIPE",
+      "F-HYDR",
+      "F-PUMP",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    },
+    {
+     "hinh": "MN-SD",
+     "lop": [
+      "F-PIPE",
+      "F-HYDR",
+      "F-PUMP",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-06",
+   "vai": "pccc-ht-do-khi-lua",
+   "he": [
+    "do-khi-lua"
+   ],
+   "viec": "Báo khí, báo lửa, ESD",
+   "dot": 2,
+   "giao": [
+    {
+     "hinh": "KL-MB",
+     "lop": [
+      "F-GDET",
+      "F-WIRE",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    },
+    {
+     "hinh": "KL-SD",
+     "lop": [
+      "F-GDET",
+      "F-WIRE",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-07",
+   "vai": "pccc-ht-phong-no",
+   "he": [
+    "phong-no"
+   ],
+   "viec": "Vùng nổ",
+   "dot": 2,
+   "giao": [
+    {
+     "hinh": "PN-MB",
+     "lop": [
+      "F-HAZA",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    },
+    {
+     "hinh": "PN-SD",
+     "lop": [
+      "F-HAZA",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-08",
+   "vai": "pccc-ht-boc-chiu-lua",
+   "he": [
+    "boc-chiu-lua"
+   ],
+   "viec": "Bọc chịu lửa",
+   "dot": 2,
+   "giao": [
+    {
+     "hinh": "CL-MB",
+     "lop": [
+      "F-COMP",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    },
+    {
+     "hinh": "CL-SD",
+     "lop": [
+      "F-COMP",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": "AI-09",
+   "vai": "pccc-ht-bom-be",
+   "he": [
+    "bom-be"
+   ],
+   "viec": "Trạm bơm, bể",
+   "dot": 4,
+   "giao": [
+    {
+     "hinh": "TB-SD",
+     "lop": [
+      "F-PUMP",
+      "F-PIPE",
+      "F-HYDR",
+      "F-ELEC",
+      "F-TEXT",
+      "F-DIMS",
+      "F-TABL",
+      "F-ZONE"
+     ]
+    }
+   ]
+  }
+ ],
+ "pccc": {
+  "cong_nghiep": true,
+  "tieu_chuan_chon": [
+   "QCVN 01:2019/BCA cho phần LPG",
+   "NFPA 11, NFPA 15, NFPA 30, API 2218 cho phần còn lại (chủ đầu tư chọn; kho chưa có bản gốc)"
+  ],
+  "gio_chu_dao": "Đông Nam, 3 m/s",
+  "cong_trinh": {
+   "ghi": "Công trình tự đặt để thử công cụ. Tọa độ thiết bị ở thiet_bi, mm.",
+   "nhiet_do": "10 đến 40 °C",
+   "nguon_nuoc": "Ống khu vực cấp bể 60 m3/h",
+   "ket_cau": "Chân bồn cầu: 8 cột ống thép D610x12, cao 9,5 m. Mái trạm xuất: khung thép I. Giá ống thép giữa P-301, P-302 và trạm xuất, cao 5 m.",
+   "so_lieu_tam": {
+    "bot": "Xăng, D 21 m: 4,1 L/ph.m2 cả mặt bồn, 55 phút; dầu DO 30 phút; buồng bọt: 1 buồng tới D 24 m; chất bọt AFFF 3%; lăng vòi phụ 2 x 189 L/ph trong 20 phút.",
+    "lam_mat_xang_dau": "Thành bồn liền kề 4,1 L/ph.m2 phần mặt hướng về đám cháy (1/2 chu vi); bồn cháy không có vành làm mát.",
+    "may_bien_ap": "10,2 L/ph.m2 mặt máy, 6,1 L/ph.m2 nền quanh máy, 60 phút.",
+    "chay_xang": "m = 0,055 kg/m2.s; dHc = 43 700 kJ/kg; phần bức xạ 0,3.",
+    "nguon": "Nhớ theo NFPA 11, NFPA 15, SFPE. CHƯA đối chiếu bản gốc."
+   }
+  },
+  "he": {
+   "bao-chay": {
+    "phai_co": false,
+    "can_cu": "QCVN 10:2025/BCA 1.5.9 (thuộc nhà điều khiển, nhà bơm: làm bản riêng theo mẫu dân dụng)",
+    "trich": "trước tiên cần xác định yêu cầu trang bị cho toàn bộ nhà"
+   },
+   "sprinkler": {
+    "phai_co": false,
+    "can_cu": "QCVN 10:2025/BCA 1.5.9 (thuộc nhà điều khiển, nhà bơm: làm bản riêng theo mẫu dân dụng)",
+    "trich": "trước tiên cần xác định yêu cầu trang bị cho toàn bộ nhà"
+   },
+   "khi": {
+    "phai_co": false,
+    "can_cu": "QCVN 10:2025/BCA 1.5.9 (thuộc nhà điều khiển, nhà bơm: làm bản riêng theo mẫu dân dụng)",
+    "trich": "trước tiên cần xác định yêu cầu trang bị cho toàn bộ nhà"
+   },
+   "hong-nuoc": {
+    "phai_co": false,
+    "can_cu": "QCVN 10:2025/BCA 1.5.9 (thuộc nhà điều khiển, nhà bơm: làm bản riêng theo mẫu dân dụng)",
+    "trich": "trước tiên cần xác định yêu cầu trang bị cho toàn bộ nhà"
+   },
+   "khoi": {
+    "phai_co": false,
+    "can_cu": "QCVN 10:2025/BCA 1.5.9 (thuộc nhà điều khiển, nhà bơm: làm bản riêng theo mẫu dân dụng)",
+    "trich": "trước tiên cần xác định yêu cầu trang bị cho toàn bộ nhà"
+   },
+   "tang-ap": {
+    "phai_co": false,
+    "can_cu": "QCVN 10:2025/BCA 1.5.9 (thuộc nhà điều khiển, nhà bơm: làm bản riêng theo mẫu dân dụng)",
+    "trich": "trước tiên cần xác định yêu cầu trang bị cho toàn bộ nhà"
+   },
+   "cap-bu": {
+    "phai_co": false,
+    "can_cu": "QCVN 10:2025/BCA 1.5.9 (thuộc nhà điều khiển, nhà bơm: làm bản riêng theo mẫu dân dụng)",
+    "trich": "trước tiên cần xác định yêu cầu trang bị cho toàn bộ nhà"
+   },
+   "thoat-nan": {
+    "phai_co": false,
+    "can_cu": "QCVN 10:2025/BCA 1.5.9 (thuộc nhà điều khiển, nhà bơm: làm bản riêng theo mẫu dân dụng)",
+    "trich": "trước tiên cần xác định yêu cầu trang bị cho toàn bộ nhà"
+   },
+   "loa": {
+    "phai_co": false,
+    "can_cu": "QCVN 10:2025/BCA 1.5.9 (thuộc nhà điều khiển, nhà bơm: làm bản riêng theo mẫu dân dụng)",
+    "trich": "trước tiên cần xác định yêu cầu trang bị cho toàn bộ nhà"
+   },
+   "ngan-chay": {
+    "phai_co": false,
+    "can_cu": "QCVN 10:2025/BCA 1.5.9 (thuộc nhà điều khiển, nhà bơm: làm bản riêng theo mẫu dân dụng)",
+    "trich": "trước tiên cần xác định yêu cầu trang bị cho toàn bộ nhà"
+   },
+   "dien": {
+    "phai_co": false,
+    "can_cu": "QCVN 10:2025/BCA 1.5.9 (thuộc nhà điều khiển, nhà bơm: làm bản riêng theo mẫu dân dụng)",
+    "trich": "trước tiên cần xác định yêu cầu trang bị cho toàn bộ nhà"
+   },
+   "binh": {
+    "phai_co": false,
+    "can_cu": "QCVN 10:2025/BCA 1.5.9 (thuộc nhà điều khiển, nhà bơm: làm bản riêng theo mẫu dân dụng)",
+    "trich": "trước tiên cần xác định yêu cầu trang bị cho toàn bộ nhà"
+   },
+   "drencher": {
+    "phai_co": false,
+    "can_cu": "QCVN 10:2025/BCA 1.5.9 (không có cầu cảng, không cần màn nước ngăn cháy)",
+    "trich": "trước tiên cần xác định yêu cầu trang bị cho toàn bộ nhà"
+   },
+   "nuoc-ngoai": {
+    "phai_co": false,
+    "can_cu": "QCVN 10:2025/BCA 1.5.9 (thay bằng mạng vòng chữa cháy áp cao, hệ mang-nuoc)",
+    "trich": "trước tiên cần xác định yêu cầu trang bị cho toàn bộ nhà"
+   },
+   "phun-suong": {
+    "phai_co": true,
+    "can_cu": "QCVN 01:2019/BCA 2.3.1.2 a)",
+    "trich": "các bồn chứa khí đốt (loại có áp suất) có dung tích từ 25 m3 trở lên"
+   },
+   "bot": {
+    "phai_co": true,
+    "can_cu": "QCVN 01:2019/BCA 2.3.1.3 c)",
+    "trich": "thì phải trang bị hệ thống chữa cháy cố định bằng bọt theo quy định hiện hành"
+   },
+   "bom-be": {
+    "phai_co": true,
+    "can_cu": "QCVN 10:2025/BCA H.3.1",
+    "trich": "đều phải có máy bơm dự phòng"
+   },
+   "kich-ban": {
+    "phai_co": true,
+    "can_cu": "QCVN 01:2019/BCA 2.3.5.5",
+    "trich": "được xác định theo tính toán"
+   },
+   "mang-nuoc": {
+    "phai_co": true,
+    "can_cu": "QCVN 01:2019/BCA 2.3.4.1",
+    "trich": "Trong kho chứa, cảng xuất, nhập và trạm phân phối khí đốt phải trang"
+   },
+   "do-khi-lua": {
+    "phai_co": true,
+    "can_cu": "QCVN 01:2019/BCA 2.7.1.1",
+    "trich": "Tại kho chứa, cảng xuất, nhập và trạm phân phối khí đốt phải trang bị"
+   },
+   "bon-be": {
+    "phai_co": true,
+    "can_cu": "QCVN 01:2019/BCA 1.5.5",
+    "trich": "Căn cứ vào sức chứa, kho khí đốt gồm có 3 cấp"
+   },
+   "boc-chiu-lua": {
+    "phai_co": true,
+    "can_cu": "QCVN 01:2019/BCA 2.3.1.1",
+    "trich": "chống tác động nhiệt do cháy gây ra"
+   },
+   "phong-no": {
+    "phai_co": true,
+    "can_cu": "QCVN 01:2019/BCA 2.7.3.7",
+    "trich": "phải là loại an toàn phòng nổ phù hợp với"
+   }
+  }
+ }
+}
