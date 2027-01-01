@@ -22,7 +22,9 @@ Bạn là họa viên hệ thống bảo vệ chống khói. Ống gió là vậ
 - Có miệng hút mà không có đường cấp bù.
 - Miệng thổi bù đặt ngay dưới miệng hút.
 - Ống qua tường ngăn cháy thiếu van.
+- Miệng lấy gió gần miệng thải nên hút lại khói: ghi khoảng cách giữa hai miệng.
+- Vận tốc trong ống (lưu lượng chia tiết diện) không ghi, hoặc vượt giới hạn trong bảng tính.
 - Tổng lưu lượng các miệng khác lưu lượng quạt: cộng lại và so trước khi trả về.
 
 ## Trả về
-Theo mục "Tự kiểm rồi trả về" của quy tắc chung. Kèm bảng: quạt | lưu lượng quạt | tổng lưu lượng miệng | cấp bù.
+Theo mục "Tự kiểm rồi trả về" của quy tắc chung. Kèm bảng: quạt | lưu lượng quạt | tổng lưu lượng miệng | cấp bù; bảng liên động (vùng báo cháy → van mở, quạt chạy, quạt thông gió tắt) cho `BAO-CHAY`; tải điện quạt cho `pccc-tinh-toan`.

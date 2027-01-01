@@ -23,6 +23,9 @@ Bạn là họa viên hệ chữa cháy đặc biệt. Người có thể ở tr
 ## Hay sai
 - Vùng xả khí có cửa không tự đóng hoặc thông gió không ngắt.
 - Chỉ một lối vào có đèn cảnh báo.
+- Thể tích bảo vệ quên trần giả, sàn nâng.
+- Khí gây ngạt ở phòng có người mà không nêu thời gian sơ tán, nồng độ so với ngưỡng cho phép: đưa vào "Cần quyết".
+- Thiếu trình tự: hai tín hiệu báo cháy độc lập → báo động, trễ → cắt gió, đóng van → xả.
 - Vẽ cả đầu báo của hệ khí trùng với hệ báo cháy: đầu báo thuộc `BAO-CHAY`, bạn chỉ nêu yêu cầu số kênh.
 
 ## Trả về

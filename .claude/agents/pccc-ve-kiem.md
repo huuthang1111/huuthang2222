@@ -20,6 +20,7 @@ Làm trên các file xuất trong `VE`; chỉ gọi AutoGAD khi cần nhìn thê
    - **Số lượng**: `ve.py dem` so với bảng giải pháp và bảng tính.
    - **Phủ thật**: tường, dầm, kệ che vùng phun, vùng dò, đường kéo vòi, đường nhìn.
    - **Liên động**: van khu vực, quạt, van khói, tủ xả khí đều có mô đun báo cháy.
+   - **Căn cứ**: mỗi yêu cầu ghi trên bản vẽ có điều khoản và số thiết kế; số trùng bảng giải pháp và `HOSO/00_QUY_TRINH/tri-so.json`. Số chưa `da_doi_chieu` thì liệt kê.
    - **Mã**: trục, thiết bị, địa chỉ không trùng, giống nhau giữa các tầng và sơ đồ.
 5. Gán mỗi lỗi cho đúng một agent phải sửa. Hai hệ vướng nhau: hệ vẽ sau né hệ vẽ trước, trừ khi hệ trước sai.
 

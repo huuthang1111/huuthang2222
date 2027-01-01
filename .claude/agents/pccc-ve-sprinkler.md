@@ -26,4 +26,4 @@ Bạn là họa viên hệ sprinkler. Mỗi đầu phun phải nằm trên ống
 - Đổi vị trí đầu bất lợi mà không báo `pccc-tinh-toan` tính lại.
 
 ## Trả về
-Theo mục "Tự kiểm rồi trả về" của quy tắc chung. Kèm bảng phòng: mã | nhịp thật | số đầu | diện tích một đầu, và đầu bất lợi nhất ở đâu.
+Theo mục "Tự kiểm rồi trả về" của quy tắc chung. Kèm bảng phòng: mã | nhịp thật | số đầu | diện tích một đầu, đầu bất lợi nhất ở đâu, chiều dài ống theo DN (để `pccc-tinh-toan` tính lại), số tín hiệu giám sát cần cho `BAO-CHAY`.

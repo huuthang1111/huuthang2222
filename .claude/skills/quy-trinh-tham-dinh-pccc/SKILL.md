@@ -1,6 +1,6 @@
 ---
 name: quy-trinh-tham-dinh-pccc
-description: Điều phối quy trình khép kín lập, soát và nộp hồ sơ thẩm định (thẩm duyệt) thiết kế PCCC bằng 8 sub agent pccc-*. Dùng khi người dùng muốn lập hồ sơ thẩm định PCCC mới, chạy trọn quy trình, rà soát toàn bộ hồ sơ trước khi nộp PC07 hoặc cơ quan xây dựng, xử lý một đợt góp ý từ đầu đến cuối, hoặc hỏi "hồ sơ nộp được chưa". Việc lẻ như sửa một tờ DWG hay quét từ cấm thì gọi thẳng agent hoặc skill tương ứng.
+description: Điều phối quy trình khép kín lập, soát và nộp hồ sơ thẩm định (thẩm duyệt) thiết kế PCCC bằng các sub agent pccc-*. Dùng khi người dùng muốn lập hồ sơ thẩm định PCCC mới, chạy trọn quy trình, rà soát toàn bộ hồ sơ trước khi nộp PC07 hoặc cơ quan xây dựng, xử lý một đợt góp ý từ đầu đến cuối, hoặc hỏi "hồ sơ nộp được chưa". Việc lẻ như sửa một tờ DWG hay quét từ cấm thì gọi thẳng agent hoặc skill tương ứng.
 ---
 
 # Quy trình khép kín hồ sơ thẩm định PCCC
@@ -18,8 +18,11 @@ Phiên chính điều phối: giao việc cho sub agent, hỏi người dùng, g
 | `pccc-gop-y` | Bóc tách góp ý, bảng giải trình, bảng đối chiếu | có |
 | `pccc-xuat-ho-so` | In, ghép, bộ gửi cán bộ, đóng gói | có |
 | `pccc-phap-ly` | Diện, thẩm quyền, thành phần hồ sơ, hiệu lực văn bản | không |
+| `pccc-tra-chuan` | Trị số, điều khoản, trích nguyên văn | không |
 | `pccc-soat-loi` | Đồng bộ số liệu, trình bày, từ cấm | không |
 | `pccc-tham-dinh-vien` | Đọc hồ sơ như cán bộ thụ lý, tìm lý do trả hồ sơ | không |
+
+Vẽ mới hệ thống dùng thêm 14 agent `pccc-ve-*`, do skill `ve-he-thong-pccc` điều phối ở bước 4.
 
 ## Các bước
 | Bước | Agent | Xong khi |
@@ -27,7 +30,7 @@ Phiên chính điều phối: giao việc cho sub agent, hỏi người dùng, g
 | 0. Đầu vào | phiên chính | Có thư mục hồ sơ, `ho-so.json`, quy mô công trình, giai đoạn thiết kế. Thiếu gì hỏi một lần |
 | 1. Pháp lý | `pccc-phap-ly` | Rõ thuộc diện nào, nộp cho ai, nộp gì, căn cứ còn hiệu lực |
 | 1b. Góp ý (nếu có công văn) | `pccc-gop-y` | Mỗi ý một mã `GY-xxx`, biết các tờ bị ảnh hưởng |
-| 2. Thiết kế | `pccc-thiet-ke` | Bảng yêu cầu - giải pháp - căn cứ; người dùng đã chọn ở chỗ có nhiều phương án |
+| 2. Thiết kế | `pccc-thiet-ke`, rồi `pccc-tra-chuan` cho các mã "Cần tra" | Bảng yêu cầu - giải pháp - căn cứ; người dùng đã chọn ở chỗ có nhiều phương án; phiên chính đã ghi số tra được vào `HOSO/00_QUY_TRINH/tri-so.json` |
 | 3. Tính toán | `pccc-tinh-toan` | Bảng tính gốc xong, không còn số thiếu căn cứ |
 | 4. Bản vẽ | Vẽ mới hệ thống: skill `ve-he-thong-pccc` (cần AutoGAD). Sửa, khung tên: `pccc-ban-ve`. Rồi `pccc-tinh-toan` cho bảng nhúng và thuyết minh | DWG lưu, tự kiểm tờ đã đổi, giao về `HOSO` |
 | 5. Xuất | `pccc-gop-y` (giải trình), `pccc-xuat-ho-so` | PDF mới hơn DWG, bộ gửi cán bộ so không mất nội dung |
@@ -45,6 +48,8 @@ Trước vòng đầu: đọc mục "Chuyển agent khác" trong ba báo cáo. �
 | Lỗi | Agent sửa |
 |---|---|
 | Chọn sai giải pháp, thiếu hệ thống | `pccc-thiet-ke`, rồi tính toán và bản vẽ |
+| Thiếu hoặc nghi sai trị số tiêu chuẩn | `pccc-tra-chuan` tra, `pccc-thiet-ke` sửa |
+| Sai bố trí, thiếu thiết bị trong hệ vẽ mới | agent `pccc-ve-*` của hệ đó, trên bản làm việc |
 | Sai số, lệch bảng tính, thuyết minh | `pccc-tinh-toan` |
 | Sai hình, ký hiệu, khung tên, chữ trong DWG | `pccc-ban-ve` |
 | Giải trình lệch bản vẽ | `pccc-gop-y` |

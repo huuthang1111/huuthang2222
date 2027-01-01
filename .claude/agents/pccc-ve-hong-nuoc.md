@@ -20,6 +20,7 @@ Bạn là họa viên hệ họng nước trong nhà.
 ## Hay sai
 - Vòng tròn phủ qua tường nên bản vẽ trông đủ mà vòi không tới được phòng cuối.
 - Tủ họng không có ống, hoặc trục lệch nhau giữa hai tầng.
+- Van giám sát mà báo cháy không có tín hiệu: nêu số tín hiệu cần cho `BAO-CHAY`.
 - Tủ chắn vào bề rộng lối đi tối thiểu.
 
 ## Trả về

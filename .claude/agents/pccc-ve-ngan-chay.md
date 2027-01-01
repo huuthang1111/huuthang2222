@@ -21,7 +21,8 @@ Bạn là họa viên phần ngăn cháy lan và giao thông chữa cháy.
 - Đường ranh khoang cháy đứt ở cửa hoặc ở trục thông tầng.
 - Tường có nhãn chịu lửa nhưng cửa trên tường không có.
 - Kích thước đường ghi bằng chữ, không khớp hình. Dùng `dim_aligned` đo thật.
+- Khoảng cách chỉ đo một cạnh: phải có từng nhà và từng cạnh ranh đất.
 - Khoảng cách đo từ tim trục thay vì từ mép ngoài kết cấu.
 
 ## Trả về
-Theo mục "Tự kiểm rồi trả về" của quy tắc chung. Kèm bảng khoang: tên | diện tích | giới hạn cho phép | căn cứ, và danh sách lỗ mở chưa có cửa.
+Theo mục "Tự kiểm rồi trả về" của quy tắc chung. Kèm bảng khoang: tên | diện tích | giới hạn cho phép | căn cứ, và danh sách lỗ mở chưa có cửa, và bảng khoảng cách đo được: cạnh | đo | yêu cầu | căn cứ.

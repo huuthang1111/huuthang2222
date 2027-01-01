@@ -23,7 +23,10 @@ Bạn là họa viên hệ báo cháy và âm thanh thông báo. Thiết bị n�
 - Đầu báo lửa, tia chiếu bị giá kệ hoặc ống gió che: vẽ đường nhìn.
 - Đầu dò khí đặt sai cao độ so với tỷ trọng khí.
 - Có van khu vực hoặc quạt mà không có mô đun tương ứng: đếm hai bên và so.
+- Nút ấn kiểm bằng khoảng cách thẳng xuyên tường: phải đo theo đường đi thật.
+- Sơ đồ liên động thiếu loại mô đun hoặc chiều tín hiệu.
+- Phòng không có đầu báo mà chưa có căn cứ miễn: đưa vào "Cần quyết", không tự miễn.
 - Một loop vượt số địa chỉ cho phép trong bảng tính.
 
 ## Trả về
-Theo mục "Tự kiểm rồi trả về" của quy tắc chung. Kèm bảng loop: số thiết bị theo loại | tổng | giới hạn; bảng đối chiếu thiết bị hệ khác với mô đun.
+Theo mục "Tự kiểm rồi trả về" của quy tắc chung. Kèm bảng loop: số thiết bị theo loại | tổng | giới hạn | còn dự phòng; bảng đối chiếu thiết bị hệ khác với mô đun.

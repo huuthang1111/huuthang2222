@@ -5,7 +5,7 @@ description: Điều phối nhiều sub agent cùng vẽ mới các hệ thống
 
 # Vẽ hệ thống PCCC bằng nhiều agent
 
-Người điều phối là **phiên chính**: phiên thường nạp skill này, hoặc phiên mở bằng `claude --agent pccc-ve-dieu-phoi`. Không giao việc điều phối cho sub agent, vì sub agent không gọi được agent khác. Agent vẽ không thấy hội thoại và không hỏi được người dùng, nên mọi thứ cần biết phải nằm trong file hoặc lời giao việc.
+Người điều phối là **phiên chính** nạp skill này. Không giao việc điều phối cho sub agent, vì sub agent không gọi được agent khác. Agent vẽ không thấy hội thoại và không hỏi được người dùng, nên mọi thứ cần biết phải nằm trong file hoặc lời giao việc. Ghi trạng thái vào `VE/trang-thai.md` sau mỗi bước: đợt xong, file mốc, lỗi còn mở, quyết định của người dùng (nguyên văn); bắt đầu lại thì đọc file này trước.
 
 `QV` = thư mục chứa file này. `VE` = `HOSO/00_QUY_TRINH/ve`. `CC` = `cong-cu/` của plugin `ho-so-tham-dinh-pccc`. Windows đặt `PYTHONUTF8=1`; đường dẫn luôn trong ngoặc kép.
 
@@ -41,7 +41,7 @@ Muốn nhiều agent hơn ở nhà nhiều tầng: chia một hệ theo khu, ví
 ## Bước 1. Chuẩn bị (một mình, chưa giao ai)
 1. `CC/hoso.py sao-luu`, rồi `CC/hoso.py lam-viec` ra thư mục **ngoài** `HOSO`, kèm xref. Không vẽ lên file gốc.
 2. `open_drawing` bản làm việc. `get_context`: đơn vị, lớp, khối. Mặt bằng ở Model Space; AutoGAD chỉ vẽ được ở đó, khung tên trên layout giao `pccc-ban-ve`.
-3. Chép `QV/references/phan-cong.mau.json` vào `VE/phan-cong.json` và điền: khu (hai góc), lớp, khối, kiểu chữ, luật. Lớp, khối đã có trong hồ sơ thì dùng tên đó. `min`, `sai_so` lấy theo bảng giải pháp kèm `can_cu`; chưa có thì để `null`.
+3. Chép `QV/references/phan-cong.mau.json` vào `VE/phan-cong.json` và điền: khu (hai góc), lớp, khối, kiểu chữ, luật. Lớp, khối đã có trong hồ sơ thì dùng tên đó. `min`, `sai_so` lấy theo bảng giải pháp kèm `can_cu`; chưa có thì để `null` và giao `pccc-tra-chuan`.
 4. Tạo lớp, nạp kiểu nét, đặt kiểu chữ và kiểu kích thước hiện hành. Khối thiếu: lấy từ tờ ký hiệu chung của hồ sơ; hồ sơ không có thì hỏi người dùng rồi mới `define_block`.
 5. Giao `pccc-ve-khao-sat`, có `VE/nen.json`. Đưa người dùng xem danh sách phòng và phân công, sửa nếu sai.
 6. Khóa lớp kiến trúc bằng `set_layer_state` (`lock`), ghi lại trạng thái cũ để trả lại.
@@ -55,7 +55,9 @@ Muốn nhiều agent hơn ở nhà nhiều tầng: chia một hệ theo khu, ví
 5. Có lỗi: gửi đúng agent phụ trách qua `SendMessage`, hoặc giao lại kèm danh sách lỗi và handle. Sửa xong thì xuất và kiểm lại. Quá 3 vòng cùng một lỗi: dừng, hỏi người dùng.
 6. Vẽ hỏng hẳn: `ve.py moi --truoc <đợt trước> --lop ...` cho danh sách handle, xóa bằng `modify` `erase`, giao lại.
 
-Đợt sau chỉ bắt đầu khi đợt trước hết lỗi. "Cần quyết" gom lại hỏi người dùng một lần giữa hai đợt.
+Đợt sau chỉ bắt đầu khi đợt trước hết lỗi. Không giao hai việc trùng cả lớp lẫn khu trong một đợt.
+
+**Sau đợt 1 và đợt 2**, giao `pccc-tinh-toan` tính lại theo ống gió, mạng ống đã vẽ. DN, Q, H đổi thì agent vẽ sửa, `pccc-ve-kiem` kiểm lại, rồi mới sang đợt sau. "Cần quyết" gom lại hỏi người dùng một lần giữa hai đợt.
 
 ## Bước 3. Chốt
 1. `pccc-ve-kiem` chạy toàn bộ: so `xuat-0.json`, không lọc việc.
