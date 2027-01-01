@@ -47,7 +47,7 @@
    "may_phat": {
     "bien": [
      [
-      33000,
+      30700,
       30200
      ],
      [
@@ -59,11 +59,12 @@
       33500
      ],
      [
-      33000,
+      30700,
       33500
      ]
     ],
-    "ghi": "Nhà máy phát và tủ điện tổng, riêng biệt, cách nhà chính hơn 6 m."
+    "vach_x": 33000,
+    "ghi": "Đã nới về Tây 2,3 m sau thẩm định. Vách EI 60 kín tại vach_x chia hai phòng, mỗi phòng một cửa quay lên Bắc: phía Đông là phòng máy phát (máy, thùng dầu, tủ máy phát), phía Tây là phòng tủ điện tổng lưới. Tường Nam, Đông không có lỗ. Cách nhà chính hơn 6 m. Vị trí vách AI-08 được chỉnh 200 mm nếu cần."
    },
    "nguon_nuoc": "Ống khu vực DN100 phía Nam, cấp bể được 2 m3/h. Trụ nước công cộng cách góc Tây Nam 60 m, bảo đảm 15 L/s.",
    "khu_dat": {
@@ -85,11 +86,16 @@
       40000
      ]
     ],
-    "duong": "Đường khu vực rộng 7 m, tải trọng cho xe chữa cháy, chạy dọc ranh giới phía Nam (y từ -27000 đến -20000). Đường nội bộ rộng 4 m vòng quanh nhà, mép trong cách tường 5 m ở ba phía Nam, Đông, Tây; phía Bắc vòng sau nhà bơm, nhà máy phát, mép trong tại y=34500. Không có vật cản phía trên.",
+    "duong": "Đường khu vực rộng 7 m, tải trọng cho xe chữa cháy, chạy dọc ranh giới phía Nam (y từ -27000 đến -20000). Đường nội bộ rộng 4 m vòng quanh nhà, mép trong cách tường 5 m ở ba phía Nam, Đông, Tây; phía Bắc vòng sau nhà bơm, nhà máy phát, mép trong tại y=34500. Không có vật cản phía trên. Đường nội bộ một làn có hai đoạn tránh xe 8 x 7 m, cách nhau không quá 100 m theo tim đường (vị trí do AI-05 chọn, trong khu đất). Cổng xe chữa cháy: mở ra đường khu vực ở phía Nam, tại x=52000..58000, rộng 6 m (quyết định của mẫu).",
     "nha_ben": "Phía Đông: nhà văn phòng 4 tầng, bậc chịu lửa II, tường gần nhất tại x=70000. Ba phía còn lại trống."
    },
    "ket_cau": "Khung, sàn bê tông cốt thép: cột 500x500, dầm 300x700, sàn T2, T3 dày 150, mái 200, lớp bảo vệ cốt thép dọc trục 40 mm; tường gạch 190 trát hai mặt; khung vòm và mái sảnh bằng thép không bọc.",
-   "cua_so": "S1, S2 mở được toàn bộ bằng tay (cửa trượt: mở 1/2 rộng). Vách VK cố định. Vòm kính hiện không có cửa thoát khói."
+   "cua_so": "S1 là cửa trượt, mở bằng tay được nửa rộng. S4 (phòng 106, cả ba tầng) là cửa mở quay, mở hết 3,0 m. S2 mở được toàn bộ bằng tay. Vách VK cố định. Vòm kính hiện không có cửa thoát khói.",
+   "loi_len_mai": "Cửa nắp EI 30 600x800 trên thang 1, tâm (700,17500), thang thép cố định ở tầng 3 (chung.loi_mai).",
+   "cua": "D2 EI 60 tự đóng; cửa tầng thang máy TM E 30; D1, D3 tự đóng, có gioăng, tay đẩy thoát nạn; lỗ thông LT cao 2400.",
+   "lam": "Nhôm, không cháy; trước cửa D3 phía Đông lam bắt đầu từ +2,350.",
+   "phong_106": "Không có thiết bị nghe nhìn (giả định, người dùng chưa xác nhận).",
+   "kho_sach": "Chỉ có kệ mở trong khu đọc, không có phòng lưu trữ từ 250 000 đơn vị (giả định)."
   },
   "he": {
    "bao-chay": {
