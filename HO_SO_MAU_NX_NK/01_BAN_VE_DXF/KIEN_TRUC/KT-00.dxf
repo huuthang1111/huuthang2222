@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461407.1119907405
+2461407.116053241
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461407.112002315
+2461407.116053241
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{6DEE3472-415A-482E-B1FE-81B8EB0C65E8}
+{54059A77-3646-4692-95CF-0D0A429F6601}
   9
 $VERSIONGUID
   2
-{16E9EFB1-8261-4858-AC05-2C299DB6D518}
+{DB908831-BB04-4C2F-A7CF-80284DC27892}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -16533,7 +16533,7 @@ AcDbText
  40
 2.2
   1
-3. Nhà xưởng: Lắp ráp, kiểm tra, đóng gói đồ gia dụng và nội thất lắp ghép từ cấu kiện gỗ công nghiệp đã gia công sẵn. Không cưa xẻ, chà nhám, phun sơn; không dùng chất lỏng dễ cháy.
+3. Nhà xưởng: Lắp ráp, kiểm tra, đóng gói đồ gia dụng và nội thất lắp ghép từ cấu kiện gỗ công nghiệp đã gia công sẵn. Không cưa xẻ, chà nhám, phun sơn; không dùng chất lỏng dễ cháy. Không lắp ráp thiết bị điện tử, điện lạnh.
   7
 VN
  11
@@ -17755,7 +17755,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2027-01-01T02:41:16.977856+00:00
+1.4.5 @ 2027-01-01T02:47:07.755690+00:00
   0
 DICTIONARYVAR
   5
@@ -17767,7 +17767,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2027-01-01T02:41:17.007172+00:00
+1.4.5 @ 2027-01-01T02:47:07.784774+00:00
   0
 ENDSEC
   0

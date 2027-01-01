@@ -1,56 +1,54 @@
 # Pháp lý và thành phần hồ sơ thẩm định PCCC
 
-Ghi ngày 31/12/2026. **Nguồn: tra web qua trang thứ cấp, chưa đọc được bản gốc** (phiên lập file bị chặn mạng tới chinhphu.vn, thuvienphapluat.vn). Cột "Tin cậy" nói mức chắc chắn. Mục chưa chắc phải mở bản gốc trước khi dùng; đọc rồi thì sửa thẳng vào file này, ghi điều khoản và ngày.
+Ghi ngày 01/01/2027. **Đã đọc bản gốc trên Công báo**, trừ chỗ ghi "chưa". Mở bằng `https://congbao.chinhphu.vn/van-ban/x-<mã>.htm`; PDF tải từ congbaocdn.chinhphu.vn. Kiểm lại ngay trước ngày nộp: Luật 42/2026/QH16 sửa Luật PCCC có hiệu lực 01/3/2027, nghị định và thông tư kèm theo có thể đổi mẫu và thành phần hồ sơ.
 
-Từ 01/7/2025 luật dùng "thẩm định thiết kế về PCCC" thay cho "thẩm duyệt". Văn bản mới viết "thẩm định"; "thẩm duyệt" chỉ dùng khi nhắc giấy chứng nhận cũ.
+Từ 01/7/2025 luật dùng "thẩm định thiết kế về PCCC" thay cho "thẩm duyệt"; "thẩm duyệt" chỉ dùng khi nhắc giấy chứng nhận cũ.
 
 ## Văn bản
-| Văn bản | Ghi chú | Tin cậy |
+| Văn bản | Mã Công báo | Ghi chú |
 |---|---|---|
-| Luật 55/2024/QH15, sửa bởi Luật 118/2025/QH15 và Luật Xây dựng 135/2025/QH15 (hiệu lực 01/7/2026) | Điều 16 nội dung, Điều 17 trách nhiệm thẩm định. Luật Xây dựng sửa một số điểm khoản 1 Điều 17 | Có sửa: nhiều nguồn khớp. Lời văn mới: chưa đọc |
-| TT 36/2025/TT-BCA, sửa bởi TT 62/2026/TT-BCA | Điều 8 TT 62: thẩm quyền thẩm định của Công an, hiệu lực 01/7/2026 | Hiệu lực: khớp. Nội dung phân cấp: một nguồn nói chuyển phần lớn về cấp tỉnh |
-| NĐ 105/2025/NĐ-CP, sửa bởi NĐ 347/2026/NĐ-CP | NĐ 347 ban hành 08/9/2026, hiệu lực 15/9/2026; thay Phụ lục III | Nhiều nguồn khớp |
-| QCVN 06:2022/BXD và Sửa đổi 1:2023 | Hợp nhất: 92/2026/VBHN-TT-BXD. Bản QCVN 06 mới đang dự thảo: kiểm lại mỗi lần nộp | Nhiều nguồn khớp |
+| Luật 55/2024/QH15, sửa bởi Luật 118/2025, Luật Xây dựng 135/2025 (Điều 93); hợp nhất 58/VBHN-VPQH | 469188 | Điều 16 nội dung, Điều 17 trách nhiệm |
+| Luật 42/2026/QH16 | 472136 | Từ 01/3/2027. Không sửa Điều 16, 17 |
+| NĐ 105/2025/NĐ-CP, sửa bởi NĐ 347/2026/NĐ-CP (từ 15/9/2026) | 44912; 470418 | NĐ 347 thay Phụ lục III, IV, mẫu PC01, PC11, PC12; bãi bỏ Điều 10, Phụ lục V, PC15-17, 19-21 |
+| TT 36/2025/TT-BCA, Điều 9 sửa bởi Điều 8 TT 62/2026/TT-BCA | 44981; 469658 | Phân cấp Công an, từ 01/7/2026 |
+| Luật Xây dựng 135/2025/QH15; NĐ 217/2026/NĐ-CP; TT 34/2026/TT-BXD (cấp công trình) | 468695; 469819; 469974 | Từ 01/7/2026 |
+| QCVN 06:2022/BXD và Sửa đổi 1:2023 | | Hợp nhất 92/2026/VBHN-TT-BXD, datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/92-vbhn-bxd.signed.pdf. Bản mới đang dự thảo |
+| QCVN 10:2025/BCA (TT 103/2025/TT-BCA) | 46574 | Từ 30/12/2025. TCVN 3890 chỉ còn ở thư mục tham khảo |
 
-Danh mục đầy đủ: `van-ban-hien-hanh.md` của skill `ho-so-tham-dinh-pccc:dieu-chinh-ban-ve-tham-dinh-pccc`.
-
-## Ai thẩm định gì
-| Nội dung, khoản 1 Điều 16 | Cơ quan | Tin cậy |
+## Ai thẩm định gì (khoản 1 Điều 16, Điều 17)
+| Nội dung | Bước | Cơ quan |
 |---|---|---|
-| Điểm a đến đ: khoảng cách, đường và bãi đỗ xe chữa cháy, bậc chịu lửa, chống cháy lan, thoát nạn, chống khói | Cơ quan chuyên môn về xây dựng; chủ đầu tư tự thẩm định khi công trình không thuộc diện của cơ quan xây dựng | Nhiều nguồn khớp |
-| Điểm e, g: điện phục vụ PCCC; phương tiện, hệ thống PCCC | Công an (PC07 hoặc Cục C07 theo phân cấp) nếu thuộc Phụ lục III; ngoài diện thì chủ đầu tư | Nhiều nguồn khớp |
+| a đến đ: khoảng cách, đường và bãi đỗ xe, thoát nạn, bậc chịu lửa và ngăn cháy, chống khói | Báo cáo nghiên cứu khả thi thuộc diện cơ quan chuyên môn về xây dựng | Cơ quan chuyên môn về xây dựng, chỉ ở bước này |
+| như trên | Báo cáo kinh tế - kỹ thuật; hoặc báo cáo khả thi ngoài diện trên | Người quyết định đầu tư, Mẫu PC13 |
+| như trên | Thiết kế sau khi dự án được phê duyệt | Chủ đầu tư, Mẫu PC13 |
+| e, g: điện phục vụ PCCC; phương tiện, hệ thống PCCC | Thiết kế kỹ thuật hoặc bản vẽ thi công, thuộc Phụ lục III | Công an |
+| như trên, ngoài Phụ lục III | | Chủ đầu tư |
 
-- Hai dòng trên theo Điều 17 trước khi Luật Xây dựng 2025 sửa. Đọc lời văn mới trước khi kết luận ai thẩm định điểm a đến đ.
-- `van-ban-hien-hanh.md` ghép điểm a đến đ với cả 5 nhóm góp ý, gồm báo cháy và chữa cháy. Cách đó **lệch** với bảng trên. 5 nhóm vẫn dùng để phân loại góp ý, không dùng để xác định cơ quan thẩm định.
-- PC07 vẫn có thể góp ý về thoát nạn, ngăn cháy khi chúng quyết định cách bố trí hệ thống. Hồ sơ nộp Công an vẫn phải thể hiện đủ.
+- C07 chỉ giữ: dự án do Quốc hội, Thủ tướng chấp thuận; công trình cấp đặc biệt; cấp I khi chủ đầu tư đề nghị; từ 2 tỉnh trở lên; dân dụng trên 150 m; quy mô lớn, kỹ thuật phức tạp; trụ sở Bộ Công an. Còn lại: PC07.
+- Công an xem cụ thể gì: khoản 2 Điều 9 NĐ 105. Hút khói: phương án thuộc điểm đ, nguồn điện cho quạt thuộc Công an.
+- Trước khi chủ đầu tư thẩm định phải có nhà thầu tư vấn thẩm tra (điểm b khoản 5 Điều 26 Luật Xây dựng).
+- PC07 vẫn có thể góp ý về thoát nạn, ngăn cháy khi chúng quyết định cách bố trí hệ thống, nên hồ sơ nộp vẫn thể hiện đủ.
 
-## Hồ sơ nộp Công an (khoản 4 Điều 9 NĐ 105, đã sửa)
-| Thành phần | Tin cậy |
-|---|---|
-| Văn bản đề nghị Mẫu PC11 (bản theo NĐ 347, không dùng bản cũ) | Nhiều nguồn khớp |
-| Giấy tờ hợp pháp về đất đai, hoặc văn bản về chủ trương đầu tư, xây dựng | Nhiều nguồn khớp |
-| Hồ sơ thiết kế kỹ thuật hoặc bản vẽ thi công, thể hiện điện phục vụ PCCC và hệ thống PCCC; có xác nhận của chủ đầu tư và tư vấn thiết kế | Phần xác nhận: một nguồn |
-| Văn bản tự thẩm định của chủ đầu tư | Nhiều nguồn nói NĐ 347 đã bỏ |
-| Chứng chỉ, năng lực của tư vấn | Chưa tìm thấy yêu cầu. Kiểm bản gốc |
+## Diện thẩm định (Phụ lục III, NĐ 347)
+- Nhà sản xuất: hạng A, B từ 7 000 m3 hoặc 1 000 m2; hạng C từ 15 000 m3 hoặc 2 000 m2; hạng D, E từ 30 000 m3 hoặc 10 000 m2 (mục 9d). Nhà kho hạng A, B, C từ 15 000 m3 hoặc 2 000 m2 (mục 10).
+- Diện tích lấy theo nhà lớn nhất, không cộng. Hạng mục nhỏ thiết kế đồng thời và dùng chung báo cháy hoặc chữa cháy thì thẩm định cùng.
 
-01 bộ: nộp trực tiếp, bưu chính hoặc cổng dịch vụ công (khoản 5 Điều 9).
+## Hồ sơ nộp Công an (khoản 4, 5 Điều 9 NĐ 105, sửa bởi Điều 14 NĐ 347), 01 bộ
+1. Văn bản đề nghị Mẫu PC11 (bản NĐ 347): phải ghi cấp công trình, nhóm dự án, tổng mức đầu tư.
+2. Giấy tờ hợp pháp về đất đai **hoặc** văn bản về chủ trương đầu tư.
+3. Hồ sơ thiết kế thể hiện điểm e, g, có xác nhận của chủ đầu tư và đơn vị tư vấn thiết kế (điểm c khoản 4).
+Kèm giấy giới thiệu hoặc ủy quyền. Bản gốc **không** yêu cầu văn bản tự thẩm định của chủ đầu tư, chứng chỉ năng lực tư vấn.
+Chủ đầu tư vẫn phải lập và lưu: báo cáo thẩm tra (Mẫu 11 NĐ 217), PC13, quyết định phê duyệt, bảng tổng hợp tiêu chí an toàn cháy a đến đ.
 
-## Thời hạn, từ khi đủ hồ sơ hợp lệ
-- Dự án quan trọng quốc gia, nhóm A: không quá 10 ngày. Nguồn khác nhau về "ngày" hay "ngày làm việc".
-- Công trình còn lại: không quá 6 ngày làm việc.
-- Mốc 15 và 10 ngày làm việc là của NĐ 136/2020, đã hết hiệu lực.
+## Thời hạn và kết quả
+- Quan trọng quốc gia, nhóm A: 10 **ngày**. Còn lại: 06 ngày **làm việc**. Mốc 15 và 10 ngày làm việc của NĐ 136 đã hết hiệu lực.
+- Công an ra PC12, đóng dấu PC14; không đồng ý thì có văn bản nêu lý do.
+- Chủ đầu tư tự nghiệm thu theo PC18. Không còn thủ tục Công an kiểm tra nghiệm thu.
 
-## Chưa rõ, bắt buộc tra bản gốc
-1. Ngưỡng trong Phụ lục III mới. Riêng nhà kho hạng A, B, C: các nguồn khớp mức từ 15.000 m³ hoặc từ 2.000 m² sàn; loại khác còn mâu thuẫn. **Không kết luận "không thuộc diện" từ nguồn thứ cấp.**
-2. Chuyển tiếp cho hồ sơ nộp trước 15/9/2026 và công trình có GCN thẩm duyệt cũ.
-3. Mẫu văn bản kết quả: phần lớn nguồn ghi PC12, một nguồn ghi PC13.
-4. Phân cấp giữa C07 và PC07: Điều 8 TT 62/2026/TT-BCA.
-5. Thành phần hồ sơ khi điều chỉnh, cải tạo (nội dung thẩm định chỉ trong phạm vi điều chỉnh, theo một nguồn).
-6. Thành phần hồ sơ nộp cơ quan xây dựng, ở cả bước báo cáo nghiên cứu khả thi.
-7. QCVN 10:2025/BCA thay toàn bộ hay một phần TCVN 3890: các nguồn khác nhau.
-8. QCVN 06 và QCVN 03/BCA bản mới đang dự thảo: kiểm lại ngay trước ngày nộp.
+## Chuyển tiếp, điều chỉnh
+- Hồ sơ tiếp nhận trước 15/9/2026: theo luật lúc tiếp nhận (khoản 1 Điều 40 NĐ 347). Có GCN thẩm duyệt cũ mà điều chỉnh: theo Điều 13 NĐ 136 và khoản 5 Điều 1 NĐ 50 (Điều 29 NĐ 347).
+- Nộp thẩm định điều chỉnh khi đổi nguyên lý báo cháy, chữa cháy, chất chữa cháy, thông số bơm, thay hoặc bổ sung hệ thống (khoản 3 Điều 9 NĐ 105); chỉ xét trong phạm vi điều chỉnh.
 
-Bản gốc NĐ 347, thư mục https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/ (hai file phụ lục mới thấy qua kết quả tìm kiếm, chưa mở):
-- Thân: `347_2026_nd-cp_08092026_7-signed.signed.pdf`
-- Phụ lục III: `347_2026_nd-cp_08092026_11-signed.pdf`
-- Phụ lục VIII, có Mẫu PC11: `347_2026_nd-cp_08092026_13-signed.pdf`
+## Chưa rõ
+1. Năm, quyết định công bố của các TCVN: chưa mở được bản gốc.
+2. Nghị định sửa NĐ 105 theo Luật 42/2026: chưa thấy.

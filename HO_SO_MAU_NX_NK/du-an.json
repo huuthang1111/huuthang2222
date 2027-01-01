@@ -32,7 +32,7 @@
    "cap": "S0",
    "nguoi": 150,
    "nhom_nguy_co": 2,
-   "cong_nghe": "Lắp ráp, kiểm tra, đóng gói đồ gia dụng và nội thất lắp ghép từ cấu kiện gỗ công nghiệp đã gia công sẵn. Không cưa xẻ, chà nhám, phun sơn; không dùng chất lỏng dễ cháy.",
+   "cong_nghe": "Lắp ráp, kiểm tra, đóng gói đồ gia dụng và nội thất lắp ghép từ cấu kiện gỗ công nghiệp đã gia công sẵn. Không cưa xẻ, chà nhám, phun sơn; không dùng chất lỏng dễ cháy. Không lắp ráp thiết bị điện tử, điện lạnh.",
    "luoi_cot": "trục 1-11 theo x, bước 9 m; trục A-B-C theo y, nhịp 24 m",
    "_ghi_cao": "Đáy xà gồ tại rãnh thu +10,15 m, để áp dụng CHÚ THÍCH 2 Bảng 4 QCVN 06 (xà gồ không quy định giới hạn chịu lửa khi cách sàn từ 10 m, nhà hạng C có chữa cháy tự động).",
    "cua_tu_mo_cap_bu": [
@@ -530,5 +530,8 @@
   "san_duong": -0.15,
   "nen_NX_NK": 0.0,
   "_ghi": "±0,000 là nền nhà xưởng, nhà kho, trạm điện, nhà bảo vệ; mặt đường nội bộ -0,150"
- }
+ },
+ "cap_cong_trinh": "III",
+ "nhom_du_an": "[NHÓM DỰ ÁN, xác định theo tổng mức đầu tư]",
+ "tong_muc_dau_tu": "[TỔNG MỨC ĐẦU TƯ]"
 }

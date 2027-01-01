@@ -7,7 +7,7 @@ MONG = {"NX": {"M1": (2.8, 4.0, "móng cột biên"), "M2": (2.8, 2.8, "móng c�
 def kc01():
     t = To(B, "KC-01", TEN["KC-01"])
     y = t.ghi_chu(30, 560, "GHI CHÚ CHUNG", [
-        "**1. Tiêu chuẩn: TCVN 2737:2023 Tải trọng và tác động; TCVN 5575:2024 Kết cấu thép; TCVN 5574:2018 Kết cấu bê tông và bê tông cốt thép; TCVN 9362:2012 Nền nhà và công trình; TCVN 9386:2012 Thiết kế công trình chịu động đất.",
+        "**1. Tiêu chuẩn: TCVN 2737:2023 Tải trọng và tác động; TCVN 5575:2024 Thiết kế kết cấu thép; TCVN 5574:2018 Kết cấu bê tông và bê tông cốt thép; TCVN 9362:2012 Nền nhà và công trình; TCVN 9386-1:2025, TCVN 9386-5:2025 Thiết kế kết cấu chịu động đất.",
         "2. Vật liệu: thép khung chính mác có giới hạn chảy từ 355 MPa; xà gồ thép mạ kẽm thành mỏng giới hạn chảy từ 450 MPa; bu lông liên kết khung cấp bền 8.8; bu lông neo cấp bền 5.6.",
         "3. Bê tông móng, nền kho B25 (M350); bể nước B30, cấp chống thấm B8; bê tông lót B7,5. Cốt thép CB300-T (D ≤ 10), CB400-V (D > 10).",
         "4. Kích thước móng ứng với sức chịu tải tính toán của đất nền từ 150 kPa tại cao độ đáy móng -1,650. Khi báo cáo khảo sát địa chất cho giá trị khác thì tính lại móng.",

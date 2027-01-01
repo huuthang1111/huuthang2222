@@ -41,7 +41,10 @@ Rồi mở phiên Claude Code mới. Cần có plugin `ho-so-tham-dinh-pccc`. S�
 
 Cổng mở không có nghĩa là hồ sơ chắc chắn được duyệt. Người có chứng chỉ hành nghề vẫn phải kiểm và ký.
 
-## Cần làm trước lần dùng đầu
-`references/thanh-phan-ho-so.md` lập từ nguồn thứ cấp vì chưa mở được bản gốc NĐ 105/2025 và NĐ 347/2026. Mục "Chưa rõ" trong file đó phải đối chiếu bản gốc.
+## Hồ sơ mẫu
+`HO_SO_MAU_NX_NK/`: nhà xưởng và nhà kho kệ cao trên 5,5 m, đủ kiến trúc, kết cấu, PCCC. Bản vẽ sinh từ `cong-cu-ve/` (Python, chạy được trên Linux), mọi số đọc từ `du-an.json`.
+
+## Tài liệu pháp lý
+`references/thanh-phan-ho-so.md` đã đối chiếu bản gốc Công báo ngày 01/01/2027. Kiểm lại trước mỗi lần nộp, nhất là từ 01/3/2027 khi Luật 42/2026/QH16 có hiệu lực.
 
 Kiểm công cụ: `python -m unittest discover -s .claude/skills/quy-trinh-tham-dinh-pccc/scripts`

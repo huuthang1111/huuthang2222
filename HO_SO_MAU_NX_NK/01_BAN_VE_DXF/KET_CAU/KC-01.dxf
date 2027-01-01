@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461407.112013889
+2461407.116064815
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461407.112013889
+2461407.116064815
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{BF049F37-5564-457A-A950-DB65BFA90481}
+{1467FA78-311B-4252-9E9A-6523682EB0A4}
   9
 $VERSIONGUID
   2
-{FA259C38-6979-456B-8630-B4069C920F4F}
+{2392D1F1-620F-4C82-BBDE-2F111258A03D}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -5703,7 +5703,7 @@ AcDbText
  40
 2.3
   1
-1. Tiêu chuẩn: TCVN 2737:2023 Tải trọng và tác động; TCVN 5575:2024 Kết cấu thép; TCVN 5574:2018 Kết cấu bê tông và bê tông cốt thép; TCVN 9362:2012 Nền nhà và công trình; TCVN 9386:2012 Thiết kế công trình
+1. Tiêu chuẩn: TCVN 2737:2023 Tải trọng và tác động; TCVN 5575:2024 Thiết kế kết cấu thép; TCVN 5574:2018 Kết cấu bê tông và bê tông cốt thép; TCVN 9362:2012 Nền nhà và công trình; TCVN 9386-1:2025, TCVN
   7
 VN_DAM
  11
@@ -5737,7 +5737,7 @@ AcDbText
  40
 2.3
   1
-chịu động đất.
+9386-5:2025 Thiết kế kết cấu chịu động đất.
   7
 VN_DAM
  11
@@ -19417,7 +19417,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2027-01-01T02:41:18.084068+00:00
+1.4.5 @ 2027-01-01T02:47:08.853056+00:00
   0
 DICTIONARYVAR
   5
@@ -19429,7 +19429,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2027-01-01T02:41:18.116230+00:00
+1.4.5 @ 2027-01-01T02:47:08.890795+00:00
   0
 ENDSEC
   0
