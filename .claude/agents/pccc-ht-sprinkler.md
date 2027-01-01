@@ -19,12 +19,16 @@ TCVN 7336 thường chưa có trong kho: kiểm bằng `TRA` trước. **Chưa c
 ## Cách làm
 1. Nhóm nguy cơ cho từng khu theo hàng hóa, chiều cao xếp. Luôn thuộc `can_quyet`, kèm hệ quả Q và bể của từng lựa chọn.
 2. Chọn đầu: loại, K, nhiệt độ, diện tích bảo vệ. `p.luoi()` theo từng phòng, kiểm `p.phu()` và `p.khoang_cach()`, dời khỏi cột; ống gió, dầm, kệ che thì thêm đầu.
-3. Mạng ống: trục, nhánh, van khu vực, công tắc dòng chảy, van xả thử ở cuối, van xả cạn.
-4. Khoanh vùng tính toán ở **khu bất lợi nhất** (xa và cao), vẽ lên bản vẽ. `p.mang_cay()` cho vùng đó: áp đầu xa nhất đủ cường độ yêu cầu; vận tốc; cộng van, cột cao.
+3. Cấp nước và mạng ống. **Mặc định: hai đường cấp vào, mỗi đường một cụm van báo động, ống chính khép vòng (mạch vòng).**
+   - Hai đường cấp lấy từ hai phía của ống góp trạm bơm (có van giữa), đi hai tuyến tách nhau, vào vòng ở hai điểm cách xa nhau. Mỗi đường: van chặn có giám sát, van báo động kèm chuông nước, công tắc áp lực, áp kế hai phía, van xả thử, van xả cạn. Cả hai thường mở; một trong hai đủ cấp toàn bộ lưu lượng tính toán.
+   - Mỗi tầng một vòng nối cả hai ống đứng; mỗi điểm nối có van chặn giám sát và công tắc dòng chảy. Van chia đoạn trên vòng để hỏng hoặc sửa một đoạn chỉ mất các nhánh của đoạn đó. Nhánh treo vào vòng, có thể nối hai đầu (lưới) nếu lợi thủy lực.
+   - Van xả thử ở điểm bất lợi nhất; xả cạn, súc rửa được từng đoạn.
+   - Chỉ dùng mạng cụt một đường cấp khi hệ rất nhỏ và người dùng đồng ý; ghi vào `can_quyet`.
+4. Khoanh vùng tính toán ở **khu bất lợi nhất** (xa và cao), vẽ lên bản vẽ. `p.ap_can_vong()` cho vùng đó với đủ hai đường cấp, rồi lặp với `cat=[...]`: mất từng đường cấp, hỏng từng đoạn vòng gần nguồn. Lấy H lớn nhất giao cho bơm, hoặc nêu rõ nếu chỉ lấy trạng thái đủ ống. Mạng cụt thì `p.mang_cay()`. Áp đầu xa nhất đủ cường độ yêu cầu; vận tốc; cộng tổn thất van báo động, cột cao.
 5. Kiểm lại bằng cách khác: cường độ thật từng đầu trong vùng = q / diện tích bảo vệ, không nhỏ hơn yêu cầu.
 
 ## Vẽ
-Đầu `F-SPRK`, ống `F-PIPE` kèm DN từng đoạn, van, vùng tính toán tô viền `F-ZONE`, số nút khớp bảng thủy lực `F-TABL`.
+Đầu `F-SPRK`, ống `F-PIPE` kèm DN từng đoạn, van, vùng tính toán tô viền `F-ZONE`, số nút khớp bảng thủy lực `F-TABL`. Vòng vẽ nét đậm, khép kín nhìn thấy được; sơ đồ đứng có đủ hai đường cấp, hai cụm van báo động. Bảng so áp: đủ ống, mất đường 1, mất đường 2, hỏng đoạn xấu nhất.
 
 ## Giao hệ khác
 `bom-be`: Q, H tại đầu đẩy bơm, thời gian, `dong_thoi` với họng nước. `lien_dong`: `công tắc dòng chảy` → `loa, chuông, đèn`; `tụt áp đường ống` → `bơm chữa cháy`.

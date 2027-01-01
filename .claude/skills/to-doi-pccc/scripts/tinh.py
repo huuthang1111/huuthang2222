@@ -157,6 +157,37 @@ class Tinh:
             raise ValueError("cần cột áp trên 400 m: xem lại đường kính hoặc số liệu")
         return {"H_m": round(b, 2), "Q_Ls": round(sum(q.values()), 3), "nut": {n: {"H": round(H[n], 2), "q": round(q[n], 3)} for n in q}, "ong": duong}
 
+    def mang_vong_K(self, ong, nut, nguon, C=120, cat=()):
+        """Như mang_vong, nhưng nút được có 'K' (đầu phun, q[L/min] = K·√P[bar]): lặp đến khi lưu lượng khớp áp.
+        Kết quả thêm 'q': {nút: L/s} và 'Q_Ls' tổng."""
+        q = {n: v.get("Q", 0) + (v["K"] * .7 / 60 if "K" in v else 0) for n, v in nut.items()}
+        for _ in range(300):
+            r = self.mang_vong(ong, {n: {**v, "Q": q[n]} for n, v in nut.items()}, nguon, C, cat)
+            moi = {n: v.get("Q", 0) + (v["K"] * math.sqrt(max(r["ap_tho"].get(n, 0), 0) / 10.197) / 60 if "K" in v else 0) for n, v in nut.items()}
+            lech = max((abs(moi[n] - q[n]) for n in q), default=0)
+            q = {n: (q[n] + moi[n]) / 2 for n in q}
+            if lech < 1e-4:
+                break
+        else:
+            raise ValueError("mạng không hội tụ: cột áp nguồn quá thấp hoặc đường kính sai")
+        return {**r, "q": {n: round(x, 3) for n, x in q.items() if x}, "Q_Ls": round(sum(q.values()), 3)}
+
+    def ap_can_vong(self, ong, nut, nguon, C=120, cat=()):
+        """Cột áp chung nhỏ nhất (m, trên cao độ nút nguồn) tại các nút `nguon` [tên...] để mọi nút đạt 'Hmin'.
+        → kết quả mang_vong_K kèm 'H_m'. Dùng cho vòng sprinkler: chạy một lần đủ ống, rồi từng lần với cat=[một đoạn]."""
+        du = lambda H: self.mang_vong_K(ong, nut, {n: H for n in nguon}, C, cat)
+        if (r := du(400.0))["thieu"]:
+            raise ValueError(f"không cấp được tới {r['thieu']}: nút bị cắt rời hoặc cần trên 400 m")
+        a, b = 0.0, 400.0
+        for _ in range(26):
+            m = (a + b) / 2
+            try:
+                dat = not du(m)["thieu"]
+            except ValueError:
+                dat = False
+            a, b = (a, m) if dat else (m, b)
+        return {**du(b), "H_m": round(b, 2)}
+
     def mang_vong(self, ong, nut, nguon, C=120, cat=()):
         """Mạng vòng, mạng nhiều nguồn. ong: [(a, b, D_mm, L_m)] hoặc thêm phần tử thứ 5 là tên ống; nut: {tên: {'z', 'Q' L/s lấy ra, 'Hmin'}};
         nguon: {tên: cột áp m tại nút nguồn, trên cao độ nút}. cat: tên (hoặc cặp (a, b)) các ống bị cô lập, để thử hỏng một đoạn.
@@ -204,6 +235,7 @@ class Tinh:
         tu_do = {n: round(float(H[i[n]] - z(n)), 2) for n in an} | dict(nguon) | {n: 0.0 for n in roi}
         cap = {n: round(float(sum(q[j] * (1 if o[1] == n else -1) for j, o in enumerate(ds) if n in o[1:3])) + nut.get(n, {}).get("Q", 0), 3) for n in nguon}
         return {"nut": tu_do, "nguon": cap, "thieu": sorted(n for n, v in nut.items() if tu_do.get(n, 0) < v.get("Hmin", 0) - .01),
+                "ap_tho": {n: float(H[i[n]] - z(n)) for n in an},  # chưa làm tròn, để lặp
                 "ong": [{"ten": o[0], "tu": o[1], "den": o[2], "D": o[3], "L": o[4], "Q": round(float(x), 3), "v": round(self.van_toc(abs(float(x)), o[3]), 2),
                          "h": round(float(c * x * abs(x) ** .852), 3)} for o, x, c in zip(ds, q, r)]}
 

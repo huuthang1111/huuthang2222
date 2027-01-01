@@ -44,6 +44,7 @@ b.khai("hong-nuoc", [
 | `p.ton_that(Q, D, L, C)` · `p.van_toc(Q, D)` | m · m/s (Q L/s, D trong mm) |
 | `p.mang_cay(gốc, ống, nút, C)` | mạng nhánh: `H_m, Q_Ls`, từng nút, từng ống; xem chú thích trong `tinh.py` |
 | `p.mang_vong(ống, nút, {nguồn: H}, cat=[...])` | mạng vòng, nhiều nguồn: áp từng nút, `thieu`; `cat` để thử hỏng một đoạn |
+| `p.ap_can_vong(ống, nút, [nguồn...], cat=[...])` | vòng có đầu phun (`K`, `Hmin`), một hoặc nhiều đường cấp: `H_m` nhỏ nhất, `q` từng đầu; chạy lại với `cat` để thử hỏng từng đoạn |
 | `p.bot(S, cường_độ, phút, tỷ_lệ_trộn)` · `p.mat_bon(loại, D, L)` | nhu cầu dung dịch, chất bọt, nước · m² mặt bồn `cau`, `nam`, `dung`, `thanh` |
 | `p.khi_sach(V, C, k1, k2, T)` · `p.khi_tro(V, C, T)` | kg khí hóa lỏng · m³ khí trơ |
 | `p.ro_ap(A, dP)` · `p.luc_mo_cua(dP, rộng, cao)` | rò m³/s · lực mở cửa N |

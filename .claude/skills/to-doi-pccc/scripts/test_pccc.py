@@ -134,6 +134,26 @@ class CongCu(unittest.TestCase):
         self.assertEqual(x["thieu"], [])
         self.assertEqual(p.mang_vong(ong, nut, {"N": 70}, cat=[("N", "A"), ("C", "N")])["thieu"], ["B"])  # bị cắt rời
 
+    def test_vong_sprinkler_hai_duong_cap(self):
+        p = self.p
+        # mạng nhánh có K: phải khớp mang_cay
+        ong = [("N", "1", 80, 20), ("1", "2", 50, 10), ("1", "3", 50, 30)]
+        nut = {"1": {"z": 3}, "2": {"z": 3, "K": 80, "Hmin": 5}, "3": {"z": 3, "K": 80, "Hmin": 5}}
+        a, b = p.mang_cay("N", ong, nut), p.ap_can_vong(ong, nut, ["N"])
+        self.assertAlmostEqual(a["H_m"], b["H_m"], delta=.03)
+        self.assertAlmostEqual(a["Q_Ls"], b["Q_Ls"], delta=.01)
+        # vòng chữ nhật, hai đường cấp N1, N2 ở hai góc đối diện, hai đầu phun giữa hai cạnh xa
+        vong = [("N1", "A", 100, 5), ("N2", "C", 100, 5), ("A", "B", 65, 30), ("B", "C", 65, 30), ("C", "D", 65, 30), ("D", "A", 65, 30)]
+        nut = {n: {"z": 3} for n in "AC"} | {n: {"z": 3, "K": 115, "Hmin": 10} for n in "BD"}
+        du = p.ap_can_vong(vong, nut, ["N1", "N2"])
+        self.assertAlmostEqual(du["nguon"]["N1"], du["nguon"]["N2"], delta=.02)   # đối xứng: hai đường chia đôi
+        for cat in (["N1-A"], ["A-B"], ["C-D"]):                                  # hỏng một đường cấp hoặc một đoạn vòng
+            r = p.ap_can_vong(vong, nut, ["N1", "N2"], cat=cat)
+            self.assertEqual(r["thieu"], [])
+            self.assertGreater(r["H_m"], du["H_m"])
+        with self.assertRaises(ValueError):
+            p.ap_can_vong(vong, nut, ["N1", "N2"], cat=["A-B", "B-C"])            # cắt hai đầu: nút B mất nước
+
     def test_bot_khi_buc_xa(self):
         p = self.p
         self.assertEqual(p.bot(100, 4.1, 55, 3), {"Q_Lph": 410, "Q_Ls": 6.83, "dd_m3": 22.55, "chat_bot_L": 676, "nuoc_m3": 21.87})
