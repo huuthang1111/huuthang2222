@@ -76,9 +76,11 @@ class Tinh:
                 k._o(c) for c in k.cua(tang) if c["loai"] in ("so", "vach")]
             # thang máy không phải đường thoát
             can += [Polygon(v["bien"]) for v in k.tang[tang].get("co_dinh", []) if v["loai"] == "thang-may"]
-            can = unary_union(can).buffer(than)
             if co_vat:
-                can = can.union(unary_union([v.buffer(50) for v in self.vat.get(tang, [])]))
+                can += self.vat.get(tang, [])
+                if self.vat and not self.vat.get(tang):
+                    print(f"CHÚ Ý: tầng {tang} chưa có mặt bằng đồ đạc, đường đi đo như phòng trống, ngắn hơn thực tế")
+            can = unary_union(can).buffer(than)
             nx, ny = int((x1 - x0) / b), int((y1 - y0) / b)
             import matplotlib.path as mp
             X, Y = np.meshgrid(x0 + (np.arange(nx) + .5) * b, y0 + (np.arange(ny) + .5) * b, indexing="ij")
@@ -93,8 +95,9 @@ class Tinh:
             self._luoi[khoa] = (x0, y0, b, ~chan.reshape(nx, ny), prep(can), can)
         return self._luoi[khoa]
 
-    def duong_di(self, tang, dich, than=200, co_vat=True):
-        """Trường khoảng cách đi bộ tới điểm đích gần nhất. than: nửa bề rộng chừa quanh vật cản (mm)."""
+    def duong_di(self, tang, dich, than=300, co_vat=True):
+        """Trường khoảng cách đi bộ tới điểm đích gần nhất. than: nửa bề rộng lối đi nhỏ nhất (mm), chừa quanh
+        tường, cột và đồ đạc: 300 nghĩa là không lách qua khe hẹp hơn 0,6 m."""
         return DuongDi(self, tang, [tuple(d) for d in dich], than, co_vat)
 
     # ---- thủy lực (Hazen-Williams); áp lực m cột nước, Q L/s, D trong mm

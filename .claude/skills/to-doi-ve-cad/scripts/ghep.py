@@ -348,7 +348,7 @@ def anh(k, phan, ra, hinh=None, rong=2200, vung=None):
         x0, y0, x1, y1 = (v["goc"][i % 2] + q * v.get("phong_to", 1) for i, q in enumerate(vung))
     fig = plt.figure(figsize=(rong / 100, rong / 100 * (y1 - y0) / (x1 - x0)), dpi=100)
     ax = fig.add_axes([0, 0, 1, 1])
-    cfg = Configuration(background_policy=BackgroundPolicy.CUSTOM, custom_bg_color="#1c232c", lineweight_scaling=.6)
+    cfg = Configuration(background_policy=BackgroundPolicy.CUSTOM, custom_bg_color="#1c232c", lineweight_scaling=.8, min_lineweight=.9)  # nét mảnh hơn một điểm ảnh sẽ bị nhạt
     Frontend(RenderContext(doc), MatplotlibBackend(ax), config=cfg).draw_layout(doc.modelspace(), finalize=False)
     ax.set_aspect("equal")
     ax.set_xlim(x0, x1)

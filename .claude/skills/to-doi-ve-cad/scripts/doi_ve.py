@@ -155,7 +155,8 @@ def main():
     for x in kq:
         print(" | ".join(x))
     loi = sum(x[0] == "LOI" for x in kq)
-    print(f"{loi} LOI, {len(kq) - loi} XEM; {len(phan)}/{len(k.doi)} AI đã vẽ")
+    kt = sum(x[0] == "KT" for x in kq)
+    print(f"{loi} LOI, {kt} KT (phải sửa kiến trúc), {len(kq) - loi - kt} XEM; {len(phan)}/{len(k.doi)} AI đã vẽ")
     if a.lenh == "kiem":
         sys.exit(bool(loi))
     ra = os.path.join(k.goc, "ra")

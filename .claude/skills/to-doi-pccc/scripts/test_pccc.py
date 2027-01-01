@@ -41,6 +41,10 @@ class Tra(unittest.TestCase):
             self.assertFalse(any(d.strip().startswith(khong) for d in t), dieu)
             self.assertLess(len(t), 165, dieu)
 
+    def test_cau_vat_dong_bat_dau_bang_so_dieu(self):
+        self.assertEqual([tra._so_dieu(d) for d in ("5.9.1.1.7 đến 5.9.1.1.9 thì", "   5.9.1.1.7 Đầu báo", "H.2.9 Đối với", "1.4.9", "D.2 Việc", "12,5 m")],
+                         [None, "5.9.1.1.7", "H.2.9", "1.4.9", "D.2", None])
+
     def test_bang(self):
         t = self.tra("--bang", "H.5", "--vb", "10")
         self.assertTrue(any("≤ 10 tầng và khối tích ≤ 25 000 m3" in d for d in t))
@@ -80,6 +84,12 @@ class CongCu(unittest.TestCase):
         self.assertGreater(t.duong_di("T1", [(1500, -800)]).dai((1500, 5000)), thang + 4)
         t = Tinh(self.p.k, {"T1": [box(0, 2000, 8000, 2600)]})
         self.assertEqual(t.duong_di("T1", [(1500, -800)]).xa_nhat(t.phong("T1", "101"))[0], math.inf)
+
+    def test_khong_lach_khe_hep(self):
+        # hai kệ chắn ngang, khe giữa 500: phải vòng; khe 700 thì đi thẳng
+        for khe, thang in ((500, False), (700, True)):
+            t = Tinh(self.p.k, {"T1": [box(100, 2000, 1500 - khe / 2, 2600), box(1500 + khe / 2, 2000, 7000, 2600)]})
+            self.assertEqual(t.duong_di("T1", [(1500, -800)]).dai((1500, 5000)) < 6, thang, khe)
 
     def test_thuy_luc(self):
         # Hazen-Williams: 2,5 L/s, DN50, C=120: khoảng 0,0495 m/m
@@ -167,6 +177,7 @@ class KiemCheo(unittest.TestCase):
         k = self.khung(hong_nuoc={"phai_co": True, **CC}, bom_be={"phai_co": True, **CC}, dien={"phai_co": True, **CC})
         a, b = But(k, "AI-01"), But(k, "AI-02")
         a.hinh("P").khoi("F-HYDR", "hong-nuoc", (2000, 300))
+        a.hinh("P").khoi("F-HYDR", "hong-nuoc", (2000, -2000), chu_thich=True)  # không tính vào số lượng
         a.khai("hong-nuoc", [yc()], {"dem": {"hong-nuoc": 1}},
                {"bom-be": {"Q_Ls": 2.5, "H_m": 30, "t_ph": 60}, "lien_dong": [["nút ấn", "bơm chữa cháy"]]})
         b.khai("bom-be", [yc()], {"Q_Ls": 2.5, "H_m": 35, "V_m3": 9}, {"dien": {"P_kW": 5.5}})
@@ -177,7 +188,7 @@ class KiemCheo(unittest.TestCase):
     def test_khai_sai_bi_bat(self):
         k = self.khung(hong_nuoc={"phai_co": True, **CC}, bom_be={"phai_co": True, **CC}, dien={"phai_co": True, **CC})
         a, b = But(k, "AI-01"), But(k, "AI-02")
-        a.khai("hong-nuoc", [yc(trich="họng nước chạy 5 h"), yc(dat=False), yc(can_cu="")], {"dem": {"hong-nuoc": 3}},
+        a.khai("hong-nuoc", [yc(trich="họng nước chạy 5 h"), yc(dat=False), yc(can_cu=""), yc(muc="cửa", dat=False, sua_kt=True)], {"dem": {"hong-nuoc": 3}},
                {"bom-be": {"Q_Ls": 5, "H_m": 40, "t_ph": 60}, "lien_dong": [["nút ấn", "bơm chữa cháy"], ["ma", "quỷ"]]})
         b.khai("bom-be", [yc()], {"Q_Ls": 2.5, "H_m": 35, "V_m3": 9}, {"dien": {"P_kW": 5.5}})
         b.khai("dien", [yc()], {"P_kW": 3, "lien_dong": []})
@@ -185,6 +196,7 @@ class KiemCheo(unittest.TestCase):
         for chua in ("câu trích không có trong", "không đạt", "thiếu căn cứ", "khai 3 'hong-nuoc', trên bản vẽ có 0", "bơm Q_Ls = 2.5", "bơm H_m = 35",
                      "các hệ cần 18.0 m³", "cần 5.5 kW", "thiếu nút ấn → bơm chữa cháy", "không đúng từ vựng"):
             self.assertIn(chua, loi)
+        self.assertEqual([x[2] for x in kiem_pccc.kiem(k, ghep.doc_phan(k)) if x[0] == "KT"], ["hong-nuoc/cửa"])
 
     def test_chua_co_van_ban_thi_chi_nhac(self):
         k = self.khung(hong_nuoc={"phai_co": True, "can_cu": "TCVN 9999:2099", "trich": "x"})

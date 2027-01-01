@@ -6,6 +6,7 @@ Bút vẽ, khung, vòng làm việc: theo `to-doi-ve-cad/references/but-ve.md`. 
 
 ## Căn cứ trước, số sau
 1. Mỗi trị số quy định phải **mở văn bản mà lấy**: `TRA "họng nước" "thời gian" --vb 10`, `TRA --dieu H.2.9 --vb 10`, `TRA --bang G.2 --vb 06` (in cả G.2a, G.2b). Chạy không tham số để biết kho có gì.
+   Số điều trong bảng phụ lục có thể trùng nhau (`--dieu 2.1` in cả mục lục, hàng bảng): chọn đúng đoạn. QCVN 10 bản Công báo không có 1.5.11 và có hai điều 1.5.12; trích kèm vài chữ đầu để phân biệt.
 2. Đọc cả chú thích, đoạn ngay sau bảng và điều kiện áp dụng. Câu trích phải đúng đối tượng: ví dụ 2.6.5 QCVN 10 chỉ nói về công trình **đang thi công**.
 3. Kho chưa có văn bản (thường là TCVN 7336, 13456, 7435-1): vẫn thiết kế theo trị số thông dụng nếu chắc, ghi `can_cu` đúng số hiệu, `trich` là "chưa có bản gốc", `dat=None`, và đưa vào `can_quyet` tên văn bản cần bổ sung. Không đoán số điều, số bảng.
 4. Hai văn bản quy định khác nhau: nêu cả hai, áp mức an toàn hơn để vẽ tiếp, đưa vào `can_quyet`.
@@ -24,8 +25,8 @@ b.khai("hong-nuoc", [
   can_quyet=["..."])
 ```
 - `trich`: chép nguyên văn một đoạn ngắn liền mạch (8 đến 25 từ). Máy so từng chữ; sai là `LOI`. Số trong bảng thì trích đúng hàng như `TRA` in ra.
-- `dat`: `True`, `False` hoặc `None` (chưa kết luận được). Tính ra bằng biểu thức, đừng gõ tay `True`.
-- `dem`: số khối đã vẽ; lấy từ danh sách tọa độ bằng `len()`.
+- `dat`: `True`, `False` hoặc `None` (chưa kết luận được). Tính ra bằng biểu thức, đừng gõ tay `True`. Không đạt vì **kiến trúc có sẵn** (cửa hẹp, thiếu lối ra) thì thêm `"sua_kt": True`: máy xếp mức `KT`, không trả lại cho bạn mà trình người dùng. Đừng dùng để né lỗi của chính hệ mình.
+- `dem`: số khối đã vẽ trên các hình loại `pccc`, không kể ký hiệu chú thích vẽ bằng `chu_thich=True`; lấy từ danh sách tọa độ bằng `len()`.
 - Tên hệ: `bao-chay, sprinkler, hong-nuoc, nuoc-ngoai, bom-be, khi-bot, khoi, thoat-nan, ngan-chay, dien, binh`.
 - `giao`: thứ hệ bạn cần từ hệ khác. Nước: Q, H **tại đầu đẩy bơm**, thời gian. Liên động dùng đúng từ vựng, vào: `báo cháy, công tắc dòng chảy, nút ấn, tụt áp đường ống, mất điện lưới`; ra: `bơm chữa cháy, quạt hút khói, quạt tăng áp, quạt cấp bù, van ngăn cháy, "thông gió, điều hòa", thang máy, "cửa từ, khóa điện", cửa cuốn ngăn cháy, "loa, chuông, đèn", xả khí, máy phát, truyền tin báo cháy`.
 - `bom-be` khai `Q_Ls, H_m, V_m3, bu_m3`; `dien` khai `P_kW, lien_dong`.
@@ -38,7 +39,7 @@ b.khai("hong-nuoc", [
 | `p.luoi(vùng, buoc, mep_max, mep_min)` | lưới điểm thưa nhất, tham số mét; phải kiểm lại bằng `phu` |
 | `p.phu(vùng, điểm, r)` | `xa_nhat_m, diem_xa, ho_m2, ho_pt`; chỉ tính thiết bị trong vùng |
 | `p.khoang_cach(vùng, điểm)` | `giua_max_m, giua_min_m, tuong_max_m, tuong_min_m` |
-| `r = p.duong_di("T1", [đích...])` | trường đường đi bộ, vòng qua tường, cột, **đồ đạc**. `r.xa_nhat(vùng)` → (mét, điểm); `r.dai(điểm)`; `r.duong(điểm)` → đường để vẽ. `inf`: không tới được |
+| `r = p.duong_di("T1", [đích...])` | trường đường đi bộ, vòng qua tường, cột, **đồ đạc**, không lách khe hẹp hơn 0,6 m (`than=300`). `r.xa_nhat(vùng)` → (mét, điểm); `r.dai(điểm)`; `r.duong(điểm)` → đường để vẽ. `inf`: không tới được. Vế thang bộ coi như sàn phẳng. Tầng không có mặt bằng kiến trúc thì chưa có đồ đạc, máy in "CHÚ Ý": kết quả ngắn hơn thực tế |
 | `p.ton_that(Q, D, L, C)` · `p.van_toc(Q, D)` | m · m/s (Q L/s, D trong mm) |
 | `p.mang_cay(gốc, ống, nút, C)` | mạng nhánh: `H_m, Q_Ls`, từng nút, từng ống; xem chú thích trong `tinh.py` |
 | `p.ac_quy(I_tinh, I_bao)` · `p.sut_ap(I, L, S, U)` | Ah theo TCVN 7568-14 · (V, %) |
@@ -48,6 +49,7 @@ Kết quả tính in ra bằng `print()` để tự soát, và ghi lên bản v�
 ## Vẽ
 - Hình loại `pccc` có `nen`: kiến trúc hiện mờ sẵn, kèm tên phòng. Không vẽ lại kiến trúc.
 - Mỗi mặt bằng: thiết bị, tuyến nối **đủ đến từng thiết bị**, nhãn, chú thích ký hiệu (chỉ ký hiệu đã dùng, kèm số lượng), một bảng kết quả tính hoặc yêu cầu chính, `h.ten_hinh(p, lop="F-TEXT")`.
+- Bong bóng trục của nền chiếm tới khoảng 6200 mm ngoài tường; đặt bảng, chú thích từ y = -7000 trở xuống.
 - Chỉ rõ chỗ bất lợi nhất: điểm xa nhất, đường đi tới đó, số mét.
 - Ký hiệu cỡ 1:100. Không ghi hãng, model.
 

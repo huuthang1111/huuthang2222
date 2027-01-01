@@ -41,7 +41,7 @@ h.chu("A-TEXT", (x, y), "PHÒNG KHÁCH", cao=2.5)
 | `h.da_giac(lop, polygon)` | đường bao hình shapely, cả lỗ |
 | `h.to(lop, [điểm], mau="ANSI31")` | tô kín: `SOLID` (kèm `rgb="#rrggbb"`), `ANSI31`, `ANSI37`, `AR-CONC`, `EARTH`, `DOTS` |
 | `h.chu(lop, p, "chữ", cao=2.5, can="giua", goc=0)` | chữ; `can`: trai, giua, phai |
-| `h.khoi(lop, "ban-doc-6", p, goc=0, ty_le=1)` | khối có sẵn, tâm tại p |
+| `h.khoi(lop, "ban-doc-6", p, goc=0, ty_le=1, chu_thich=False)` | khối có sẵn, tâm tại p; `chu_thich=True` cho ký hiệu trong bảng chú thích |
 | `h.vuong("ban-doc-6", p, goc=0, ho=0)` | không vẽ; trả tên những thứ khối sẽ đè lên, rỗng là đặt được. `ho`: khoảng hở phải chừa (mm) |
 | `b.tao_khoi("ten", [("n", [điểm], kín), ("c", tâm, r)])` | khối riêng, tâm nên ở (0, 0) |
 | `h.kt_ngang([x...], y, moc)` · `h.kt_dung([y...], x, moc)` | chuỗi kích thước; `moc`: nơi chân gióng bắt đầu |
@@ -55,7 +55,7 @@ Khối có sẵn (rộng × sâu, mặt trước quay -y): `ban-doc-6` 2400×195
 Lớp: `A-AXIS` trục · `A-COLS` cột · `A-WALL` tường · `A-DOOR` cửa đi · `A-GLAZ` kính, cửa sổ · `A-STRS` thang · `A-SANR` vệ sinh · `A-FURN` nội thất · `A-PLNT` cây · `A-VOID` ô trống · `A-FLOR` sàn · `A-TEXT` chữ · `A-DIMS` kích thước · `A-ELEV` mặt đứng · `A-LOUV` lam · `A-SECT` nét cắt · `A-BEYD` nét thấy · `A-HATC` tô · `A-DETL` chi tiết · `A-INSU` cách nhiệt, chống thấm · `A-TABL` bảng · `A-MODL` 3D · `A-SHET` khung tên.
 
 ## Vòng làm việc của mỗi AI
-`DV` = `python "QT/scripts/doi_ve.py"`. Ảnh tạm để ngoài `DIR`, trong thư mục tạm.
+`DV` = `python "<skill to-doi-ve-cad>/scripts/doi_ve.py"`: lời giao gọi skill này là `QT`, hoặc `QV` trong tổ đội PCCC. Ảnh tạm để ngoài `DIR`, trong thư mục tạm.
 
 1. Đọc mục của mình trong `DIR/khung.json` (`doi`), hình được giao, `ghi_chu`.
 2. Viết `DIR/ve/<MÃ>.py`, chạy `DV ve --goc "DIR" <MÃ>`. Script lỗi thì phần cũ giữ nguyên.

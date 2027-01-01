@@ -27,11 +27,11 @@ Mỗi hệ một kỹ sư, làm cùng lúc trên cùng một nền kiến trúc.
 
 ## Các bước
 1. **Nền.** Có bản vẽ của tổ đội vẽ CAD thì dùng ngay. Chỉ có DWG, PDF: lập `khung.json` kiến trúc theo `QV/references/khung-json.md` rồi cho `cad-khung-nha` vẽ nền. Chưa có `phan/` thì chạy `DV ve` cho bản kiến trúc.
-2. **Dữ liệu gốc.** Nhóm F, chiều cao PCCC, số tầng, diện tích sàn, khối tích, bậc chịu lửa, số người, hạng (F5), hàng chứa. Thiếu thì hỏi người dùng một lần; không tự cho bậc chịu lửa, hạng, nhóm nguy cơ.
+2. **Dữ liệu gốc.** Nhóm F, chiều cao PCCC, số tầng, diện tích sàn, khối tích, bậc chịu lửa, số người, hạng (F5), hàng chứa, loại trần và cao trần, kích thước dầm, phòng trực 24/24 h, vị trí trạm bơm, nguồn nước và trụ ngoài nhà, tổng mặt bằng. Thiếu thì hỏi người dùng một lần; không tự cho bậc chịu lửa, hạng, nhóm nguy cơ.
 3. **Xác định hệ phải có.** Cả 11 hệ, từng hệ tra bằng `TRA`: QCVN 10 Phụ lục A (báo cháy, tự động), B (họng nước), C (ngoài nhà), E, F, G; QCVN 06 Phụ lục D (khói). Ghi vào `pccc.he` với câu trích. Hệ không bắt buộc mà chủ đầu tư muốn: `"van_lam": true`.
 4. **Khung.** Lập `DIR/khung.json` theo mẫu dưới, `DV kiem-khung`. Đưa người dùng duyệt bảng hệ phải có trước khi vẽ.
 5. **Đợt A, B, C.** Trong một đợt gọi mọi agent cùng lượt. Chỉ gọi hệ phải có hoặc `van_lam`.
-6. **Ghép.** `DV ghep --goc "DIR"`: DXF, trang phát lại, `ra/bang-giai-phap.md`. `LOI` giao lại đúng agent, nguyên văn.
+6. **Ghép.** `DV ghep --goc "DIR"`: DXF, trang phát lại, `ra/bang-giai-phap.md`. `LOI` giao lại đúng agent, nguyên văn. `KT` là chỗ kiến trúc không đạt: gom lại trình người dùng, sửa ở bản kiến trúc rồi chạy lại các hệ bị ảnh hưởng.
 7. **Thẩm định.** Ba agent `pccc-td-*` cùng lượt. Không nói cho họ biết chỗ nào vừa sửa. Lỗi giao agent thiết kế, rồi ghép, thẩm định lại. Sau 3 vòng còn lỗi thì trình người dùng.
 8. **Cần quyết.** Gom `can_quyet` và các mục "chưa đối chiếu bản gốc", hỏi người dùng một lần.
 9. **Giao, hoặc chuyển thành hồ sơ nộp** bằng `quy-trinh-tham-dinh-pccc`.

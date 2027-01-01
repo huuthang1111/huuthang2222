@@ -5,14 +5,20 @@
   tra.py --dieu H.2.9 --vb 10             toàn văn một điều
   tra.py --bang H.5 --vb 10               một bảng, đến bảng kế tiếp
 """
-import argparse, functools, glob, os, re, subprocess, sys, unicodedata
+import argparse, functools, glob, os, re, signal, subprocess, sys, unicodedata
 
 KHO = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "van-ban")
 
 
 # số điều đứng đầu dòng: "H.2.9 Đối với", "3.2.5 Các", "D.2 Việc", "1.4.9"; loại "3.1 (tiếp" và số liệu trong bảng
-SO_DIEU = re.compile(r"^\s*((?:[A-Z]\.\d+|\d+\.\d+)(?:\.\d+)*)\.?(?:\s+\d{1,3})?(?:\s+[^\W\d_]|\s*$)")
+SO_DIEU = re.compile(r"^\s*((?:[A-Z]\.\d+|\d+\.\d+)(?:\.\d+)*)\.?(?:\s+\d{1,3})?(?:\s+([^\W\d_])|\s*$)")
 PHU_LUC = re.compile(r"^\s*(PHỤ LỤC|Phụ lục [A-Z]\s*$)")
+
+
+def _so_dieu(d):
+    m = SO_DIEU.match(d)
+    # chữ thường sau số: câu vắt dòng bắt đầu bằng số điều, vd "5.7.1.1.2 đến 5.7.1.1.4", không phải điều mới
+    return m[1] if m and (not m[2] or m[2].isupper()) else None
 
 
 def so_hieu(t):
@@ -63,6 +69,8 @@ def kiem_trich(can_cu, trich):
 def main():
     for s in (sys.stdout, sys.stderr):
         s.reconfigure(encoding="utf-8")
+    if hasattr(signal, "SIGPIPE"):
+        signal.signal(signal.SIGPIPE, signal.SIG_DFL)  # "| head" không báo lỗi
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("tu", nargs="*")
     a.add_argument("--vb", help="một phần số hiệu, vd 10, 06, 7568")
@@ -85,7 +93,7 @@ def main():
             ds_dong.append((trang, d.replace("\f", "").rstrip()))
         if a.dieu or a.bang:
             if a.dieu:
-                so = lambda d: (SO_DIEU.match(d) or [None, None])[1]
+                so = _so_dieu
                 dau = lambda d: so(d) == a.dieu
                 het = lambda d: PHU_LUC.match(d) or (so(d) and so(d) != a.dieu and not so(d).startswith(a.dieu + "."))
             else:

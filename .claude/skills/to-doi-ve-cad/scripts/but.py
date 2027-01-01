@@ -243,9 +243,11 @@ class Hinh:
                     kq.append(o["ten"])
         return kq
 
-    def khoi(self, lop, ten, p, goc=0, ty_le=1.0):
+    def khoi(self, lop, ten, p, goc=0, ty_le=1.0, chu_thich=False):
+        """chu_thich=True: ký hiệu trong bảng chú thích, không tính vào số lượng thiết bị."""
         ten, phan = self._khoi(ten)
-        self._ghi(lop, xoay(bao_khoi(phan), p, goc, ty_le), k="khoi", ten=ten, p=self._w(p), goc=goc, s=ty_le * self.phong_to)
+        self._ghi(lop, xoay(bao_khoi(phan), p, goc, ty_le), k="khoi", ten=ten, p=self._w(p), goc=goc, s=ty_le * self.phong_to,
+                  **({"ct": 1} if chu_thich else {}))
 
     # ---- kích thước: chuỗi liên tục, số ghi là số thật
     def kt_ngang(self, xs, y, moc, lop="A-DIMS"):

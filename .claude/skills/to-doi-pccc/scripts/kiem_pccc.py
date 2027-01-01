@@ -72,12 +72,12 @@ def kiem(k, phan):
                 if r.get(c) in (None, ""):
                     kq.append(("LOI", ai, noi, f"thiếu '{c}'"))
             if r.get("dat") is False:
-                kq.append(("LOI", ai, noi, f"không đạt: cần {r.get('yeu_cau')}, thiết kế {r.get('thiet_ke')}"))
+                kq.append(("KT" if r.get("sua_kt") else "LOI", ai, noi, f"không đạt: cần {r.get('yeu_cau')}, thiết kế {r.get('thiet_ke')}"))
             elif r.get("dat") is None:
                 kq.append(("XEM", ai, noi, "chưa kết luận đạt hay không"))
         ve = {}
         for o in phan[ai]["net"]:
-            if o["k"] == "khoi" and k.hinh[o["h"]]["loai"] == "pccc":
+            if o["k"] == "khoi" and not o.get("ct") and k.hinh[o["h"]]["loai"] == "pccc":
                 t = o["ten"].split(ai + "-", 1)[-1]
                 ve[t] = ve.get(t, 0) + 1
         for t, n in x["thong_so"].get("dem", {}).items():

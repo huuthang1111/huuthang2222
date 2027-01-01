@@ -32,8 +32,8 @@ LOP = {
     "A-NEN": (8, "#4b5866", 9, "Continuous"),        # nền kiến trúc mờ dưới bản vẽ hệ thống
     "F-DETC": (1, "#ff5a5a", 25, "Continuous"),      # thiết bị báo cháy
     "F-WIRE": (1, "#ff8f8f", 13, "KHUAT"),           # dây báo cháy
-    "F-SPRK": (5, "#5aa9ff", 25, "Continuous"),      # đầu phun
-    "F-PIPE": (5, "#3d8bff", 50, "Continuous"),      # ống nước chữa cháy
+    "F-SPRK": (140, "#5aa9ff", 25, "Continuous"),      # đầu phun
+    "F-PIPE": (150, "#3d8bff", 50, "Continuous"),      # ống nước chữa cháy
     "F-HYDR": (1, "#ff4d6d", 35, "Continuous"),      # họng, trụ, họng tiếp nước
     "F-PUMP": (4, "#35e0e6", 35, "Continuous"),      # trạm bơm, bể, van
     "F-GASS": (30, "#ff9a3c", 35, "Continuous"),     # khí, bọt, sol-khí
