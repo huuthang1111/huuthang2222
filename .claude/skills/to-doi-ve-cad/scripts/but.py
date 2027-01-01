@@ -297,7 +297,7 @@ class Hinh:
             self.net(lop, [(p[0] - w, p[1] - m(d)), (p[0] + w, p[1] - m(d))])
         if self.v["loai"] == "bang":
             return
-        self.chu(lop, (p[0], p[1] - m(7)), "KHÔNG TỶ LỆ" if self.v["loai"] in ("3d", "so-do") else f"TL 1:{self.k.ty_le / self.phong_to:g}", 2.5)
+        self.chu(lop, (p[0], p[1] - m(7)), "KHÔNG TỶ LỆ" if self.v["loai"] in ("3d", "so-do") else f"TL 1:{round(self.k.ty_le / self.phong_to, 1):g}", 2.5)
 
     def bang(self, lop, goc, cot, dong, cao=7, cao_chu=2.2, lop_chu="A-TEXT"):
         """Bảng, góc trên trái tại goc. cot: bề rộng cột (mm giấy); dong: các hàng chữ, hàng đầu là tiêu đề."""

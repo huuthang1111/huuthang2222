@@ -138,7 +138,7 @@ h.khoi(G, "van-xa-ap", (XXA, 24000), ty_le=.6)
 h.net(G, (XXA, 24120), (XXA, 24420))
 h.net(G, (XXA - 60, 24330), (XXA, 24420), (XXA + 60, 24330))
 h.khoi(G, "quat", (XQ, 24290), 90, .45)
-h.net(G, (XQ, 24140), (XQ, 23800))
+h.net(G, (XQ, 24140), (XQ, 23760))
 # báo cháy, điều khiển
 for n, ds in KENH.items():
     for q in ds:
@@ -160,13 +160,13 @@ for q in DEN:
 yw = TUBC[1] - 280                                   # cáp điều khiển chịu lửa 30 phút
 h.net(D, (xr, TUBC[1] - 150), (xr, yw), (NDUNG[0], yw), (NDUNG[0], NDUNG[1] - 125))
 h.net(D, (NXA[0], yw), (NXA[0], NXA[1] - 125))
-h.net(D, (xr - 200, TUBC[1] - 150), (xr - 200, yw), (29480, yw), (29480, y0 + 60), (XG - 60, BINH[-1][1]))
+h.net(D, (xr - 200, TUBC[1] - 150), (xr - 200, yw), (29850, yw), (29850, y0 + 130), (XG, y0 + 130), (XG, BINH[-1][1]))
 h.net(D, (COI_NGOAI[0] - 150, COI_NGOAI[1]), (xr + 150, COI_NGOAI[1]), (xr + 150, yw))
 h.net(D, (COI_NGOAI[0] + 120, COI_NGOAI[1]), (DEN[2][0] - 150, DEN[2][1]))
 h.net(D, (xr + 220, ya), (xr + 220, Y0 + 170), (COI[0][0] - 150, Y0 + 170))
 h.net(D, (DEN[0][0] + 150, Y0 + 170), (X1 - 170, Y0 + 170), (X1 - 170, COI[1][1] - 150))
-h.net(D, (X1 - 90, cy + 480), (X1 - 90, 23700), (XQ, 23700))
-h.net(D, (XQ, 23700), (XXA, 23700), (XXA, 23880))
+h.net(D, (X1 - 90, cy + 480), (X1 - 90, 23840), (XQ, 23840))
+h.net(D, (XQ, 23840), (XXA, 23840), (XXA, 23880))
 # đường ra xa nhất
 h.net(Z, DUONG)
 h.tron(Z, DXA, 90)
@@ -184,32 +184,32 @@ def nhan(t, q, tro=None, can="trai", cao=2.3):
     if tro:
         h.net(T, tro, (q[0] - (45 if can == "trai" else -45), q[1]))
 
-h.chu(T, (cx + 1000, gy0 + 3350), "KHO LƯU TRỮ SÁCH QUÝ (106)", 3.5)
-h.chu(T, (cx + 1000, gy0 + 3180), f"{vn(S)} m² × {vn(H, 2)} m = {vn(V)} m³", 2.5)
-nhan([f"4 đầu phun khí, miệng +{vn(DAY_DAM - .25, 2)}", "dưới đáy dầm, trên nóc giá"], (DAU[3][0] + 250, DAU[3][1] - 250), (DAU[3][0] + 70, DAU[3][1] - 90))
+h.chu(T, (cx, cy - 1330), "KHO LƯU TRỮ SÁCH QUÝ (106)", 3.5)
+h.chu(T, (cx, cy - 1500), f"{vn(S)} m² × {vn(H, 2)} m = {vn(V)} m³", 2.5)
+nhan([f"4 đầu phun khí, miệng +3,15", "dưới đáy dầm, trên nóc giá"], (DAU[2][0] + 250, DAU[2][1] - 200), (DAU[2][0] + 70, DAU[2][1] - 90))
 nhan("DN50", (cx - 900, YC - 110))
 nhan("DN40", (cx + 700, cy + 90))
 nhan("DN25", (cx + dx + 70, cy + 1100))
 nhan("K1", (d1[0] + 200, d1[1] - 200)), nhan("K1", (d2[0] + 200, d2[1] - 200))
 nhan("K2", (e1[0] + 200, e1[1] + 200)), nhan("K2", (e2[0] + 200, e2[1] + 200))
-nhan([f"{NB} bình IG-541", "80 L, 150 bar", "buồng EI 45,", "cửa khóa, có", "khe thông gió"], (29060, y0 - 130))
+nhan([f"{NB} bình IG-541", "80 L, 150 bar", "buồng EI 45", "nóc +2,30,", "cửa khóa, có", "khe thông gió"], (29060, y0 - 130))
 nhan(["Van khóa xả khi bảo trì,", "có giám sát về tủ"], (X0 + 120, YC - 330), (XG + 260, YC - 60))
 nhan([f"Cửa xả áp {CUA_XA[0]}×{CUA_XA[1]}, tự đóng, đáy +2,85"], (XXA + 620, 24650), (XXA + 300, 24130))
 nhan([f"Quạt hút sau chữa cháy {Q_HUT} m³/h,", "ống hút sát sàn, van kín khí"], (XQ + 320, 24420), (XQ + 150, 24330))
-nhan("Cửa sổ S1 xây bịt EI 45", (sa - 120, 24280), None, "phai")
-nhan(["D5: EI 60, kín khí,", "tự đóng, mở ra ngoài"], (XC + 950, YT - 560), (XC + 300, YT - 60))
-nhan("Nút xả tay, nút dừng tạm, cao 1,4 m", (NDUNG[0] + 420, NDUNG[1] - 180), (NDUNG[0] + 130, NDUNG[1] - 60))
+nhan("Cửa sổ S1 xây bịt EI 45", (sa + 250, 24330), None, "phai")
+nhan(["D5: EI 60, kín khí,", "tự đóng, mở ra ngoài"], (XC + 950, YT - 1100), (XC + 300, YT - 60))
+nhan("Nút xả tay, nút dừng tạm, cao 1,4 m", (NDUNG[0] + 420, NDUNG[1] - 480), (NDUNG[0] + 130, NDUNG[1] - 60))
 nhan(["Tủ điều khiển xả khí,", "khóa chọn tự động / tay"], (TUBC[0] - 420, TUBC[1] - 480), (TUBC[0] - 250, TUBC[1] - 100), "phai")
 h.hcn(Z, XC - 900, YT - 2290, XC + 900, YT - 1980)
 h.chu(T, (XC, YT - 2070), "KHÍ CHỮA CHÁY ĐANG XẢ", 2.3)
 h.chu(T, (XC, YT - 2200), "KHÔNG VÀO KHI ĐÈN SÁNG", 2.3)
-h.chu(T, (XC, YT - 1560), "còi, đèn, biển ngoài cửa", 2.2)
-nhan(f"Xa nhất {vn(XA)} m tới cửa", (DXA[0] + (160 if DXA[0] < cx else -160), DXA[1] - 40), None, "trai" if DXA[0] < cx else "phai")
+h.chu(T, (XC, YT - 1480), "còi, đèn, biển ngoài cửa", 2.2)
+nhan(f"Xa nhất {vn(XA)} m tới cửa", (DXA[0] + (160 if DXA[0] < cx else -160), DXA[1] + 130), None, "trai" if DXA[0] < cx else "phai")
 nhan(["Còi, đèn", "“RA NGAY”"], (X1 - 420, cy + 330), None, "phai")
 
 # kích thước
-h.kt_ngang([X0, cx - dx, cx + dx, X1], gy0 - 60, gy0 - 20, KT)
-h.kt_dung([Y0, cy - dy, cy + dy, Y1], X1 - 420, X1 - 380, KT)
+h.kt_ngang([X0, cx - dx, cx + dx, X1], gy0 - 250, gy0 - 200, KT)
+h.kt_dung([Y0, cy - dy, cy + dy, Y1], cx - dx - 420, cx - dx - 370, KT)
 
 # chú thích ký hiệu: đặt trên sảnh thang máy (nền trống)
 lx, ly = 38330, 20700
@@ -222,13 +222,13 @@ for i, (l, ten, s, t) in enumerate(KH):
     y = ly - 330 - i * 340
     h.khoi(l, ten, (lx + 220, y), ty_le=s, chu_thich=True)
     h.chu(T, (lx + 520, y), t, 2.3, "trai")
-h.chu(T, (lx, ly - 4150), "Nền bàn thảo luận là hiện trạng, bỏ.", 2.2, "trai")
+h.chu(T, (lx, ly - 4150), "Nền bàn thảo luận, hai kệ chỗ bình: bỏ.", 2.2, "trai")
 h.chu(T, (lx, ly - 4290), "Giá vẽ ở vị trí lối ra dài nhất.", 2.2, "trai")
 # bảng kết quả ở dải phía Bắc
 h.bang(B, (29100, 25950), [46, 26, 40], [["Lượng khí, người", "Tính", "Thiết kế"],
     ["Khí IG-541 ở 20 °C", f"{vn(Q_CAN)} m³", f"{NB} bình, {vn(Q_TK)} m³"],
     [f"Nồng độ, {TMIN} °C, kho rỗng", f"≥ {vn(CTK)} %", f"{vn(C_MIN)} %"],
-    [f"Nồng độ, {TMAX} °C, kho đầy", f"< {LOAEL} %", f"{vn(C_MAX_DAY)} %"],
+    [f"Nồng độ, {TMAX} °C, kho đầy", f"LOAEL {LOAEL} %", f"{vn(C_MAX_DAY)} %, cấm ở lại"],
     ["Ra khỏi kho / trễ xả", f"{math.ceil(T_RA)} s", f"{TRE} s"]], 6, 2.3, T)
 h.bang(B, (33300, 25950), [44, 26, 28], [["Gian kín, xả", "Tính", "Thiết kế"],
     ["Lỗ xả áp thông thủy", f"{vn(A_XA, 2)} m²", f"{vn(A_TK, 2)} m²"],
@@ -335,7 +335,7 @@ for i, (t, a, e) in enumerate(TEN):
     if "giữ nồng độ" in t:
         c_(((xa_ + xe) / 2, y), f"{TGIU} min", 2.3)
 for i, t in enumerate(["Giữ nút dừng tạm: đồng hồ trễ ngừng; thả ra: đếm lại từ đầu. Đã xả thì không dừng được.",
-                       "Có người làm việc trong kho: gạt khóa về “tay”. Bảo trì: đóng van khóa, tủ báo “hệ thống bị cô lập”.",
+                       "Vào kho: gạt khóa về “tay”. Ở lại làm việc hoặc bảo trì: đóng thêm van khóa, tủ báo “hệ thống bị cô lập”.",
                        "Chỉ vào lại khi O2 ≥ 19,5 % đo ở sàn và ở nóc giá; đội vào trước đeo bình thở."]):
     c_((1000, yc - 500 - i * 480), t, 2.4, "trai")
 
@@ -352,10 +352,10 @@ bang("C. LƯỢNG KHÍ, XẢ ÁP, ỐNG", [112, 70, 90], [["Đại lượng", "C
     ["Nồng độ thiết kế (*)", "lấy trị loại B, ≥ loại A", f"{vn(CTK)} %"],
     [f"Khí cần ở {TMIN} °C, quy về 20 °C", "V·ln[100/(100-C)]·293/288", f"{vn(Q_CAN)} m³"],
     ["Bình 80 L, 150 bar (*)", f"{vn(Q_BINH)} m³ mỗi bình", f"{NB} bình, {vn(Q_TK)} m³"],
-    ["Trần lượng khí để kho đầy không quá 52 %", f"ở {TMAX} °C", f"{vn(Q_TRAN)} m³"],
+    ["Lượng khí ứng với LOAEL 52 % khi kho đầy", f"ở {TMAX} °C", f"{vn(Q_TRAN)} m³"],
     ["Nồng độ thấp nhất: kho rỗng", f"{TMIN} °C", f"{vn(C_MIN)} %"],
     ["Nồng độ cao nhất: kho rỗng / kho đầy", f"{TMAX} °C", f"{vn(C_MAX_RONG)} % / {vn(C_MAX_DAY)} %"],
-    ["O2 còn lại thấp nhất", "20,9·(1 - C)", f"{vn(O2)} %"],
+    ["O2 còn lại thấp nhất, kho đầy", "20,9·(1 - C)", f"{vn(O2)} %"],
     ["Lưu lượng khí đỉnh", "2,7 % lượng khí mỗi giây", f"{vn(QD, 2)} m³/s"],
     ["Lỗ xả áp, tường chịu 250 Pa", "Qđ/[0,61·√(2ΔP/ρ)]", f"cần {vn(A_XA, 2)}, có {vn(A_TK, 2)} m²"],
     ["Vận tốc DN50 / DN40 / DN25, ở 40 bar", "sơ bộ", " / ".join(vn(v_ong(d, n), 0) for _, d, n in ONG) + " m/s"]])
@@ -375,6 +375,41 @@ bang("E. ĐIỀU KIỆN PHẢI THỬ TRƯỚC KHI ĐƯA VÀO DÙNG", [150, 122],
     ["Nguồn nuôi dự phòng của tủ xả khí", "cùng mức tủ báo cháy"],
     ["Tính lại ống, đầu phun, lỗ giảm áp bằng phần mềm của hãng bình", "trước khi đặt hàng"]])
 c_((xb_, yb_ + 200), "(*) Trị số nhớ theo bộ ISO 14520, chưa đối chiếu TCVN 7161-1, 7161-15.", 2.3, "trai")
+# ---- mặt cắt ngang kho, đúng tỷ lệ 1:100
+s.chu(T, (xb_, 21300), "F. MẶT CẮT NGANG KHO, NHÌN VỀ PHÍA BẮC (TL 1:100)", 3.2, "trai")
+ox, oy = 45500 - X0, 14300
+P_ = lambda x, m: (ox + x, oy + m * 1000)
+o = lambda l, x0_, m0, x1_, m1: s.hcn(l, *P_(x0_, m0), *P_(x1_, m1))
+o(Z, 29010, -.15, X1 + 220, 0), o(Z, 29010, H, X1 + 220, H + .15)
+o(Z, 29890, 0, X0, H), o(Z, X1, 0, X1 + 220, H), o(Z, 29010, 0, 29070, 2.3), o(Z, 29010, 2.3, 29890, 2.36)
+for x in XD:
+    o(Z, x - RDAM / 2, DAY_DAM, x + RDAM / 2, H)
+for a, _, c, _ in gia(X0):
+    o(Z, a + 15, 0, c - 15, GIA_H)
+o(G, BINH[0][0] - 133, 0, BINH[0][0] + 133, 1.5)
+zo = 3.35
+s.net(G, P_(BINH[0][0], 1.5), P_(XG, 1.9), P_(XG, zo), P_(cx + dx, zo))
+for x in (cx - dx, cx + dx):
+    s.net(G, P_(x, zo), P_(x, zo - .1))
+    s.khoi(G, "dau-phun-khi", P_(x, zo - .2), ty_le=.6)
+o(G, XXA - 500, 2.85, XXA + 500, 3.45)
+for x in tam:
+    s.khoi(D, "bc-khoi", P_(x, H - .12), ty_le=.45)
+s.kt_dung([oy, oy + GIA_H * 1000, oy + (zo - .2) * 1000, oy + H * 1000], ox + X1 + 1200, ox + X1 + 400, KT)
+s.kt_ngang([ox + X0, ox + X0 + NG * GIA_W, ox + X1], oy - 1000, oy - 300, KT)
+def chi(t, q, tu, can="trai"):
+    c_(q, t, 2.3, can)
+    s.net(T, tu, (q[0] - 100 if can == "trai" else q[0] + 100, q[1]))
+chi("Buồng bình, 105", (43600, oy + 1000), P_(BINH[0][0] - 133, 1.0), "phai")
+chi("Ống DN50", (43600, oy + 2900), P_(XG, 2.9), "phai")
+chi("Dầm trục, đáy +3,50", (43600, oy + 4900), P_(XD[0] - RDAM / 2, 3.9), "phai")
+chi("K1 (K2 ngay sau)", (ox + tam[1] + 900, oy + 4900), P_(tam[1] + 60, H))
+chi("Cửa xả áp tường Bắc", (ox + X1 + 2100, oy + 3700), P_(XXA + 500, 3.3))
+chi("Đầu phun +3,15", (ox + X1 + 2100, oy + 3050), P_(cx + dx + 90, zo - .2))
+chi("Giá di động; lối 1180", (ox + X1 + 2100, oy + 550), P_(X0 + NG * GIA_W - 15, .55))
+for i, t in enumerate(["Khí phun dưới đáy dầm nên qua được cả hai ô trần.", "Tường xây sát đáy sàn, bịt kín hai bên dầm; không có trần treo, sàn nâng.",
+                       "Cửa xả áp, quạt hút: mép ngoài không hướng vào lối đi, có lưới và biển báo."]):
+    c_((xb_, oy - 2200 - i * 480), t, 2.4, "trai")
 print("đáy bảng", yb_, "đáy trình tự", yc - 1500)
 
 # ================= 8. Khai
@@ -394,7 +429,7 @@ b.khai("khi", [
     Y("Miễn hút khói cho kho", Q06 + "D.3 b", "Các gian phòng được trang bị chữa cháy tự động bằng khí, bột, aerosol", "Không buộc hút khói", "Không hút khói khi cháy; quạt hút chỉ chạy sau giữ nồng độ", True),
     Y("Dùng đúng tiêu chuẩn khí", Q10 + "2.5.2", "TCVN 6101, TCVN 7161-1, TCVN 7161-5, TCVN 7161-9, TCVN 7161-13, TCVN 7161-14, TCVN 7161-15", "TCVN 7161-1, 7161-15", "Tính theo phương pháp ngập toàn phần, trị số nhớ", None),
     Y("Nồng độ thiết kế", K15, chua, f"≥ {vn(CTK)} % (trị loại B)", f"{vn(C_MIN)} % ở {TMIN} °C, kho rỗng", None),
-    Y("Nồng độ với người", K1, chua, f"NOAEL {NOAEL} %, LOAEL {LOAEL} %", f"{vn(C_MAX_RONG)} % kho rỗng, {vn(C_MAX_DAY)} % kho đầy, O2 {vn(O2)} %: quá NOAEL, không ai được ở lại", None),
+    Y("Nồng độ với người", K1, chua, f"NOAEL {NOAEL} %, LOAEL {LOAEL} %", f"{vn(C_MAX_RONG)} % kho rỗng, {vn(C_MAX_DAY)} % kho đầy, O2 {vn(O2)} %: quá LOAEL khi kho đầy; không ai được ở lại, trễ xả {TRE} s và van khóa khi có người làm việc", None),
     Y("Thời gian xả 95 %", K1, chua, "≤ 60 s", f"{TXA} s, ống sơ bộ", None),
     Y("Thời gian giữ nồng độ", K1, chua, "≥ 10 min; cháy âm ỉ dài hơn", f"{TGIU} min, lỗ rò ≤ {vn(A_RO, 2)} m²", None),
     Y("Cửa xả áp", K1, chua, f"≥ {vn(A_XA, 2)} m² thông thủy ở 250 Pa", f"{CUA_XA[0]}×{CUA_XA[1]}, {vn(A_TK, 2)} m²", None),
@@ -409,6 +444,7 @@ b.khai("khi", [
     "Khí khó dập hẳn cháy âm ỉ trong khối giá đóng kín: cần giá di động có chế độ tách khe khi báo cháy. Không có chế độ này thì phải dùng giá cố định hoặc đổi sang phun sương.",
     f"Bình dự trữ: đang không đấu sẵn cụm thứ hai, sau khi xả kho không được bảo vệ tới khi nạp lại. Đấu sẵn {NB} bình dự trữ thì an toàn hơn cho sách, cần thêm khoảng 3 m² buồng bình.",
     "Buồng bình lấy chỗ hai kệ tường của khu tra cứu 105. Phương án khác: buồng cách nhiệt ngoài tường Bắc, giữ được kệ nhưng bình chịu nắng nóng, phải giữ 0 đến 50 °C.",
-    f"Nhiệt độ kho lấy {TMIN} đến {TMAX} °C. Mất điều hòa mùa đông xuống dưới {TMIN} °C thì nồng độ giảm; cần đặt báo động nhiệt độ hoặc thêm bình, nhưng không vượt {vn(Q_TRAN, 0)} m³.",
+    f"Nhiệt độ kho lấy {TMIN} đến {TMAX} °C. Mất điều hòa mùa đông xuống dưới {TMIN} °C thì nồng độ giảm; cần báo động nhiệt độ; không nên thêm bình.",
+    f"Kho chất đầy giá thì nồng độ lên tới {vn(C_MAX_DAY)} %, vượt LOAEL {LOAEL} % (lượng khí ứng với LOAEL là {vn(Q_TRAN)} m³, giả định sách và thép chiếm 60 % khối giá). Giữ 11 bình thì an toàn dựa hoàn toàn vào trễ xả và van khóa; giảm còn 10 bình thì nồng độ kho rỗng chỉ {vn(nong(10 * Q_BINH, V, TMIN))} %, không đủ dập cháy. Đang giữ 11 bình, cấm làm việc trong kho khi van khóa chưa đóng.",
     "Tường gạch lấy chịu 250 Pa; kết cấu phải xác nhận. Tải sàn cho giá di động đầy sách cũng chưa kiểm.",
   ])
