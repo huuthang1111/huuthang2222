@@ -108,7 +108,7 @@ for ten, c, gh, (dx, dy) in CN:
         chu((x, y - 430), ten, 2, "giua")
         chu((x, y - 830), gh, 2, "giua")
 # lỗ xuyên ở tầng 1: giao điểm tuyến dây của AI-01, ống của AI-03 với tường ngăn cháy; trục đứng qua sàn
-CAP = [(2000, yC), (2800, yC), (xA, 17400), (xA, 16400), (xL1, 17350), (xL1, 16360), (44000, yC)]
+CAP = [(2000, yC), (2900, yC), (xA, 17400), (xA, 16400), (xL1, 17230), (xL1, 16360), (44000, yC)]
 DUNG = [(5125, 16240), (39640, 15700), (16000, 15400)]
 for q in CAP + DUNG:
     h.khoi(T, "bit-lo", q, ty_le=.8)
