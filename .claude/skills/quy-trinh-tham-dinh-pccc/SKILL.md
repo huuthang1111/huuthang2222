@@ -35,7 +35,7 @@ Phiên chính điều phối: giao việc cho sub agent, hỏi người dùng, g
 | 7. Khép vòng | theo bảng dưới | `SO cong` thoát mã 0 |
 | 8. Giao | phiên chính | Báo cáo bàn giao; người dùng ký, nộp |
 
-Thiết kế mới, chưa có bản vẽ PCCC: bước 2 đến 4 dùng skill `to-doi-pccc` (mỗi hệ một agent, chạy song song), rồi quay lại đây để lập hồ sơ nộp. Công trình nhiều hệ hoặc hệ phức tạp: ở bước 6 gọi thêm `pccc-td-kien-truc`, `pccc-td-nuoc`, `pccc-td-dien-khoi`; agent nào đã `bat-dau` thì cổng đòi phải xong.
+Thiết kế mới, chưa có bản vẽ PCCC: bước 2 đến 4 dùng skill `to-doi-pccc` (mỗi hệ một agent, chạy song song), rồi quay lại đây để lập hồ sơ nộp. Công trình nhiều hệ hoặc hệ phức tạp: ở bước 6 gọi thêm `pccc-td-kien-truc`, `pccc-td-nuoc`, `pccc-td-dien-khoi`, công trình công nghiệp nặng thêm `pccc-td-cong-nghiep`; agent nào đã `bat-dau` thì cổng đòi phải xong.
 
 Bỏ bước không liên quan, trừ 6 và 7. Chỉ rà soát hồ sơ có sẵn thì làm 0, 1, 6, 7. Bước 2 đến 5 chạy nối tiếp: hai agent không cùng sửa một file.
 

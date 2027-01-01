@@ -21,7 +21,7 @@ CHAN, SUA, HOI chưa đóng thì cổng không mở.
 import argparse, contextlib, datetime, hashlib, json, os, sys, time
 
 SOAT = ("pccc-phap-ly", "pccc-soat-loi", "pccc-tham-dinh-vien")
-CHUYEN_NGANH = ("pccc-td-kien-truc", "pccc-td-nuoc", "pccc-td-dien-khoi")  # không bắt buộc, nhưng đã bắt đầu thì phải xong
+CHUYEN_NGANH = ("pccc-td-kien-truc", "pccc-td-nuoc", "pccc-td-dien-khoi", "pccc-td-cong-nghiep")  # không bắt buộc, nhưng đã bắt đầu thì phải xong
 MUC = ("CHAN", "SUA", "HOI", "GOIY")  # nặng đến nhẹ
 CHUA_XONG = ("mở", "đã sửa")
 THU_MUC = "00_QUY_TRINH"
