@@ -64,10 +64,10 @@ def kt02():
             x, y = {"S": (c, -2.4), "N": (c, 50), "W": (-2.6, c), "E": (92.4, c)}[m]; v.chu(x, y, ma, 2, "giua", dam=True, mau=(0, .35, .5))
     v.duong([(36, -3), (36, -1.2)], "KT-TUONG"); v.chu(37, -2.6, "A", 3, dam=True); v.duong([(36, 49.2), (36, 51)], "KT-TUONG"); v.chu(37, 49.8, "A", 3, dam=True)
     v.tieu_de("MẶT BẰNG NHÀ XƯỞNG", y=120)
-    t.bang(34, 104, [16, 90, 46, 24, 60], [["KÝ HIỆU", "LOẠI CỬA", "RỘNG x CAO (mm)", "SỐ LƯỢNG", "CÔNG DỤNG"], ["D1", "Cửa đi hai cánh thép, mở ra ngoài, có thanh đẩy thoát hiểm", "1 400 x 2 200", str(len(C["TN"])), "Lối ra thoát nạn"], ["D2", "Cửa cuốn thép chạy điện, có thiết bị mở tay", "5 000 x 5 000", str(len(C["CC"])), "Xuất nhập hàng"], ["D3", "Cửa đi một cánh", "1 000 x 2 200", "4", "Cửa phòng trong nhà"]], 2.1, can=["giua", "trai", "giua", "giua", "trai"])
+    t.bang(34, 104, [16, 90, 46, 24, 60], [["KÝ HIỆU", "LOẠI CỬA", "RỘNG x CAO (mm)", "SỐ LƯỢNG", "CÔNG DỤNG"], ["D1", "Cửa đi hai cánh thép đặc, tự đóng, cả hai cánh mở ra ngoài bằng thanh đẩy", "1 400 x 2 200", str(len(C["TN"])), "Lối ra thoát nạn"], ["D2", "Cửa cuốn thép chạy điện, có thiết bị mở tay", "5 000 x 5 000", str(len(C["CC"])), "Xuất nhập hàng"], ["D3", "Cửa đi một cánh tự đóng; EI 30 tại phòng điện, EI 15 tại các phòng khác", "1 000 x 2 200", "4", "Cửa phòng trong nhà"]], 2.1, can=["giua", "trai", "giua", "giua", "trai"])
     P = DA["NX_phong"]["khoi_phu"]["phong"]
     t.bang(300, 104, [90, 30, 26], [["PHÒNG", "DIỆN TÍCH (m²)", "HẠNG"]] + [[p[0], f1((p[3] - p[1]) * (p[4] - p[2])), p[5] or "-"] for p in P], 2.1, can=["trai", "giua", "giua"])
-    t.ghi_chu(480, 100, "GHI CHÚ", ["Khối phòng phụ: tường gạch dày 200 mm, trần bê tông cốt thép tại +3,600; vách phòng kỹ thuật điện có giới hạn chịu lửa từ EI 45, cửa EI 30.", "Lối đi chính trong xưởng rộng từ 3,0 m, kẻ vạch sơn."], 250)
+    t.ghi_chu(480, 100, "GHI CHÚ", ["Khối phòng phụ: tường gạch dày 200 mm, trần bê tông cốt thép tại +3,600; vách phòng kỹ thuật điện EI 45, các phòng khác EI 15.", "Cửa D2 tại trục 4 và 8 (x = 27,0; 63,0 m) có động cơ tự mở khi có cháy để cấp không khí bù, cấp từ hai nguồn điện.", "Lối đi chính trong xưởng rộng từ 3,0 m, kẻ vạch sơn."], 250)
     t.luu()
 
 def _mat_dung(v, L, h1, h2, cua, mai_doc, truc, cot=(), nguoc=False):
@@ -87,6 +87,7 @@ def _mat_dung(v, L, h1, h2, cua, mai_doc, truc, cot=(), nguoc=False):
     for h in (0, 1.2, h1, h2): v.cao_do(L + 2.5 + (0 if h != h1 else 2.2), h, cd(h))
 
 def _thang(v, x, h):
+    """Thang P1 rộng 0,7 m, lồng bảo hiểm từ +10."""
     for d in (-.35, .35): v.duong([(x + d, .8), (x + d, h + 1)], "KC-THEP", net=.25)
     for i in range(int((h - .8) / .35)): v.duong([(x - .35, .9 + i * .35), (x + .35, .9 + i * .35)], "KC-THEP", net=.1)
 
@@ -101,9 +102,9 @@ def mat_dung(so, hm, L1, L2, ten1, ten2, tl):
     else: vt = [(40, 400), (400, 400), (40, 180), (40 + 86 * 1000 / tl - 60, 180)] if False else [(36, 410), (380, 410), (36, 240), (36, 70)]
     for (m, L, tr, hoi, ng, ten, w, hh), (x, y) in zip(o, vt):
         v = t.nhin(x, y, w, hh, tl, -5, -3.6); _mat_dung(v, L, h1, h2, cua(m), hoi, tr, nguoc=ng)
-        if (nx and m == "W") or (not nx and m == "E"): _thang(v, (L - 44.5) if nx else 66, h1 + (.1 if nx else 0))
+        if (nx and m == "N") or (not nx and m == "W"): _thang(v, L - H["thang_mai"]["vi_tri"], h1)
         v.tieu_de(ten)
-    t.ghi_chu(40 if nx else 500, 110 if nx else 200, "GHI CHÚ", ["Tường gạch dày 200 mm đến +1,200; phía trên là tấm tôn - bông khoáng - tôn dày 50 mm, vật liệu không cháy.", "Thang thép hở ngoài nhà lên mái, rộng 0,7 m, bắt đầu từ +0,800: điểm A.1.3.1 và 6.11 QCVN 06:2022/BXD.", "Vị trí cửa theo mặt bằng " + ("KT-02." if nx else "KT-05.")], 230)
+    t.ghi_chu(40 if nx else 500, 110 if nx else 200, "GHI CHÚ", ["Tường gạch dày 200 mm đến +1,200; phía trên là tấm tôn - bông khoáng - tôn dày 50 mm, vật liệu không cháy.", "Thang thép P1 hở ngoài nhà lên mái, rộng 0,7 m, lồng bảo hiểm từ cao độ +10,000, chiếu tới có lan can: điểm A.1.3.1, 6.11, 6.14 QCVN 06:2022/BXD.", "Vị trí cửa theo mặt bằng " + ("KT-02." if nx else "KT-05.")], 230)
     t.luu()
 
 def _cat_ngang(v, hm, ke=False):
@@ -152,56 +153,56 @@ def kt05():
     v.duong([(-3, 30), (-1.3, 30)], "KT-TUONG"); v.chu(-3, 30.5, "B", 3, dam=True); v.duong([(49, 30), (52, 30)], "KT-TUONG"); v.chu(51, 30.5, "B", 3, dam=True)
     v.tieu_de("MẶT BẰNG NHÀ KHO", x=590, y=560)
     y = t.bang(470, 540, [22, 62, 40, 24, 100], [["KÝ HIỆU", "DÃY KỆ", "RỘNG (m)", "SỐ KHOANG", "GHI CHÚ"]] + [[f"K{i + 1}", "Kệ đơn" if b - a < 2 else "Kệ đôi", f1(b - a), "19", "Khe giữa hai kệ 0,6 m, cột trục B nằm trong khe" if i == 4 else ("Khe giữa hai kệ 0,2 m" if b - a > 2 else "Sát tường bao")] for i, (a, b) in enumerate(KE["day_x"])], 2.1, can=["giua", "trai", "giua", "giua", "trai"], tieu_de="BẢNG DÃY KỆ")
-    y = t.bang(470, y - 16, [148, 100], [["THÔNG SỐ KỆ HÀNG", "GIÁ TRỊ"], ["Chiều cao xếp hàng lớn nhất", "9,0 m"], ["Số mức pallet, bước mức", "6 mức, 1,5 m"], ["Chiều dài dãy kệ", "51,3 m (19 khoang x 2,7 m)"], ["Lối đi ngang qua kệ (khoang 10)", "rộng 2,7 m, cao thông thủy 3,0 m"], ["Số vị trí pallet", f0(KE["so_pallet"])], ["Khối lượng hàng kể cả pallet", f"{KE['kg_pallet']} kg/pallet"], ["Pallet", KE["pallet"]]], 2.1, can=["trai", "giua"])
-    y = t.bang(470, y - 16, [22, 110, 50, 24, 42], [["KÝ HIỆU", "LOẠI CỬA", "RỘNG x CAO (mm)", "SỐ LƯỢNG", "CÔNG DỤNG"], ["D4", "Cửa đi hai cánh thép, mở ra ngoài, có thanh đẩy thoát hiểm trên cả hai cánh", "1 200 x 2 200", str(len(C["TN"])), "Lối ra thoát nạn"], ["D5", "Cửa cuốn thép chạy điện, có thiết bị mở tay", "3 500 x 4 000", "4", "Xuất nhập hàng"], ["D6", "Cửa cuốn thép chạy điện, có thiết bị mở tay", "4 000 x 4 500", "1", "Nối nhà xưởng"]], 2.1, can=["giua", "trai", "giua", "giua", "trai"])
-    t.ghi_chu(470, y - 14, "GHI CHÚ", ["1. Kho một tầng, chứa hàng hạng C trên giá đỡ cao trên 5,5 m: điểm A.1.3.10 QCVN 06:2022/BXD.", "2. Trong kho không có phòng làm việc thường xuyên, không sạc xe nâng, không đóng gói lại hàng.", "3. Ô nền xanh nhạt là khoang để trống làm lối đi ngang, có biển báo cấm để hàng.", "4. Hàng không xếp vượt mép trên kệ và vạch +9,000 sơn trên trụ kệ."], 250)
+    y = t.bang(470, y - 16, [148, 100], [["THÔNG SỐ KỆ HÀNG", "GIÁ TRỊ"], ["Chiều cao xếp hàng lớn nhất", "8,5 m"], ["Chiều cao kiện hàng kể cả pallet", "không quá 1,00 m"], ["Số mức pallet, bước mức", "6 mức, 1,5 m"], ["Chiều dài dãy kệ", "51,3 m (19 khoang x 2,7 m)"], ["Lối đi ngang qua kệ (khoang 10)", "rộng 2,7 m, cao thông thủy từ 2,5 m"], ["Số vị trí pallet", f0(KE["so_pallet"])], ["Khối lượng hàng kể cả pallet", f"{KE['kg_pallet']} kg/pallet"], ["Pallet", KE["pallet"]]], 2.1, can=["trai", "giua"])
+    y = t.bang(470, y - 16, [22, 110, 50, 24, 42], [["KÝ HIỆU", "LOẠI CỬA", "RỘNG x CAO (mm)", "SỐ LƯỢNG", "CÔNG DỤNG"], ["D4", "Cửa đi hai cánh thép đặc, tự đóng, cả hai cánh mở ra ngoài bằng thanh đẩy", "1 200 x 2 200", str(len(C["TN"])), "Lối ra thoát nạn"], ["D5", "Cửa cuốn thép chạy điện, có thiết bị mở tay", "3 500 x 4 000", "4", "Xuất nhập hàng"], ["D6", "Cửa cuốn thép chạy điện, có thiết bị mở tay", "4 000 x 4 500", "1", "Nối nhà xưởng"]], 2.1, can=["giua", "trai", "giua", "giua", "trai"])
+    t.ghi_chu(470, y - 14, "GHI CHÚ", ["1. Kho một tầng, chứa hàng hạng C trên giá đỡ cao trên 5,5 m: điểm A.1.3.10 QCVN 06:2022/BXD.", "2. Trong kho không có phòng làm việc thường xuyên, không sạc xe nâng, không đóng gói lại hàng.", "3. Ô nền xanh nhạt là khoang để trống làm lối đi ngang, có biển báo cấm để hàng.", "4. Kiện hàng kể cả pallet cao không quá 1,00 m; đỉnh hàng cao nhất +8,500, sơn vạch trên trụ kệ.", "5. Cửa D6 và hai cửa D5 tại x = 18,0; 30,0 m có động cơ tự mở khi có cháy để cấp không khí bù, cấp từ hai nguồn điện."], 250)
     t.luu()
 
 def _ke_cat(v, a, b, nhan=False):
     doi = b - a > 2
     for p, q in ([(a, a + 1.1), (b - 1.1, b)] if doi else [(a, b)]):
-        for x in (p, q - .1): v.chu_nhat(x, 0, x + .1, 8.9, "KT-KE")
+        for x in (p, q - .1): v.chu_nhat(x, 0, x + .1, 8.6, "KT-KE")
         for i in range(6):
             z = i * 1.5
-            if i: v.chu_nhat(p, z, q, z + .12, "KT-KE")
-            z0 = z + (.12 if i else 0); v.to_cn(p + .05, z0, q - .05, z0 + .15, "KT-KE", (.8, .65, .45)); v.chu_nhat(p + .05, z0 + .15, q - .05, z0 + 1.2, "KT-KE", net=.1)
+            if i: v.chu_nhat(p, z - .12, q, z, "KT-KE")
+            v.to_cn(p + .05, z + .01, q - .05, z + .15, "KT-KE", (.8, .65, .45)); v.chu_nhat(p + .05, z + .15, q - .05, z + 1, "KT-KE", net=.1)
+    for z in KE["tam_chan"]: v.to_cn(a - .02, z - .015, b + .02, z + .015, "KC-THEP", (.1, .3, .8))
 
 def kt07():
     t = To(B, "KT-07", TEN["KT-07"], "NHÀ KHO", "1:100; 1:150"); v = t.nhin(60, 330, 640, 225, 100, -8, -5); top = _cat_ngang(v, "NK")
     for a, b in KE["day_x"]: _ke_cat(v, a, b)
     for ten, x in zip("ABC", (0, 24, 48)): v.duong([(x, -.3), (x, -3.3)], "KT-TRUC"); v.truc(ten, x, -3.7)
     v.ktn([0, 24, 48], -2.1, -.4); v.ktn([0] + sorted({x for d in KE["day_x"] for x in d}) + [48], -1.2, -.35); v.ktn([0, 48], -2.9, -.4)
-    for h, dx in ((0, 0), (9.0, 0), (11.65, 0), (12.0, 1.8), (14.4, 0)): v.cao_do(50.6 + dx, h, cd(h))
-    v.duong([(.3, 9), (47.7, 9)], "KT-KT", kieu="KHUAT", mau=(.8, 0, 0)); v.ktd([0, 9.0, 11.65], -2, -.2); v.dan(12, 9, 9, 10.2, "Giới hạn xếp hàng +9,000", 2, mau=(.8, 0, 0)); v.dan(33, top(33) - .05, 37, 14.5, "Mái tôn - bông khoáng 50 mm, dốc 10 %", 2); v.dan(13, top(13) - .2, 2, 14.6, "Xà gồ Z 200x65x20x2,0; đáy xà gồ tại rãnh thu +11,650", 2)
+    for h, dx in ((0, 0), (3.0, 0), (7.5, 0), (8.5, 1.8), (11.65, 0), (12.0, 1.8), (14.4, 0)): v.cao_do(50.6 + dx, h, cd(h))
+    v.duong([(.3, 8.5), (47.7, 8.5)], "KT-KT", kieu="KHUAT", mau=(.8, 0, 0)); v.ktd([0, 3, 7.5, 8.5, 11.65], -2, -.2); v.dan(7.9, 3, 9.2, 4.2, "Tấm chắn ngang", 1.8, mau=(.1, .3, .8)); v.dan(12, 8.5, 9, 10, "Giới hạn xếp hàng +8,500", 2, mau=(.8, 0, 0)); v.dan(33, top(33) - .05, 37, 14.5, "Mái tôn - bông khoáng 50 mm, dốc 10 %", 2); v.dan(13, top(13) - .2, 2, 14.6, "Xà gồ Z 200x65x20x2,0; đáy xà gồ tại rãnh thu +11,650", 2)
     v.tieu_de("MẶT CẮT B-B", y=316)
     v = t.nhin(60, 90, 600, 155, 150, -8, -6); L = 72; z2 = 14.4
     v.duong([(-3, 0), (75, 0)], "KT-TUONG"); v.chu_nhat(0, 0, .2, z2, "KT-NET"); v.chu_nhat(71.8, 0, 72, z2, "KT-NET"); v.duong([(-.4, z2), (72.4, z2)], "KT-TUONG"); v.to_cn(0, -.25, 72, 0, "KT-MANH", (.85, .85, .85))
     for i in range(9): x = min(max(9 * i, .35), 71.65); v.chu_nhat(x - .15, 0, x + .15, z2 - 1.2, "KC-THEP", net=.25); v.chu_nhat(x - .12, z2 - 1.2, x + .12, z2 - .35, "KC-THEP", net=.25); v.duong([(9 * i, -.3), (9 * i, -4)], "KT-TRUC"); v.truc(str(i + 1), 9 * i, -4.6)
     y0 = KE["y_dau"]
-    for i in range(20): v.duong([(y0 + 2.7 * i, 0), (y0 + 2.7 * i, 8.9)], "KT-KE")
-    for z in range(6): zz = z * 1.5; [v.chu_nhat(y0 + 2.7 * i + .15 + j * 1.25, zz + .12, y0 + 2.7 * i + .15 + j * 1.25 + 1.15, zz + 1.32, "KT-KE", net=.1) for i in range(19) for j in (0, 1) if not (i == 9 and z < 2)]; z and v.duong([(y0, zz), (y0 + 51.3, zz)], "KT-KE")
-    v.to_cn(y0 + 24.35, .05, y0 + 26.95, 2.9, "KT-KE", (.88, .96, .88)); v.chu(y0 + 25.65, 1.3, "Lối đi\nngang", 1.6, "giua"); v.chu(8, 4, "KHU XUẤT NHẬP", 2, "giua")
+    for i in range(20): v.duong([(y0 + 2.7 * i, 0), (y0 + 2.7 * i, 8.6)], "KT-KE")
+    for z in range(6): zz = z * 1.5; [v.chu_nhat(y0 + 2.7 * i + .15 + j * 1.25, zz, y0 + 2.7 * i + .15 + j * 1.25 + 1.15, zz + 1, "KT-KE", net=.1) for i in range(19) for j in (0, 1) if not (i == 9 and z < 2)]; z and v.duong([(y0, zz), (y0 + 51.3, zz)], "KT-KE")
+    [v.to_cn(y0, z - .03, y0 + 51.3, z + .03, "KC-THEP", (.1, .3, .8)) for z in KE["tam_chan"]]; v.to_cn(y0 + 24.35, .05, y0 + 26.95, 2.85, "KT-KE", (.88, .96, .88)); v.chu(y0 + 25.65, 1.3, "Lối đi\nngang", 1.6, "giua"); v.chu(8, 4, "KHU XUẤT NHẬP", 2, "giua")
     v.ktn([0, y0, y0 + 24.3, y0 + 27, y0 + 51.3, 72], -1.3, -.35); v.ktn([9 * i for i in range(9)], -2.4, -.35); v.ktn([0, 72], -3.4, -.35)
-    for h in (0, 9, 14.4): v.cao_do(74.5, h, cd(h))
+    for h in (0, 3, 7.5, 8.5, 14.4): v.cao_do(74.5 + (2.6 if h == 8.5 else 0), h, cd(h))
     v.tieu_de("MẶT CẮT DỌC QUA DÃY KỆ", y=76); t.luu()
 
 def kt08():
     t = To(B, "KT-08", TEN["KT-08"], "NHÀ KHO", "1:50"); v = t.nhin(50, 300, 260, 250, 50, -2, -1.8)
     v.duong([(-1.5, 0), (10, 0)], "KT-TUONG")
-    for i in range(4): v.chu_nhat(i * 2.7 - .05, 0, i * 2.7 + .05, 8.9, "KT-KE")
+    for i in range(4): v.chu_nhat(i * 2.7 - .05, 0, i * 2.7 + .05, 8.6, "KT-KE")
     for z in range(6):
         zz = z * 1.5
         for i in range(3):
-            if z: v.chu_nhat(i * 2.7 + .05, zz, i * 2.7 + 2.65, zz + .12, "KT-KE")
+            if z: v.chu_nhat(i * 2.7 + .05, zz - .12, i * 2.7 + 2.65, zz, "KT-KE")
             for j in (0, 1):
-                x = i * 2.7 + .12 + j * 1.25; z0 = zz + (.12 if z else 0); v.chu_nhat(x, z0, x + 1.2, z0 + .15, "KT-KE"); v.chu_nhat(x + .03, z0 + .15, x + 1.17, z0 + 1.2, "KT-MANH"); v.duong([(x + .03, z0 + .15), (x + 1.17, z0 + 1.2)], "KT-MANH", net=.08)
-    for z in (3, 6): v.to_cn(-.05, z - .03, 8.15, z, "KC-THEP", (.1, .3, .8))
-    v.ktn([0, 2.7, 5.4, 8.1], -.8, -.1); v.ktd([0, 1.5, 3, 4.5, 6, 7.5, 9], -.9, -.1); v.ktd([0, 9], -1.5, -.1)
-    v.dan(8.1, 3, 8.6, 3.9, "Tấm chắn ngang\n+3,000", 2); v.dan(8.1, 6, 8.6, 6.9, "Tấm chắn ngang\n+6,000", 2); v.tieu_de("MẶT TRƯỚC KỆ (3 KHOANG ĐIỂN HÌNH)", y=288)
+                x = i * 2.7 + .12 + j * 1.25; z0 = zz; v.chu_nhat(x, z0, x + 1.2, z0 + .15, "KT-KE"); v.chu_nhat(x + .03, z0 + .15, x + 1.17, z0 + 1, "KT-MANH"); v.duong([(x + .03, z0 + .15), (x + 1.17, z0 + 1)], "KT-MANH", net=.08)
+    for z in KE["tam_chan"]: v.to_cn(-.05, z - .02, 8.15, z + .02, "KC-THEP", (.1, .3, .8))
+    v.ktn([0, 2.7, 5.4, 8.1], -.8, -.1); v.ktd([0, 1.5, 3, 4.5, 6, 7.5, 8.5], -.9, -.1); v.ktd([0, 8.5], -1.5, -.1)
+    v.dan(8.1, 3, 8.6, 3.9, "Tấm chắn ngang\n+3,000", 2); v.dan(8.1, 7.5, 8.6, 8.2, "Tấm chắn ngang\n+7,500", 2); v.tieu_de("MẶT TRƯỚC KỆ (3 KHOANG ĐIỂN HÌNH)", y=288)
     v = t.nhin(330, 300, 130, 250, 50, -2, -1.8); v.duong([(-1.5, 0), (4, 0)], "KT-TUONG"); _ke_cat(v, 0, 2.4)
-    for z in (3, 6): v.to_cn(-.02, z - .03, 2.42, z, "KC-THEP", (.1, .3, .8))
-    v.ktn([0, 1.1, 1.3, 2.4], -.8, -.1); v.ktd([0, 3, 6, 9], 3.2, 2.5); v.tieu_de("MẶT BÊN KỆ ĐÔI", y=288)
-    v = t.nhin(480, 300, 140, 250, 50, -2, -1.8); v.duong([(-1.5, 0), (4.5, 0)], "KT-TUONG"); _ke_cat(v, 0, 2.8); v.chu_nhat(1.15, 0, 1.65, 11, "KC-THEP"); v.to_cn(-.02, 2.97, 2.82, 3, "KC-THEP", (.1, .3, .8)); v.to_cn(-.02, 5.97, 2.82, 6, "KC-THEP", (.1, .3, .8))
+    v.ktn([0, 1.1, 1.3, 2.4], -.8, -.1); v.ktd([0, 3, 7.5, 8.5], 3.2, 2.5); v.tieu_de("MẶT BÊN KỆ ĐÔI", y=288)
+    v = t.nhin(480, 300, 140, 250, 50, -2, -1.8); v.duong([(-1.5, 0), (4.5, 0)], "KT-TUONG"); _ke_cat(v, 0, 2.8); v.chu_nhat(1.15, 0, 1.65, 11, "KC-THEP")
     v.ktn([0, 1.1, 1.7, 2.8], -.8, -.1); v.dan(1.4, 9.6, 2.3, 10.2, "Cột trục B", 2); v.tieu_de("KỆ ĐÔI K5 TẠI TRỤC B", y=288)
     v = t.nhin(50, 120, 260, 110, 50, -2, -1.8)
     for p in (0, 1.3): 
@@ -210,7 +211,7 @@ def kt08():
         for i in range(3):
             for j in (0, 1): v.chu_nhat(i * 2.7 + .12 + j * 1.25, p + .05, i * 2.7 + 1.32 + j * 1.25, p + 1.05, "KT-MANH")
     v.ktn([0, 2.7, 5.4, 8.1], -.8, -.1); v.ktd([0, 1.1, 1.3, 2.4], -.9, -.1); v.tieu_de("MẶT BẰNG KỆ ĐÔI", y=108)
-    t.ghi_chu(335, 255, "GHI CHÚ", ["1. Kệ thép lắp ghép, vật liệu không cháy, neo vào nền bê tông, giằng hai phương theo thiết kế của đơn vị chế tạo.", "2. Tấm chắn ngang đặc bằng thép tấm dày 0,8 mm tại +3,000 và +6,000, che kín toàn bộ mặt cắt ngang kệ kể cả khe giữa hai kệ ghép đôi; chỗ xuyên trụ kệ, cột trục B chèn thép tấm hở không quá 10 mm.", "3. Hàng trên pallet cao 1,20 m kể cả pallet; đỉnh hàng cách đáy dầm mức trên 0,18 m, là khoảng đặt đầu phun trong giá.", "4. Mức +3,000 và +6,000: pallet đặt trên tấm chắn qua dầm đỡ; mặt tấm chắn nằm ngay dưới dầm.", "5. Khoang 10 của mọi dãy không có mức 1 và mức 2, chừa lối đi ngang rộng 2,7 m, cao 3,0 m."], 380, 2.3)
+    t.ghi_chu(335, 255, "GHI CHÚ", ["1. Kệ thép lắp ghép, vật liệu không cháy, neo vào nền bê tông, giằng hai phương theo thiết kế của đơn vị chế tạo.", "2. Tấm chắn ngang đặc bằng thép tấm dày 0,8 mm tại +3,000 và +7,500, che kín toàn bộ mặt cắt ngang kệ kể cả khe giữa hai kệ ghép đôi; chỗ xuyên trụ kệ, cột trục B chèn thép tấm hở không quá 10 mm.", "3. Kiện hàng kể cả pallet cao không quá 1,00 m. Đỉnh hàng ngay dưới tấm chắn: +2,500 và +7,000; đỉnh hàng cao nhất +8,500. Khoảng hở dưới tấm chắn là chỗ đặt đầu phun trong giá.", "4. Tấm chắn đặt trên mặt dầm kệ mức +3,000 và +7,500, có thanh đỡ bước không quá 0,9 m; pallet đặt trên tấm chắn.", "5. Khoang 10 của mọi dãy không có mức 1 và mức 2, chừa lối đi ngang rộng 2,7 m, cao thông thủy từ 2,5 m; hai tấm chắn đi liên tục qua khoang này."], 380, 2.3)
     t.luu()
 
 def kt09():
@@ -220,9 +221,9 @@ def kt09():
         if doc_x: v.duong([(W / 2, -.5), (W / 2, H + .5)], "KT-TUONG"); [v.mui([(W / 2 + s * 4, H * k), (W / 2 + s * 14, H * k)], "KT-NET") or v.chu(W / 2 + s * 9, H * k + .6, f"i = {d} %", 2.2, "giua") for s in (-1, 1) for k in (.25, .78)]
         else: v.duong([(-.5, H / 2), (W + .5, H / 2)], "KT-TUONG"); [v.mui([(W * k, H / 2 + s * 4), (W * k, H / 2 + s * 14)], "KT-NET") or v.chu(W * k + .7, H / 2 + s * 9, f"i = {d} %", 2.2) for s in (-1, 1) for k in (.25, .75)]
     v = t.nhin(26, 200, 425, 262, 250, -10.5, -9.5); nen.luoi(v, nen.NX_X, nen.NX_Y, [str(i + 1) for i in range(11)], "ABC"); mai(v, 90, 48, False, 5)
-    v.chu(36, 25, "Đỉnh mái +11,700", 2.2); v.chu(50, 1, "Máng xối +10,500", 2.2, "giua"); v.chu(50, 45.8, "Máng xối +10,500", 2.2, "giua"); v.chu_nhat(-1.3, 44, -.5, 45, "KC-THEP"); v.dan(-.9, 44.5, 3, 41, "Thang thép lên mái", 2); v.tieu_de("MẶT BẰNG MÁI NHÀ XƯỞNG", y=190)
+    v.chu(36, 25, "Đỉnh mái +11,700", 2.2); v.chu(50, 1, "Máng xối +10,500", 2.2, "giua"); v.chu(50, 45.8, "Máng xối +10,500", 2.2, "giua"); v.chu_nhat(85.6, 48.5, 86.4, 49.3, "KC-THEP"); v.dan(86, 48.9, 80, 43.5, "Thang thép P1 lên mái", 2); v.tieu_de("MẶT BẰNG MÁI NHÀ XƯỞNG", y=190)
     v = t.nhin(470, 200, 262, 355, 250, -10.5, -9.5); nen.luoi(v, nen.NK_X, nen.NK_Y, "ABC", [str(i + 1) for i in range(9)]); mai(v, 48, 72, True, 10)
-    v.chu(23.3, 30, "Đỉnh mái +14,400", 2.2, goc=90); v.chu(1.5, 40, "Máng xối +12,000", 2, goc=90, can="giua"); v.chu(47.3, 40, "Máng xối +12,000", 2, goc=90, can="giua"); v.chu_nhat(48.5, 65.5, 49.3, 66.5, "KC-THEP"); v.dan(48.9, 66, 44, 69.5, "Thang thép lên mái", 2); v.tieu_de("MẶT BẰNG MÁI NHÀ KHO", y=190)
+    v.chu(23.3, 30, "Đỉnh mái +14,400", 2.2, goc=90); v.chu(1.5, 40, "Máng xối +12,000", 2, goc=90, can="giua"); v.chu(47.3, 40, "Máng xối +12,000", 2, goc=90, can="giua"); v.chu_nhat(-1.3, 59.6, -.5, 60.4, "KC-THEP"); v.dan(-.9, 60, 4, 62.5, "Thang thép P1 lên mái", 2); v.tieu_de("MẶT BẰNG MÁI NHÀ KHO", y=190)
     t.ghi_chu(40, 160, "GHI CHÚ", ["1. Chiều cao đến diềm mái của hai nhà từ 10 m; diện tích mái mỗi nhà dưới 40 000 m², mỗi nhà có một lối lên mái bằng thang thép hở ngoài nhà: điểm A.1.3.1 QCVN 06:2022/BXD.", "2. Mái không có tấm lấy sáng, nóc gió, cửa trời.", "3. Vị trí thiết bị hút khói trên mái xem bộ bản vẽ PC.", "4. Lối đi trên mái tới thiết bị bằng tấm sàn lưới thép rộng 0,6 m, có dây neo an toàn."], 380, 2.4)
     t.luu()
 
@@ -242,17 +243,20 @@ def kt10():
                 if m == "E": v.cung(W, c - r / 2, r, 0, 90, "KT-CUA"); v.duong([(W, c - r / 2), (W + r, c - r / 2)], "KT-CUA")
                 if m == "W": v.cung(0, c - r / 2, r, 90, 180, "KT-CUA"); v.duong([(0, c - r / 2), (-r, c - r / 2)], "KT-CUA")
         v.ktn([0, W], -2.3, -.1); v.ktd([0, H], -1.8, -.1)
-    v = t.nhin(40, 400, 160, 140, 100, -2.8, -3.2); nha(v, 12, 8, "", [("S", 2, 1.6, "Đ1"), ("S", 9, 1.2, "S"), ("N", 6, 1.2, "S")]); v.chu(6, 4, "GIAN MÁY BƠM CHỮA CHÁY\nS = 96 m²", 2.5, "giua", dam=True); v.tieu_de("TRẠM BƠM CHỮA CHÁY (TB)", y=392)
+    v = t.nhin(40, 400, 160, 140, 100, -2.8, -3.2); nha(v, 12, 8, "", [("S", 2, 1.6, "Đ1"), ("S", 9, 1.2, "S"), ("N", 6, 1.2, "S")]); v.duong([(3, D), (3, 8 - D)], "KT-NET"); v.chu(1.6, 5, "Sàn tủ điện\n±0,000", 1.8, "giua"); [v.duong([(3 + .28 * i, 3.6), (3 + .28 * i, 4.5)], "KT-MANH") for i in range(9)]; v.chu(7.6, 5.6, "GIAN MÁY BƠM CHỮA CHÁY\nsàn -2,500", 2.5, "giua", dam=True); v.tieu_de("TRẠM BƠM CHỮA CHÁY (TB)", y=392)
     v = t.nhin(220, 400, 160, 140, 100, -2.8, -3.2); nha(v, 12, 8, "", [("S", 2.5, 1.6, "Đ1"), ("S", 9, 1.6, "Đ1"), ("N", 2.5, 1.2, "S"), ("N", 9, 2.4, "S")]); v.to_cn(5.4, D, 5.62, 8 - D, "KT-TUONG", (.5, .5, .5)); v.chu(2.8, 4, "PHÒNG TỦ ĐIỆN\nHẠ THẾ", 2.2, "giua", dam=True); v.chu(8.8, 4, "PHÒNG MÁY PHÁT\nĐIỆN DIESEL", 2.2, "giua", dam=True); v.ktn([0, 5.5, 12], -1.6, -.1); v.tieu_de("TRẠM ĐIỆN, MÁY PHÁT (ND)", y=392)
     v = t.nhin(400, 400, 160, 140, 100, -2.8, -3.2); v.chu_nhat(0, 0, 12, 7, "KT-KHUAT"); [v.to_cn(x - .1, y - .1, x + .1, y + .1, "KT-COT") for x in (.2, 6, 11.8) for y in (.2, 6.8)]; v.chu(6, 3.5, "NHÀ SẠC XE NÂNG ĐIỆN\nmái che, hở bốn phía, S = 84 m²", 2.2, "giua", dam=True); v.ktn([0, 6, 12], -1.8, -.1); v.ktd([0, 7], -1.8, -.1); v.tieu_de("NHÀ SẠC XE NÂNG (NS)", y=392)
     v = t.nhin(590, 400, 130, 140, 100, -2.8, -3.2); nha(v, 6, 5, "", [("E", 2.5, 1, "Đ2"), ("S", 3, 1.5, "S"), ("W", 2.5, 1.2, "S")]); v.chu(3, 2.5, "PHÒNG TRỰC ĐIỀU KHIỂN\nCHỐNG CHÁY, BẢO VỆ\nS = 30 m²", 2, "giua", dam=True); v.tieu_de("NHÀ BẢO VỆ (BV)", y=392)
     # cắt trạm bơm - bể
-    v = t.nhin(40, 130, 500, 190, 100, -2, -6.5); v.duong([(-2, -.15), (48, -.15)], "KT-TUONG"); v.chu_nhat(0, 0, 12, 4.5, "KT-NET"); [v.to_cn(x, 0, x + D, 4.2, "KT-TUONG", (.55, .55, .55)) for x in (0, 12 - D)]; v.to_cn(-.4, 4.2, 12.4, 4.5, "KT-TUONG", (.5, .5, .5)); v.to_cn(0, -.2, 12, 0, "KT-TUONG", (.7, .7, .7))
-    x0 = 14; v.to_cn(x0, -4.35, x0 + 24, -4, "KC-BT", (.6, .6, .6)); v.to_cn(x0, -.45, x0 + 24, -.15 - .05, "KC-BT", (.6, .6, .6)); [v.to_cn(x, -4, x + .3, -.45, "KC-BT", (.6, .6, .6)) for x in (x0, x0 + 11.85, x0 + 23.7)]
-    v.to_cn(x0 + .3, -4, x0 + 11.85, -1, "CC-NGAM", (.85, .93, 1)); v.to_cn(x0 + 12.15, -4, x0 + 23.7, -1, "CC-NGAM", (.85, .93, 1)); v.duong([(x0 + .3, -1), (x0 + 23.7, -1)], "CC-NGAM"); v.chu(x0 + 6, -2.6, "NGĂN 1", 2.5, "giua", dam=True); v.chu(x0 + 18, -2.6, "NGĂN 2", 2.5, "giua", dam=True); v.chu(6, 2, "GIAN MÁY BƠM", 2.5, "giua", dam=True)
-    for h in (0, 4.5, -1, -4): v.cao_do(40, h, cd(h))
-    v.ktn([0, 12, 14, 26, 38], -5.2, -4.6); v.tieu_de("MẶT CẮT TRẠM BƠM - BỂ NƯỚC NGẦM", y=120)
-    t.ghi_chu(560, 320, "GHI CHÚ", ["1. Trạm bơm, trạm điện, nhà bảo vệ: khung, sàn mái bê tông cốt thép, tường gạch dày 220 mm; bậc chịu lửa II.", "2. Nhà trạm bơm nằm riêng, có cửa ra thẳng bên ngoài.", "3. Phòng máy phát ngăn với phòng tủ điện bằng tường gạch 220 mm không có lỗ cửa; chỗ xuyên cáp chèn bịt kín bằng vật liệu có giới hạn chịu lửa bằng giới hạn của tường.", "4. Bể ngầm bê tông cốt thép hai ngăn, mỗi ngăn có nắp thăm 0,8 x 0,8 m, thang thép, ống thông hơi, ống tràn. Cao độ mực nước và dung tích làm việc theo bản vẽ PC.", "5. Nhà sạc xe nâng cách nhà kho 30 m, cách nhà xưởng 17 m; chỉ sạc xe pin lithium sắt phốt phát, không sạc ắc quy axit - chì."], 185, 2.3)
+    v = t.nhin(40, 120, 500, 200, 100, -2, -7); v.duong([(-2, -.15), (0, -.15)], "KT-TUONG"); v.duong([(12, -.15), (48, -.15)], "KT-TUONG"); v.chu_nhat(0, -2.5, 12, 4.5, "KT-NET"); W = (.55, .55, .55)
+    [v.to_cn(x, 0, x + D, 4.2, "KT-TUONG", W) for x in (0, 12 - D)]; [v.to_cn(x, -2.5, x + .25, 0, "KC-BT", W) for x in (0, 11.75)]; v.to_cn(-.4, 4.2, 12.4, 4.5, "KT-TUONG", W); v.to_cn(-.2, -2.8, 12.2, -2.5, "KC-BT", W); v.to_cn(0, -.15, 3, 0, "KC-BT", W)
+    v.chu_nhat(10.6, -3.3, 11.4, -2.5, "KC-BT"); v.chu(8.6, -3.25, "Hố thu", 1.8); v.duong([(3, 0), (3, 1)], "KC-THEP", net=.25); v.duong([(0.3, 1), (3, 1)], "KC-THEP", net=.25); v.duong([(3, 0), (5.2, -2.5)], "KC-THEP"); v.duong([(3, 1), (5.2, -1.5)], "KC-THEP", net=.2)
+    x0 = 14; v.to_cn(x0 - .3, -4.85, x0 + 24.3, -4.5, "KC-BT", (.6, .6, .6)); v.to_cn(x0, -.45, x0 + 24, -.2, "KC-BT", (.6, .6, .6)); [v.to_cn(x, -4.5, x + .3, -.45, "KC-BT", (.6, .6, .6)) for x in (x0, x0 + 11.85, x0 + 23.7)]
+    for p, q in ((x0 + .3, x0 + 11.85), (x0 + 12.15, x0 + 23.7)): v.to_cn(p, -4.25, q, -.95, "CC-NGAM", (.85, .93, 1)); v.to_cn(p, -4.5, q, -4.25, "CC-NGAM", (.93, .96, 1))
+    v.duong([(x0 + .3, -.95), (x0 + 23.7, -.95)], "CC-NGAM"); v.duong([(x0 + .3, -4.25), (x0 + 23.7, -4.25)], "CC-NGAM"); v.chu(x0 + 6, -2.6, "NGĂN 1", 2.5, "giua", dam=True); v.chu(x0 + 18, -2.6, "NGĂN 2", 2.5, "giua", dam=True); v.chu(7.5, 2, "GIAN MÁY BƠM", 2.5, "giua", dam=True); v.chu(1.5, 1.6, "Sàn tủ điện", 1.8, "giua")
+    for h, xx in ((0, 40), (4.5, 40), (-.95, 40), (-4.25, 40), (-4.5, 43), (-2.5, 12.15)): v.cao_do(xx, h, cd(h))
+    v.ktn([0, 12, 14, 26, 38], -5.8, -5.1); v.tieu_de("MẶT CẮT TRẠM BƠM - BỂ NƯỚC NGẦM", y=110)
+    t.ghi_chu(560, 320, "GHI CHÚ", ["1. Trạm bơm, trạm điện, nhà bảo vệ: khung, sàn mái bê tông cốt thép, tường gạch dày 220 mm; bậc chịu lửa II.", "2. Nhà trạm bơm nằm riêng, có cửa ra thẳng bên ngoài; sàn đặt bơm -2,500 thấp hơn mực nước đầy của bể, thang thép rộng 0,9 m, hố thu có bơm thoát nước.", "3. Phòng máy phát ngăn với phòng tủ điện bằng tường gạch 220 mm (EI 45 trở lên) không có lỗ cửa; cửa hai phòng EI 30 mở thẳng ra ngoài; ngưỡng chặn dầu cao 150 mm; chỗ xuyên cáp chèn bịt kín bằng vật liệu có giới hạn chịu lửa bằng giới hạn của tường.", "4. Bể ngầm bê tông cốt thép hai ngăn, mỗi ngăn có nắp thăm 0,8 x 0,8 m, thang thép, ống thông hơi, ống tràn. Mực nước cao nhất -0,950, thấp nhất -4,250; dung tích hữu ích hai ngăn 715 m³.", "5. Nhà sạc xe nâng cách nhà kho 30 m, cách nhà xưởng 17 m; chỉ sạc xe pin lithium sắt phốt phát, không sạc ắc quy axit - chì."], 185, 2.3)
     t.luu()
 if __name__ == "__main__":
     kt00(); kt01(); kt02(); mat_dung("KT-03", "NX", 0, 0, "", "", 200); kt04(); kt05(); mat_dung("KT-06", "NK", 0, 0, "", "", 200); kt07(); kt08(); kt09(); kt10()

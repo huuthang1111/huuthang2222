@@ -34,7 +34,18 @@
    "nhom_nguy_co": 2,
    "cong_nghe": "Lắp ráp, kiểm tra, đóng gói đồ gia dụng và nội thất lắp ghép từ cấu kiện gỗ công nghiệp đã gia công sẵn. Không cưa xẻ, chà nhám, phun sơn; không dùng chất lỏng dễ cháy.",
    "luoi_cot": "trục 1-11 theo x, bước 9 m; trục A-B-C theo y, nhịp 24 m",
-   "_ghi_cao": "Đáy xà gồ tại rãnh thu +10,15 m, để áp dụng CHÚ THÍCH 2 Bảng 4 QCVN 06 (xà gồ không quy định giới hạn chịu lửa khi cách sàn từ 10 m, nhà hạng C có chữa cháy tự động)."
+   "_ghi_cao": "Đáy xà gồ tại rãnh thu +10,15 m, để áp dụng CHÚ THÍCH 2 Bảng 4 QCVN 06 (xà gồ không quy định giới hạn chịu lửa khi cách sàn từ 10 m, nhà hạng C có chữa cháy tự động).",
+   "cua_tu_mo_cap_bu": [
+    "S27",
+    "N27",
+    "S63",
+    "N63"
+   ],
+   "thang_mai": {
+    "mat": "N",
+    "vi_tri": 86
+   },
+   "vat_lieu_chay_ghi": "Tải trọng cháy riêng gian lắp ráp 900 MJ/m2 (C3): bảng tính T1."
   },
   "NK": {
    "ten": "Nhà kho thành phẩm kệ cao tầng",
@@ -58,7 +69,7 @@
    "cong_nghe": "Lưu trữ thành phẩm đồ gia dụng, nội thất gỗ công nghiệp đóng thùng các tông trên pallet gỗ phẳng. Không chứa cao su, nhựa xốp, chất lỏng cháy, khí cháy, hoá chất.",
    "luoi_cot": "trục A-B-C theo x, nhịp 24 m; trục 1-9 theo y, bước 9 m",
    "ke": {
-    "cao_xep_hang": 9.0,
+    "cao_xep_hang": 8.5,
     "so_muc": 6,
     "buoc_muc": 1.5,
     "sau_ke_don": 1.1,
@@ -72,7 +83,7 @@
     "buoc_khoang": 2.7,
     "so_khoang": 19,
     "khoang_lam_loi_di_ngang": 10,
-    "cao_loi_di_ngang": 3.0,
+    "cao_loi_di_ngang": 2.5,
     "y_dau": 16.4,
     "y_cuoi": 67.7,
     "day_x": [
@@ -116,7 +127,30 @@
     "_ghi": "day_x: mép trái, mép phải từng dãy kệ trong hệ toạ độ nhà kho (gốc trục A-1). Dãy đầu và cuối là kệ đơn.",
     "so_pallet": 3584,
     "kg_pallet": 350,
-    "pallet": "gỗ phẳng 1,0 x 1,2 m"
+    "pallet": "gỗ phẳng 1,0 x 1,2 m",
+    "cao_kien": 1.0,
+    "tam_chan": [
+     3.0,
+     7.5
+    ],
+    "khung_ke": 8.6,
+    "_ghi_cao": "Mặt trên dầm kệ tại 1,5 x n (n = 0..5); tấm chắn đặt trên mặt dầm mức +3,0 và +7,5; kiện kể cả pallet cao ≤ 1,00 m; đỉnh hàng dưới tấm chắn +2,50 và +7,00; đỉnh cao nhất +8,50.",
+    "vat_lieu_pallet_kg": {
+     "gỗ công nghiệp": 220,
+     "gỗ pallet": 18,
+     "bìa các tông": 20,
+     "nhựa (màng bọc, chi tiết)": 12,
+     "kim loại, phụ kiện không cháy": 80
+    }
+   },
+   "cua_tu_mo_cap_bu": [
+    "W7",
+    "S18",
+    "S30"
+   ],
+   "thang_mai": {
+    "mat": "W",
+    "vi_tri": 60
    }
   },
   "TB": {
@@ -130,14 +164,27 @@
    "nhom": "F5.1",
    "hang": "D",
    "bac": "II",
-   "cap": "S0"
+   "cap": "S0",
+   "san_bom": -2.5,
+   "truc_bom": -1.9,
+   "_ghi": "Sàn đặt bơm -2,500, sàn lửng tủ điện ±0,000 rộng 3 m phía Tây, thang thép rộng 0,9 m, hố thu 0,8x0,8x0,8 có bơm thoát."
   },
   "BN": {
    "ten": "Bể nước chữa cháy ngầm 2 ngăn",
    "x": 38,
    "y": 100,
    "dai_x": 24,
-   "dai_y": 10
+   "dai_y": 10,
+   "long_moi_ngan": [
+    11.55,
+    9.4
+   ],
+   "day": -4.5,
+   "nap_duoi": -0.45,
+   "muc_cao_nhat": -0.95,
+   "muc_thap_nhat": -4.25,
+   "sau_huu_ich": 3.3,
+   "V_huu_ich": 715.4
   },
   "ND": {
    "ten": "Nhà trạm điện, máy phát",
@@ -175,7 +222,8 @@
    "H": 3.3,
    "nhom": "F4.3",
    "bac": "II",
-   "cap": "S0"
+   "cap": "S0",
+   "nguoi": 3
   }
  },
  "duong": [
@@ -279,7 +327,8 @@
      36,
      ""
     ]
-   ]
+   ],
+   "_ghi_vach": "Phòng kỹ thuật điện: vách EI 45, cửa EI 30 tự đóng. Văn phòng, thay đồ: vách EI 15, cửa EI 15 tự đóng. Trần bê tông cốt thép."
   }
  },
  "cua": {
@@ -476,5 +525,10 @@
     ]
    ]
   }
+ },
+ "cot": {
+  "san_duong": -0.15,
+  "nen_NX_NK": 0.0,
+  "_ghi": "±0,000 là nền nhà xưởng, nhà kho, trạm điện, nhà bảo vệ; mặt đường nội bộ -0,150"
  }
 }
