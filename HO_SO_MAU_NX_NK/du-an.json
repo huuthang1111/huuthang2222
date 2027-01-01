@@ -1,0 +1,480 @@
+{
+ "_ghi_chu": "NGUỒN SỐ GỐC của hồ sơ mẫu. Mọi bản vẽ, bảng tính, thuyết minh đọc số từ đây. Kích thước m, toạ độ tổng mặt bằng: gốc góc Tây-Nam khu đất, x Đông, y Bắc.",
+ "ten": "NHÀ XƯỞNG LẮP RÁP VÀ NHÀ KHO KỆ CAO TẦNG (HỒ SƠ MẪU)",
+ "chu_dau_tu": "[TÊN CHỦ ĐẦU TƯ]",
+ "dia_diem": "[LÔ ĐẤT, KHU CÔNG NGHIỆP, XÃ/PHƯỜNG, TỈNH/THÀNH PHỐ]",
+ "tu_van": "[TÊN ĐƠN VỊ TƯ VẤN THIẾT KẾ]",
+ "buoc": "THIẾT KẾ BẢN VẼ THI CÔNG",
+ "ngay": "01/2027",
+ "khu_dat": {
+  "x": 195,
+  "y": 124,
+  "dien_tich": 24180
+ },
+ "hang_muc": {
+  "NX": {
+   "ten": "Nhà xưởng lắp ráp",
+   "x": 20,
+   "y": 36,
+   "dai_x": 90,
+   "dai_y": 48,
+   "S": 4320,
+   "tang": 1,
+   "H_ranh_thu": 10.5,
+   "H_dinh": 11.7,
+   "doc_mai": 0.05,
+   "V": 47952,
+   "nhom": "F5.1",
+   "hang": "C",
+   "hang_phong": "C3",
+   "tai_trong_chay": 900,
+   "bac": "IV",
+   "cap": "S0",
+   "nguoi": 150,
+   "nhom_nguy_co": 2,
+   "cong_nghe": "Lắp ráp, kiểm tra, đóng gói đồ gia dụng và nội thất lắp ghép từ cấu kiện gỗ công nghiệp đã gia công sẵn. Không cưa xẻ, chà nhám, phun sơn; không dùng chất lỏng dễ cháy.",
+   "luoi_cot": "trục 1-11 theo x, bước 9 m; trục A-B-C theo y, nhịp 24 m",
+   "_ghi_cao": "Đáy xà gồ tại rãnh thu +10,15 m, để áp dụng CHÚ THÍCH 2 Bảng 4 QCVN 06 (xà gồ không quy định giới hạn chịu lửa khi cách sàn từ 10 m, nhà hạng C có chữa cháy tự động)."
+  },
+  "NK": {
+   "ten": "Nhà kho thành phẩm kệ cao tầng",
+   "x": 132,
+   "y": 36,
+   "dai_x": 48,
+   "dai_y": 72,
+   "S": 3456,
+   "tang": 1,
+   "H_ranh_thu": 12.0,
+   "H_dinh": 14.4,
+   "doc_mai": 0.1,
+   "V": 45619,
+   "nhom": "F5.2",
+   "hang": "C",
+   "hang_phong": "C1",
+   "bac": "IV",
+   "cap": "S0",
+   "nguoi": 15,
+   "nhom_nguy_co": 6,
+   "cong_nghe": "Lưu trữ thành phẩm đồ gia dụng, nội thất gỗ công nghiệp đóng thùng các tông trên pallet gỗ phẳng. Không chứa cao su, nhựa xốp, chất lỏng cháy, khí cháy, hoá chất.",
+   "luoi_cot": "trục A-B-C theo x, nhịp 24 m; trục 1-9 theo y, bước 9 m",
+   "ke": {
+    "cao_xep_hang": 9.0,
+    "so_muc": 6,
+    "buoc_muc": 1.5,
+    "sau_ke_don": 1.1,
+    "khe_ke_doi": 0.2,
+    "rong_ke_doi": 2.4,
+    "ke_doi_truc_B": {
+     "khe": 0.6,
+     "rong": 2.8
+    },
+    "loi_di": 3.3,
+    "buoc_khoang": 2.7,
+    "so_khoang": 19,
+    "khoang_lam_loi_di_ngang": 10,
+    "cao_loi_di_ngang": 3.0,
+    "y_dau": 16.4,
+    "y_cuoi": 67.7,
+    "day_x": [
+     [
+      1.1,
+      2.2
+     ],
+     [
+      5.5,
+      7.9
+     ],
+     [
+      11.2,
+      13.6
+     ],
+     [
+      16.9,
+      19.3
+     ],
+     [
+      22.6,
+      25.4
+     ],
+     [
+      28.7,
+      31.1
+     ],
+     [
+      34.4,
+      36.8
+     ],
+     [
+      40.1,
+      42.5
+     ],
+     [
+      45.8,
+      46.9
+     ]
+    ],
+    "_ghi": "day_x: mép trái, mép phải từng dãy kệ trong hệ toạ độ nhà kho (gốc trục A-1). Dãy đầu và cuối là kệ đơn.",
+    "so_pallet": 3584,
+    "kg_pallet": 350,
+    "pallet": "gỗ phẳng 1,0 x 1,2 m"
+   }
+  },
+  "TB": {
+   "ten": "Nhà trạm bơm chữa cháy",
+   "x": 24,
+   "y": 101,
+   "dai_x": 12,
+   "dai_y": 8,
+   "S": 96,
+   "H": 4.5,
+   "nhom": "F5.1",
+   "hang": "D",
+   "bac": "II",
+   "cap": "S0"
+  },
+  "BN": {
+   "ten": "Bể nước chữa cháy ngầm 2 ngăn",
+   "x": 38,
+   "y": 100,
+   "dai_x": 24,
+   "dai_y": 10
+  },
+  "ND": {
+   "ten": "Nhà trạm điện, máy phát",
+   "x": 68,
+   "y": 101,
+   "dai_x": 12,
+   "dai_y": 8,
+   "S": 96,
+   "H": 4.5,
+   "nhom": "F5.1",
+   "hang": "C",
+   "bac": "II",
+   "cap": "S0"
+  },
+  "NS": {
+   "ten": "Nhà sạc xe nâng điện (mái che hở 4 phía, pin lithium sắt phốt phát)",
+   "x": 90,
+   "y": 101,
+   "dai_x": 12,
+   "dai_y": 7,
+   "S": 84,
+   "H": 4.0,
+   "nhom": "F5.1",
+   "hang": "C",
+   "bac": "IV",
+   "cap": "S0"
+  },
+  "BV": {
+   "ten": "Nhà bảo vệ, phòng trực điều khiển chống cháy",
+   "x": 99,
+   "y": 8,
+   "dai_x": 6,
+   "dai_y": 5,
+   "S": 30,
+   "H": 3.3,
+   "nhom": "F4.3",
+   "bac": "II",
+   "cap": "S0"
+  }
+ },
+ "duong": [
+  [
+   9,
+   0,
+   16,
+   119,
+   "Đường phía Tây, rộng 7 m"
+  ],
+  [
+   16,
+   22,
+   191,
+   32,
+   "Đường phía Nam, rộng 10 m"
+  ],
+  [
+   16,
+   88,
+   114,
+   95,
+   "Đường phía Bắc nhà xưởng, rộng 7 m"
+  ],
+  [
+   114,
+   0,
+   128,
+   119,
+   "Đường trục giữa, rộng 14 m"
+  ],
+  [
+   128,
+   112,
+   191,
+   119,
+   "Đường phía Bắc nhà kho, rộng 7 m"
+  ],
+  [
+   184,
+   32,
+   191,
+   112,
+   "Đường phía Đông, rộng 7 m"
+  ]
+ ],
+ "cong": [
+  [
+   9,
+   16,
+   "Cổng phụ rộng 7 m"
+  ],
+  [
+   114,
+   126,
+   "Cổng chính rộng 12 m"
+  ]
+ ],
+ "NX_phong": {
+  "_ghi": "toạ độ trong nhà (gốc trục 1-A)",
+  "khoi_phu": {
+   "x": [
+    0,
+    9
+   ],
+   "y": [
+    12,
+    36
+   ],
+   "cao": 3.6,
+   "phong": [
+    [
+     "Phòng kỹ thuật điện",
+     0,
+     12,
+     9,
+     17,
+     "C3"
+    ],
+    [
+     "Văn phòng xưởng, kiểm tra chất lượng",
+     0,
+     17,
+     9,
+     25,
+     "C4"
+    ],
+    [
+     "Thay đồ nam, vệ sinh nam",
+     0,
+     25,
+     9,
+     30.5,
+     ""
+    ],
+    [
+     "Thay đồ nữ, vệ sinh nữ",
+     0,
+     30.5,
+     9,
+     36,
+     ""
+    ]
+   ]
+  }
+ },
+ "cua": {
+  "NX": {
+   "_ghi": "mặt: S,N,W,E; toạ độ tâm dọc theo mặt tính từ góc gốc nhà; rộng; cao; loại",
+   "TN": [
+    [
+     "S",
+     13.5,
+     1.4,
+     2.2
+    ],
+    [
+     "S",
+     40.5,
+     1.4,
+     2.2
+    ],
+    [
+     "S",
+     76.5,
+     1.4,
+     2.2
+    ],
+    [
+     "N",
+     13.5,
+     1.4,
+     2.2
+    ],
+    [
+     "N",
+     40.5,
+     1.4,
+     2.2
+    ],
+    [
+     "N",
+     76.5,
+     1.4,
+     2.2
+    ],
+    [
+     "E",
+     6,
+     1.4,
+     2.2
+    ],
+    [
+     "E",
+     42,
+     1.4,
+     2.2
+    ],
+    [
+     "W",
+     6,
+     1.4,
+     2.2
+    ],
+    [
+     "W",
+     42,
+     1.4,
+     2.2
+    ]
+   ],
+   "CC": [
+    [
+     "S",
+     27,
+     5,
+     5
+    ],
+    [
+     "S",
+     63,
+     5,
+     5
+    ],
+    [
+     "N",
+     27,
+     5,
+     5
+    ],
+    [
+     "N",
+     63,
+     5,
+     5
+    ],
+    [
+     "E",
+     24,
+     5,
+     5
+    ]
+   ]
+  },
+  "NK": {
+   "TN": [
+    [
+     "S",
+     3,
+     1.2,
+     2.2
+    ],
+    [
+     "S",
+     45,
+     1.2,
+     2.2
+    ],
+    [
+     "N",
+     12,
+     1.2,
+     2.2
+    ],
+    [
+     "N",
+     36,
+     1.2,
+     2.2
+    ],
+    [
+     "W",
+     13.5,
+     1.2,
+     2.2
+    ],
+    [
+     "W",
+     42,
+     1.2,
+     2.2
+    ],
+    [
+     "W",
+     70,
+     1.2,
+     2.2
+    ],
+    [
+     "E",
+     13.5,
+     1.2,
+     2.2
+    ],
+    [
+     "E",
+     42,
+     1.2,
+     2.2
+    ],
+    [
+     "E",
+     70,
+     1.2,
+     2.2
+    ]
+   ],
+   "CC": [
+    [
+     "S",
+     9,
+     3.5,
+     4
+    ],
+    [
+     "S",
+     18,
+     3.5,
+     4
+    ],
+    [
+     "S",
+     30,
+     3.5,
+     4
+    ],
+    [
+     "S",
+     39,
+     3.5,
+     4
+    ],
+    [
+     "W",
+     7,
+     4,
+     4.5
+    ]
+   ]
+  }
+ }
+}
