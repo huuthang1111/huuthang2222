@@ -339,7 +339,8 @@ for q in ((X0 - r, Y0 - r, X1 + r, Y0 + r), (X0 - r, Y1 - r, X1 + r, Y1 + r),
           (X0 - r, Y0 + r, X0 + r, Y1 - r), (X1 - r, Y0 + r, X1 + r, Y1 - r)):
     h.hop(*q, z, zc, TUONG)
 v, N, GO = M["vom"], 10, CH["vom"]["go_cao"]                    # gờ 300 quanh ô trống, chung chiều cao vòm như khối toàn nhà
-R = (v["r"] ** 2 + v["cao"] ** 2) / (2 * v["cao"])
+ck = v["cao"] - GO                                              # phần kính nằm trên gờ
+R = (v["r"] ** 2 + ck ** 2) / (2 * ck)
 h.dun(nhieu(*v["tam"], v["r"] + 200, 24), z, z + GO, TUONG)
 for i in range(N):
     a, e = [GO + (v["cao"] - GO) * j / N for j in (i, i + 1)]

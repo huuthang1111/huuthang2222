@@ -16,7 +16,8 @@ NGOAI = -450                                                # cốt nền, theo 
 lo = k.mai["trong"][0]
 (cx, cy), R = lo["tam"], lo["r"]
 R_GO = R + 200                                              # gờ 150 và tôn úp nhô 50, như CT-2
-MX0, MX1, VUON, MZ, SO = 19000, 29000, 3000, 3000, 5        # mái sảnh, theo ghi_chu; SO: số nhịp dầm, khớp mặt cắt I-I của CT-1
+_m = k.d["chung"]["mai_sanh"]
+(MX0, MX1), VUON, MZ, SO, MEP = _m["x"], _m["vuon"], _m["day"], _m["so_nhip"], _m["mep_cao"]
 
 
 def giac(rr, n=24, xoay=0.0):
@@ -146,11 +147,12 @@ for za, zb, mau in ((ZM, TC - NAP, TUONG), (TC - NAP, TC, COT)):
 
 vom = k.mai["vom"]
 rv, cv = vom["r"], vom["cao"]
-RC = (rv * rv + cv * cv) / (2 * cv)                         # bán kính cầu
-GO, N = 300, 10
+GO, N = k.d["chung"]["vom"]["go_cao"], 10
+ck = cv - GO                                                # phần kính nằm trên gờ
+RC = (rv * rv + ck * ck) / (2 * ck)                         # bán kính cầu
 h.dun(giac(R_GO), ZM, ZM + GO, TUONG)     # gờ quanh ô trống
 for i in range(N):
-    za, zb = GO + (cv - GO) * i / N, GO + (cv - GO) * (i + 1) / N
+    za, zb = GO + ck * i / N, GO + ck * (i + 1) / N
     zg = (za + zb) / 2 + RC - cv
     h.dun(giac(math.sqrt(RC * RC - zg * zg)), ZM + za, ZM + zb, KINH)
 
@@ -160,7 +162,7 @@ sanh = (16000, 32000)
 d_dong = [(sorted((c["a"][1], c["b"][1])), c["cao"]) for c in k.cua("T1") if c["loai"] == "di" and c["a"][0] == c["b"][0] == x1]
 n = int((y1 - y0) // LC)
 for i in reversed(range(n)):
-    y = y0 + LC / 2 + i * LC
+    y = y0 + k.d["chung"]["lam"]["tim_dau_cach_truc"] + i * LC
     z0 = next((cao + 150 for (a, e), cao in d_dong if a - LR < y < e + LR), Z0)
     h.hop(CX1, y - LR / 2, CX1 + LS, y + LR / 2, z0, ZM, LAM)
 for a, e in ((sanh[1], x1), (x0, sanh[0])):                 # chia đối xứng trong từng đoạn, khớp MD-NAM
@@ -171,12 +173,12 @@ for a, e in ((sanh[1], x1), (x0, sanh[0])):                 # chia đối xứng
 
 # ---- mái che kính sảnh: x 19000..29000, vươn 3000 trước trục A, đáy +3.000
 o = (MX1 - MX0) / SO
-h.hop(MX0, -VUON, MX1, -VUON + 100, MZ, MZ + 200, KHUNG)
+h.hop(MX0, -VUON, MX1, -VUON + 100, MZ, MZ + MEP, KHUNG)
 for i in reversed(range(SO + 1)):                           # dầm công xôn tới mặt tường, kính gác trên dầm
     x = MX0 + i * o - 50 + 50 * ((i == 0) - (i == SO))
-    h.hop(x, -VUON + 100, x + 100, Y0, MZ, MZ + 200, KHUNG)
+    h.hop(x, -VUON + 100, x + 100, Y0, MZ, MZ + MEP, KHUNG)
 for i in reversed(range(SO)):
-    h.hop(MX0 + i * o, -VUON, MX0 + (i + 1) * o, CY0, MZ + 200, MZ + 224, KINH)
+    h.hop(MX0 + i * o, -VUON, MX0 + (i + 1) * o, CY0, MZ + MEP, MZ + MEP + 24, KINH)
 
 
 # ---- chữ
