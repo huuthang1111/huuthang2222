@@ -1,6 +1,12 @@
 # Sub agent hồ sơ thẩm định PCCC
 
-Repo có hai bộ: hồ sơ thẩm định PCCC (dưới đây) và [tổ đội vẽ CAD](#tổ-đội-vẽ-cad).
+Repo có ba bộ sub agent cho Claude Code:
+
+| Bộ | Gọi bằng | Dùng khi |
+|---|---|---|
+| Hồ sơ thẩm định PCCC (ngay dưới) | `/quy-trinh-tham-dinh-pccc` | sửa, soát, đóng gói hồ sơ nộp, xử lý góp ý |
+| [Thiết kế và thẩm định từng hệ PCCC](#tổ-đội-thiết-kế-và-thẩm-định-pccc) | `/to-doi-pccc` | thiết kế mới các hệ PCCC, thẩm định sâu từng hệ |
+| [Vẽ CAD](#tổ-đội-vẽ-cad) | `/to-doi-ve-cad` | vẽ mới bản kiến trúc |
 
 Tám sub agent cho Claude Code và một quy trình khép kín: thiết kế → tính → vẽ → xuất → ba agent soát độc lập → sửa → soát lại, đến khi cổng nộp mở.
 
@@ -88,3 +94,37 @@ python .claude/skills/to-doi-ve-cad/scripts/doi_ve.py ghep --goc vi-du/thu-vien
 Giới hạn: bản vẽ phương án, chưa tính kết cấu, thoát nạn, PCCC; người có chứng chỉ hành nghề phải kiểm và ký. `xem.html` là phát lại, không phải tốc độ vẽ thật. Chưa hỗ trợ tường cong.
 
 Kiểm công cụ: `python -m unittest discover -s .claude/skills/to-doi-ve-cad/scripts`
+
+---
+
+# Tổ đội thiết kế và thẩm định PCCC
+
+Mỗi hệ một kỹ sư AI, làm song song trên cùng nền kiến trúc; ba AI khác thẩm định lại từ đầu.
+
+```
+Nền kiến trúc → xác định hệ phải có (QCVN 10, 06) → 8 hệ cùng lúc → bơm, bể → điện, liên động
+             → ghép + máy kiểm chéo → 3 agent thẩm định → sửa → bản vẽ DXF + bảng giải pháp
+```
+
+| Thiết kế | Hệ | | Thẩm định | Phần |
+|---|---|---|---|---|
+| `pccc-ht-ngan-chay` | khoảng cách, khoang cháy, EI/REI | | `pccc-td-kien-truc` | ngăn cháy, thoát nạn, bình |
+| `pccc-ht-thoat-nan` | lối ra, đường thoát, đèn, loa | | `pccc-td-nuoc` | sprinkler, họng nước, bơm bể, khí bọt |
+| `pccc-ht-bao-chay` | đầu báo, nút ấn, tủ, ắc quy | | `pccc-td-dien-khoi` | báo cháy, khói, điện, liên động |
+| `pccc-ht-sprinkler` | chữa cháy tự động bằng nước | | | |
+| `pccc-ht-hong-nuoc` | họng trong nhà, nước ngoài nhà | | | |
+| `pccc-ht-khi-bot` | khí, bọt, sol-khí | | | |
+| `pccc-ht-khoi` | hút khói, tăng áp, cấp bù | | | |
+| `pccc-ht-binh` | bình, dụng cụ, mặt nạ | | | |
+| `pccc-ht-bom-be` | trạm bơm, bể | | | |
+| `pccc-ht-dien` | hai nguồn, ma trận liên động | | | |
+
+**Máy kiểm gì.** Mỗi yêu cầu phải kèm câu trích nguyên văn; máy so với văn bản gốc trong `to-doi-pccc/van-ban`, trích sai là lỗi. Số thiết bị khai phải bằng số trên bản vẽ. Bơm, bể, tải điện, ma trận liên động phải đủ cho mọi hệ. Khoảng cách đi bộ đo vòng qua tường và đồ đạc.
+
+**Văn bản.** Có sẵn QCVN 10:2025/BCA (Công báo) và QCVN 06:2022 hợp nhất Sửa đổi 1:2023. TCVN có bản quyền: bỏ file `.pdf` hoặc `.txt` của bạn vào `.claude/skills/to-doi-pccc/van-ban/rieng/` (không lên git). Thiếu TCVN 7336 thì agent sprinkler không tự khẳng định cường độ phun.
+
+**Tra nhanh:** `python .claude/skills/to-doi-pccc/scripts/tra.py --dieu H.2.9 --vb 10`
+
+Cài cho mọi thư mục: như trên, thêm `pccc-ht-*.md`, `pccc-td-*.md` và skill `to-doi-pccc`. Cần cả skill `to-doi-ve-cad`.
+
+Ví dụ: `vi-du/thu-vien-pccc`, bốn hệ trên nền thư viện mẫu.

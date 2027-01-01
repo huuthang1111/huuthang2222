@@ -29,7 +29,7 @@ b.khai("hong-nuoc", [
 - `dem`: số khối đã vẽ trên các hình loại `pccc`, không kể ký hiệu chú thích vẽ bằng `chu_thich=True`; lấy từ danh sách tọa độ bằng `len()`.
 - Tên hệ: `bao-chay, sprinkler, hong-nuoc, nuoc-ngoai, bom-be, khi-bot, khoi, thoat-nan, ngan-chay, dien, binh`.
 - `giao`: thứ hệ bạn cần từ hệ khác. Nước: Q, H **tại đầu đẩy bơm**, thời gian. Liên động dùng đúng từ vựng, vào: `báo cháy, công tắc dòng chảy, nút ấn, tụt áp đường ống, mất điện lưới`; ra: `bơm chữa cháy, quạt hút khói, quạt tăng áp, quạt cấp bù, van ngăn cháy, "thông gió, điều hòa", thang máy, "cửa từ, khóa điện", cửa cuốn ngăn cháy, "loa, chuông, đèn", xả khí, máy phát, truyền tin báo cháy`.
-- `bom-be` khai `Q_Ls, H_m, V_m3, bu_m3`; `dien` khai `P_kW, lien_dong`.
+- `bom-be` khai `Q_Ls, H_m, V_m3, bu_m3`, với `H_m` là cột áp **còn lại tại đầu đẩy** ở mực nước thấp nhất (đã trừ nâng nước và tổn thất hút), cùng gốc với H các hệ giao; cột áp toàn phần của bơm ghi khóa khác; `dien` khai `P_kW, lien_dong`.
 - `can_quyet`: nhóm nguy cơ, hệ số, phương án thay thế, chỗ chủ đầu tư phải chọn. Mỗi dòng có phương án và hệ quả.
 
 ## `p`: công cụ tính
