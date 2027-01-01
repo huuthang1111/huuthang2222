@@ -37,6 +37,10 @@ LOP = {
     "F-HYDR": (1, "#ff4d6d", 35, "Continuous"),      # họng, trụ, họng tiếp nước
     "F-PUMP": (4, "#35e0e6", 35, "Continuous"),      # trạm bơm, bể, van
     "F-GASS": (30, "#ff9a3c", 35, "Continuous"),     # khí, bọt, sol-khí
+    "F-FOAM": (30, "#ffb35a", 35, "Continuous"),     # bọt: ống dung dịch, buồng bọt, lăng bọt
+    "F-COOL": (4, "#35e0e6", 35, "Continuous"),      # phun sương, drencher, làm mát bồn
+    "F-GDET": (2, "#ffe14d", 25, "Continuous"),      # đầu báo nồng độ khí, báo lửa ngoài trời
+    "F-HAZA": (6, "#e07bff", 25, "KHUAT"),           # vùng nguy hiểm nổ, vòng bức xạ nhiệt
     "F-EXTG": (1, "#ff3b3b", 25, "Continuous"),      # bình, phương tiện ban đầu
     "F-SMOK": (6, "#e07bff", 35, "Continuous"),      # hút khói, tăng áp
     "F-EGRS": (3, "#3be07f", 25, "Continuous"),      # đèn chỉ dẫn, chiếu sáng sự cố, loa
@@ -82,16 +86,19 @@ class Khung:
             d = {**self.nen.d, **d}
         self.d = d
         self.ty_le = d.get("ty_le", 100)
-        self.truc_x = [(str(a), float(b)) for a, b in d["truc"]["x"]]
-        self.truc_y = [(str(a), float(b)) for a, b in d["truc"]["y"]]
+        self.truc_x = [(str(a), float(b)) for a, b in d.get("truc", {}).get("x", [])]
+        self.truc_y = [(str(a), float(b)) for a, b in d.get("truc", {}).get("y", [])]
         self.hinh = d["hinh"]
         self.doi = {a["ma"]: a for a in d["doi"]}
         self.tang = {}
-        for t in d["tang"]:  # "nhu": lấy các khóa còn thiếu từ một tầng đã khai trước đó
+        for t in d.get("tang", []):  # "nhu": lấy các khóa còn thiếu từ một tầng đã khai trước đó
             if "nhu" in t:
                 t = {**self.tang[t["nhu"]], **t}
             self.tang[t["ma"]] = t
         self.mai = d.get("mai", {})
+        # công trình công nghiệp: bồn, tháp, máy, đê, đường. Tròn: tam + D; chữ nhật, đa giác: bien
+        self.thiet_bi = {t["ma"]: {**t, "hinh": Point(t["tam"]).buffer(t["D"] / 2, 48) if "D" in t and "tam" in t else Polygon(t["bien"])}
+                         for t in d.get("thiet_bi", [])}
         self._nho = {}
 
     # ---- mặt bằng
@@ -189,6 +196,7 @@ class Khung:
         """(x0, y0, x1, y1) theo tim tường."""
         ts = [tang] if tang else list(self.tang)
         ps = [p for t in ts for w in self.tang[t]["tuong"] for p in (w["tu"], w["den"])]
+        ps = ps or [p for t in self.thiet_bi.values() for p in t["hinh"].exterior.coords]
         return (min(p[0] for p in ps), min(p[1] for p in ps), max(p[0] for p in ps), max(p[1] for p in ps))
 
     # ---- mặt đứng, mặt cắt: u là phương ngang của hình, z là cao độ

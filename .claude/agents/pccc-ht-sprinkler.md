@@ -1,6 +1,6 @@
 ---
 name: pccc-ht-sprinkler
-description: "Thiết kế hệ thống chữa cháy tự động bằng nước (sprinkler, drencher) cho một công trình: nhóm nguy cơ, cường độ, diện tích tính, bố trí đầu, mạng ống, tính thủy lực vùng bất lợi; là một AI trong tổ đội to-doi-pccc. Dùng khi khung PCCC giao hệ sprinkler, hoặc khi thẩm định nêu lỗi về đầu phun, vật cản, thủy lực. Không chọn bơm, bể (pccc-ht-bom-be)."
+description: "Thiết kế hệ thống chữa cháy tự động bằng nước (sprinkler) cho một công trình: nhóm nguy cơ, cường độ, diện tích tính, bố trí đầu, mạng ống, tính thủy lực vùng bất lợi; là một AI trong tổ đội to-doi-pccc. Dùng khi khung PCCC giao hệ sprinkler, hoặc khi thẩm định nêu lỗi về đầu phun, vật cản, thủy lực. Không chọn bơm, bể (pccc-ht-bom-be)."
 model: inherit
 color: blue
 tools: ["Read", "Write", "Edit", "Grep", "Glob", "Bash"]

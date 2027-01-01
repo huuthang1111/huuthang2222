@@ -107,6 +107,45 @@ class CongCu(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.p.mang_cay("B", [("B", "1", 80, 1), ("B", "1", 80, 1)], {})
 
+    def test_mang_vong(self):
+        p = self.p
+        # hai ống song song giống nhau: chia đôi lưu lượng, tổn thất bằng một ống nửa lưu lượng
+        r = p.mang_vong([("N", "A", 150, 100, "1"), ("N", "A", 150, 100, "2")], {"A": {"z": 2, "Q": 40, "Hmin": 30}}, {"N": 60})
+        self.assertAlmostEqual(r["ong"][0]["Q"], 20, delta=.01)
+        self.assertAlmostEqual(r["nut"]["A"], 60 - 2 - p.ton_that(20, 150, 100), delta=.02)
+        # mạng nhánh phải khớp mang_cay
+        ong = [("N", "A", 100, 50), ("A", "B", 80, 40), ("A", "C", 65, 30)]
+        nut = {"A": {"z": 1}, "B": {"z": 3, "Q": 5}, "C": {"z": 2, "Q": 3}}
+        cay = p.mang_cay("N", ong, {**nut, "B": {**nut["B"], "Hmin": 20}})
+        vong = p.mang_vong(ong, nut, {"N": cay["H_m"]})
+        for n in "ABC":
+            self.assertAlmostEqual(vong["nut"][n], cay["nut"][n]["H"], delta=.03)
+        # mạng vòng: cân bằng nút, tổng tổn thất quanh vòng bằng 0, hỏng một đoạn vẫn cấp được
+        ong = [("N", "A", 200, 100), ("A", "B", 200, 120), ("B", "C", 200, 80), ("C", "N", 200, 150)]
+        nut = {"A": {"Q": 30}, "B": {"Q": 40, "Hmin": 50}, "C": {"Q": 20}}
+        r = p.mang_vong(ong, nut, {"N": 70})
+        self.assertAlmostEqual(sum(o["h"] for o in r["ong"]), 0, delta=.01)
+        self.assertAlmostEqual(r["nguon"]["N"], 90, delta=.01)
+        x = p.mang_vong(ong, nut, {"N": 70}, cat=[("N", "A")])
+        self.assertLess(x["nut"]["A"], r["nut"]["A"])
+        self.assertEqual(x["thieu"], [])
+        self.assertEqual(p.mang_vong(ong, nut, {"N": 70}, cat=[("N", "A"), ("C", "N")])["thieu"], ["B"])  # bị cắt rời
+
+    def test_bot_khi_buc_xa(self):
+        p = self.p
+        self.assertEqual(p.bot(100, 4.1, 55, 3), {"Q_Lph": 410, "Q_Ls": 6.83, "dd_m3": 22.55, "chat_bot_L": 676, "nuoc_m3": 21.87})
+        self.assertEqual(p.mat_bon("cau", 10, 0), 314.2)
+        # FK-5-1-12 ở 20 °C: s = 0,0664 + 0,0002741·20 = 0,0719 m³/kg; C 5,3 %, 100 m³ → 77,9 kg
+        self.assertAlmostEqual(p.khi_sach(100, 5.3, .0664, .0002741, 20), 77.85, delta=.1)
+        self.assertAlmostEqual(p.khi_tro(100, 40, 20), 51.08, delta=.01)
+        self.assertAlmostEqual(p.ro_ap(.02, 50), .1174, delta=.0001)
+        self.assertAlmostEqual(p.luc_mo_cua(50, 1, 2), 30 + 50 * 2 / (2 * .93), delta=.01)
+        r = p.tam_buc_xa(20, .055, 43700, 12.5)
+        self.assertAlmostEqual(p.buc_xa(20, .055, 43700, r), 12.5, delta=.01)
+        self.assertAlmostEqual(p.chay_ho(20, .055, 43700)["Q_MW"], 755.1, delta=.1)
+        self.assertAlmostEqual(p.cong_am(80, 80), 83.01, delta=.01)
+        self.assertAlmostEqual(p.am(100, 10), 80)
+
     def test_dien(self):
         self.assertAlmostEqual(self.p.ac_quy(.35, 1.2), 12)   # 1,25·(0,35·24 + 2·1,2·0,5)
         self.assertEqual(self.p.sut_ap(.5, 100, 1.5), (1.5, 6.25))
@@ -171,7 +210,7 @@ class KiemCheo(unittest.TestCase):
         self.assertIn("phải có họng nước trong nhà nhưng chưa AI nào khai", loi)
         k = self.khung()
         del k.d["pccc"]["he"]["khoi"]
-        self.assertIn("chưa xác định có phải trang bị hút khói", self.loi(k))
+        self.assertIn("chưa xác định có phải trang bị hút, thoát khói", self.loi(k))
 
     def test_khai_dung_thi_sach(self):
         k = self.khung(hong_nuoc={"phai_co": True, **CC}, bom_be={"phai_co": True, **CC}, dien={"phai_co": True, **CC})
@@ -197,6 +236,31 @@ class KiemCheo(unittest.TestCase):
                      "các hệ cần 18.0 m³", "cần 5.5 kW", "thiếu nút ấn → bơm chữa cháy", "không đúng từ vựng"):
             self.assertIn(chua, loi)
         self.assertEqual([x[2] for x in kiem_pccc.kiem(k, ghep.doc_phan(k)) if x[0] == "KT"], ["hong-nuoc/cửa"])
+
+    def test_kich_ban_nuoc(self):
+        f = lambda Q, t, **o: {"Q_Ls": Q, "H_m": 50, "t_ph": t, **o}
+        kb = kiem_pccc.kich_ban_nuoc({"bot": f(20, 60, kich_ban=["KB1"]), "phun-suong": f(50, 240, kich_ban=["KB1", "KB2"]),
+                                      "mang-nuoc": f(30, 240), "sprinkler": f(10, 60, dong_thoi=False)})
+        self.assertEqual({s: sum(g["Q_Ls"] for g in d.values()) for s, d in kb.items()}, {"KB1": 100, "KB2": 80, "riêng sprinkler": 10})
+
+    def test_cong_nghiep(self):
+        d = os.path.join(self.d, "cn")
+        os.makedirs(d)
+        he = {h: {"phai_co": False, **CC} for h in kiem_pccc.HE}
+        n = {"du_an": "Kho", "pccc": {"cong_nghiep": True, "he": {**he, "kich-ban": {"phai_co": True, **CC}}},
+             "thiet_bi": [{"ma": "TK-1", "loai": "bon-dung", "tam": [0, 0], "D": 20000, "H": 15000}, {"ma": "DE", "loai": "de", "bien": [[-20000, -20000], [20000, -20000], [20000, 20000], [-20000, 20000]], "nhan": [0, 18000]}],
+             "hinh": {"TMB": {"loai": "pccc", "nen_thiet_bi": True, "ten": "", "goc": [0, 0], "khung_nhin": [-30000, -30000, 30000, 30000], "phong_to": .5}},
+             "doi": [{"ma": "AI-01", "vai": "x", "he": ["kich-ban"], "giao": [{"hinh": "TMB", "lop": ["F-HAZA"]}]}]}
+        with open(os.path.join(d, "khung.json"), "w", encoding="utf-8") as f:
+            json.dump(n, f)
+        k = Khung(d)
+        self.assertEqual(k.kiem(), [])
+        self.assertAlmostEqual(k.thiet_bi["TK-1"]["hinh"].area / 1e6, 314, delta=1)
+        self.assertEqual(sorted(o["t"] for _, o in ghep.net_nen(k) if o["k"] == "chu"), ["DE", "TK-1"])
+        loi = self.loi(k)
+        self.assertIn("phải có kịch bản cháy", loi)
+        self.assertIn("chưa xác định có phải trang bị bọc chịu lửa", loi)
+        self.assertEqual(len(ghep.dung_dxf(k, {}).audit().errors), 0)
 
     def test_chua_co_van_ban_thi_chi_nhac(self):
         k = self.khung(hong_nuoc={"phai_co": True, "can_cu": "TCVN 9999:2099", "trich": "x"})

@@ -38,7 +38,20 @@ def net_nen(k, hinh=None):
     """[("NEN", nét)]: nét kiến trúc chép sang các hình có khóa 'nen', một màu mờ; kèm tên phòng."""
     kq, goc = [], phan_nen(k)
     for h, v in k.hinh.items():
-        if "nen" not in v or (hinh and h not in hinh):
+        if hinh and h not in hinh:
+            continue
+        if v.get("nen_thiet_bi"):
+            kt = v.get("phong_to", 1)
+            f = lambda p: [round(v["goc"][i] + p[i] * kt, 2) for i in (0, 1)]
+            for ma, t in k.thiet_bi.items():
+                o = {"h": h, "l": "A-NEN"}
+                if "D" in t and "tam" in t:
+                    kq.append(("NEN", {**o, "k": "tron", "c": f(t["tam"]), "r": t["D"] / 2 * kt}))
+                else:
+                    kq.append(("NEN", {**o, "k": "net", "p": [f(p) for p in t["bien"]], "kin": True}))
+                c = t.get("nhan") or t["hinh"].representative_point().coords[0]
+                kq.append(("NEN", {**o, "k": "chu", "p": f(c), "t": t.get("ten", ma), "cao": 1.8 * k.ty_le, "can": "giua", "goc": 0}))
+        if "nen" not in v:
             continue
         u = k.nen.hinh[v["nen"]]
         t = v.get("phong_to", 1) / u.get("phong_to", 1)

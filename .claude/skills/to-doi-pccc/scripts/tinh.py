@@ -157,6 +157,113 @@ class Tinh:
             raise ValueError("cần cột áp trên 400 m: xem lại đường kính hoặc số liệu")
         return {"H_m": round(b, 2), "Q_Ls": round(sum(q.values()), 3), "nut": {n: {"H": round(H[n], 2), "q": round(q[n], 3)} for n in q}, "ong": duong}
 
+    def mang_vong(self, ong, nut, nguon, C=120, cat=()):
+        """Mạng vòng, mạng nhiều nguồn. ong: [(a, b, D_mm, L_m)] hoặc thêm phần tử thứ 5 là tên ống; nut: {tên: {'z', 'Q' L/s lấy ra, 'Hmin'}};
+        nguon: {tên: cột áp m tại nút nguồn, trên cao độ nút}. cat: tên (hoặc cặp (a, b)) các ống bị cô lập, để thử hỏng một đoạn.
+        → {'nut': {tên: cột áp tự do m}, 'ong': [{ten, tu, den, Q, v, h}], 'nguon': {tên: Q cấp}, 'thieu': [nút dưới Hmin]}"""
+        ds = [(o[4] if len(o) > 4 else f"{o[0]}-{o[1]}", *o[:4]) for o in ong]
+        cat = {c if isinstance(c, str) else tuple(c) for c in cat}
+        ds = [o for o in ds if o[0] not in cat and (o[1], o[2]) not in cat and (o[2], o[1]) not in cat]
+        ten = sorted({x for o in ds for x in o[1:3]})
+        # nút bị cắt rời khỏi nguồn
+        noi, hang = set(nguon), list(nguon)
+        while hang:
+            n = hang.pop()
+            for o in ds:
+                for a, b in ((o[1], o[2]), (o[2], o[1])):
+                    if a == n and b not in noi:
+                        noi.add(b)
+                        hang.append(b)
+        roi = [n for n in {*ten, *nut} if n not in noi]
+        ds = [o for o in ds if o[1] in noi]
+        an = [n for n in ten if n in noi and n not in nguon]
+        z = lambda n: nut.get(n, {}).get("z", 0)
+        i, m = {n: j for j, n in enumerate(an)}, len(ds)
+        A, b0 = np.zeros((m, len(an))), np.zeros(m)
+        for j, o in enumerate(ds):  # A·H = tổn thất: H[đầu] - H[cuối]
+            for n, d in ((o[1], 1), (o[2], -1)):
+                if n in i:
+                    A[j, i[n]] = d
+                else:
+                    b0[j] += d * (nguon[n] + z(n))
+        r = np.array([self.ton_that(1, o[3], o[4], C) for o in ds])
+        q0 = np.array([nut.get(n, {}).get("Q", 0) for n in an])
+        q = np.full(m, 1.0)
+        for _ in range(200):  # thuật toán gradient toàn cục (Todini)
+            g = 1.852 * r * np.maximum(np.abs(q), 1e-4) ** .852
+            f = r * q * np.abs(q) ** .852 - b0
+            if an:
+                H = np.linalg.solve((A.T / g) @ A, (A.T / g) @ f - A.T @ q - q0)
+                moi = q - (f - A @ H) / g
+            else:
+                H, moi = np.zeros(0), q - f / g
+            lech = np.abs(moi - q).max() if m else 0
+            q = moi
+            if lech < 1e-7:
+                break
+        tu_do = {n: round(float(H[i[n]] - z(n)), 2) for n in an} | dict(nguon) | {n: 0.0 for n in roi}
+        cap = {n: round(float(sum(q[j] * (1 if o[1] == n else -1) for j, o in enumerate(ds) if n in o[1:3])) + nut.get(n, {}).get("Q", 0), 3) for n in nguon}
+        return {"nut": tu_do, "nguon": cap, "thieu": sorted(n for n, v in nut.items() if tu_do.get(n, 0) < v.get("Hmin", 0) - .01),
+                "ong": [{"ten": o[0], "tu": o[1], "den": o[2], "D": o[3], "L": o[4], "Q": round(float(x), 3), "v": round(self.van_toc(abs(float(x)), o[3]), 2),
+                         "h": round(float(c * x * abs(x) ** .852), 3)} for o, x, c in zip(ds, q, r)]}
+
+    # ---- bọt, khí, tăng áp, bức xạ, âm: cường độ, nồng độ, hệ số đều do người gọi tra và đưa vào
+    @staticmethod
+    def bot(S, cuong_do, t_ph, ty_le_tron, du_tru=1.0):
+        """Bọt: S m², cường độ dung dịch L/ph.m², thời gian phút, tỷ lệ trộn % (3, 6), hệ số dự trữ.
+        → {'Q_Lph', 'Q_Ls', 'dd_m3', 'chat_bot_L', 'nuoc_m3'}"""
+        Q = S * cuong_do
+        V = Q * t_ph / 1000 * du_tru
+        return {"Q_Lph": round(Q, 1), "Q_Ls": round(Q / 60, 2), "dd_m3": round(V, 2), "chat_bot_L": round(V * ty_le_tron * 10, 0), "nuoc_m3": round(V * (1 - ty_le_tron / 100), 2)}
+
+    @staticmethod
+    def mat_bon(loai, D, L):
+        """Diện tích mặt ngoài m² để làm mát: 'cau' (D), 'nam' (trụ nằm, D x L, đáy phẳng), 'dung' (thành + mái phẳng, L là chiều cao), 'thanh' (chỉ thành)."""
+        return round({"cau": math.pi * D * D, "nam": math.pi * D * L + math.pi * D * D / 2, "dung": math.pi * D * L + math.pi * D * D / 4, "thanh": math.pi * D * L}[loai], 1)
+
+    @staticmethod
+    def khi_sach(V, C, k1, k2, T):
+        """Khí hóa lỏng (FK-5-1-12, HFC-227ea...): kg = V/(k1 + k2·T)·C/(100 − C). V m³, C %, T °C nhỏ nhất; k1, k2 theo bảng của chất."""
+        return V / (k1 + k2 * T) * C / (100 - C)
+
+    @staticmethod
+    def khi_tro(V, C, T, T0=20):
+        """Khí trơ (N2, Ar, IG-541...): m³ khí ở T0 = V·ln(100/(100 − C))·(273+T0)/(273+T)."""
+        return V * math.log(100 / (100 - C)) * (273.15 + T0) / (273.15 + T)
+
+    @staticmethod
+    def ro_ap(A, dP):
+        """Lưu lượng rò m³/s qua khe diện tích A m² ở chênh áp dP Pa: 0,83·A·√dP."""
+        return .83 * A * math.sqrt(dP)
+
+    @staticmethod
+    def luc_mo_cua(dP, rong, cao, F_tu_dong=30, tay=.07):
+        """Lực mở cửa (N) khi chênh áp dP Pa: cửa rộng x cao m, lực tự đóng, khoảng cách tay nắm tới mép."""
+        return F_tu_dong + dP * rong * cao * rong / 2 / (rong - tay)
+
+    @staticmethod
+    def chay_ho(D, m, dHc, chi=.3):
+        """Cháy bề mặt chất lỏng đường kính D m; m kg/m².s, dHc kJ/kg, chi phần bức xạ. → {'Q_MW', 'L_lua_m'} (chiều cao lửa Heskestad)."""
+        Q = m * dHc * math.pi * D * D / 4
+        return {"Q_MW": round(Q / 1000, 1), "L_lua_m": round(max(0, .235 * Q ** .4 - 1.02 * D), 1), "Q_buc_xa_MW": round(chi * Q / 1000, 1)}
+
+    def buc_xa(self, D, m, dHc, r, chi=.3, tau=1.0):
+        """Thông lượng nhiệt kW/m² tại khoảng cách r m từ TÂM đám cháy, mô hình nguồn điểm. Chỉ tin khi r ≥ 2,5·D; gần hơn phải dùng mô hình ngọn lửa đặc."""
+        return chi * tau * self.chay_ho(D, m, dHc)["Q_MW"] * 1000 / (4 * math.pi * r * r)
+
+    def tam_buc_xa(self, D, m, dHc, q, chi=.3, tau=1.0):
+        """Khoảng cách m từ tâm đám cháy tới chỗ thông lượng còn q kW/m²."""
+        return math.sqrt(chi * tau * self.chay_ho(D, m, dHc)["Q_MW"] * 1000 / (4 * math.pi * q))
+
+    @staticmethod
+    def am(L1, r, giam=0):
+        """Mức âm dBA cách nguồn r m, nguồn L1 dBA ở 1 m, trừ suy giảm qua cửa, vách."""
+        return L1 - 20 * math.log10(max(r, 1)) - giam
+
+    @staticmethod
+    def cong_am(*ds):
+        return 10 * math.log10(sum(10 ** (x / 10) for x in ds))
+
     # ---- điện
     @staticmethod
     def ac_quy(I_tinh, I_bao, t_tinh=24, t_bao=.5, he_so=1.25, Fc=2):

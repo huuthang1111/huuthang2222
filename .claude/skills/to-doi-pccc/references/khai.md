@@ -27,8 +27,9 @@ b.khai("hong-nuoc", [
 - `trich`: chép nguyên văn một đoạn ngắn liền mạch (8 đến 25 từ). Máy so từng chữ; sai là `LOI`. Số trong bảng thì trích đúng hàng như `TRA` in ra.
 - `dat`: `True`, `False` hoặc `None` (chưa kết luận được). Tính ra bằng biểu thức, đừng gõ tay `True`. Không đạt vì **kiến trúc có sẵn** (cửa hẹp, thiếu lối ra) thì thêm `"sua_kt": True`: máy xếp mức `KT`, không trả lại cho bạn mà trình người dùng. Đừng dùng để né lỗi của chính hệ mình.
 - `dem`: số khối đã vẽ trên các hình loại `pccc`, không kể ký hiệu chú thích vẽ bằng `chu_thich=True`; lấy từ danh sách tọa độ bằng `len()`.
-- Tên hệ: `bao-chay, sprinkler, hong-nuoc, nuoc-ngoai, bom-be, khi-bot, khoi, thoat-nan, ngan-chay, dien, binh`.
-- `giao`: thứ hệ bạn cần từ hệ khác. Nước: Q, H **tại đầu đẩy bơm**, thời gian. Liên động dùng đúng từ vựng, vào: `báo cháy, công tắc dòng chảy, nút ấn, tụt áp đường ống, mất điện lưới`; ra: `bơm chữa cháy, quạt hút khói, quạt tăng áp, quạt cấp bù, van ngăn cháy, "thông gió, điều hòa", thang máy, "cửa từ, khóa điện", cửa cuốn ngăn cháy, "loa, chuông, đèn", xả khí, máy phát, truyền tin báo cháy`.
+- Tên hệ: `bao-chay, sprinkler, drencher, phun-suong, bot, khi, hong-nuoc, nuoc-ngoai, bom-be, khoi, tang-ap, cap-bu, thoat-nan, loa, ngan-chay, dien, binh`; công nghiệp thêm `kich-ban, mang-nuoc, do-khi-lua, bon-be, boc-chiu-lua, phong-no`.
+- Công trình có nhiều kịch bản cháy: thêm `"kich_ban": ["KB1", "KB3"]` vào `giao["bom-be"]`. Máy cộng nhu cầu theo từng kịch bản rồi lấy kịch bản nặng nhất; hệ không ghi `kich_ban` bị tính vào mọi kịch bản.
+- `giao`: thứ hệ bạn cần từ hệ khác. Nước: Q, H **tại đầu đẩy bơm**, thời gian. Liên động dùng đúng từ vựng, vào: `báo cháy, công tắc dòng chảy, nút ấn, tụt áp đường ống, mất điện lưới, báo nồng độ khí, báo lửa, "nhiệt độ, áp suất cao"`; ra: `bơm chữa cháy, quạt hút khói, quạt tăng áp, quạt cấp bù, van ngăn cháy, "thông gió, điều hòa", thang máy, "cửa từ, khóa điện", cửa cuốn ngăn cháy, "loa, chuông, đèn", xả khí, máy phát, truyền tin báo cháy, van tràn, hệ thống bọt, van khẩn cấp ESD, "dừng bơm, máy nén công nghệ", xả áp ra đuốc`.
 - `bom-be` khai `Q_Ls, H_m, V_m3, bu_m3`, với `H_m` là cột áp **còn lại tại đầu đẩy** ở mực nước thấp nhất (đã trừ nâng nước và tổn thất hút), cùng gốc với H các hệ giao; cột áp toàn phần của bơm ghi khóa khác; `dien` khai `P_kW, lien_dong`.
 - `can_quyet`: nhóm nguy cơ, hệ số, phương án thay thế, chỗ chủ đầu tư phải chọn. Mỗi dòng có phương án và hệ quả.
 
@@ -42,6 +43,12 @@ b.khai("hong-nuoc", [
 | `r = p.duong_di("T1", [đích...])` | trường đường đi bộ, vòng qua tường, cột, **đồ đạc**, không lách khe hẹp hơn 0,6 m (`than=300`). `r.xa_nhat(vùng)` → (mét, điểm); `r.dai(điểm)`; `r.duong(điểm)` → đường để vẽ. `inf`: không tới được. Vế thang bộ coi như sàn phẳng. Tầng không có mặt bằng kiến trúc thì chưa có đồ đạc, máy in "CHÚ Ý": kết quả ngắn hơn thực tế |
 | `p.ton_that(Q, D, L, C)` · `p.van_toc(Q, D)` | m · m/s (Q L/s, D trong mm) |
 | `p.mang_cay(gốc, ống, nút, C)` | mạng nhánh: `H_m, Q_Ls`, từng nút, từng ống; xem chú thích trong `tinh.py` |
+| `p.mang_vong(ống, nút, {nguồn: H}, cat=[...])` | mạng vòng, nhiều nguồn: áp từng nút, `thieu`; `cat` để thử hỏng một đoạn |
+| `p.bot(S, cường_độ, phút, tỷ_lệ_trộn)` · `p.mat_bon(loại, D, L)` | nhu cầu dung dịch, chất bọt, nước · m² mặt bồn `cau`, `nam`, `dung`, `thanh` |
+| `p.khi_sach(V, C, k1, k2, T)` · `p.khi_tro(V, C, T)` | kg khí hóa lỏng · m³ khí trơ |
+| `p.ro_ap(A, dP)` · `p.luc_mo_cua(dP, rộng, cao)` | rò m³/s · lực mở cửa N |
+| `p.chay_ho(D, m, dHc)` · `p.buc_xa(D, m, dHc, r)` · `p.tam_buc_xa(D, m, dHc, q)` | MW, chiều cao lửa · kW/m² tại r · r ứng với q; nguồn điểm, chỉ tin khi r ≥ 2,5·D |
+| `p.am(L1, r)` · `p.cong_am(...)` | dBA tại r · cộng nhiều nguồn |
 | `p.ac_quy(I_tinh, I_bao)` · `p.sut_ap(I, L, S, U)` | Ah theo TCVN 7568-14 · (V, %) |
 
 Kết quả tính in ra bằng `print()` để tự soát, và ghi lên bản vẽ bằng `h.bang()`.
@@ -53,6 +60,6 @@ Kết quả tính in ra bằng `print()` để tự soát, và ghi lên bản v�
 - Chỉ rõ chỗ bất lợi nhất: điểm xa nhất, đường đi tới đó, số mét.
 - Ký hiệu cỡ 1:100. Không ghi hãng, model.
 
-Lớp: `F-DETC` thiết bị báo cháy · `F-WIRE` dây · `F-SPRK` đầu phun · `F-PIPE` ống · `F-HYDR` họng, trụ · `F-PUMP` bơm, bể, van · `F-GASS` khí, bọt · `F-EXTG` bình · `F-SMOK` khói · `F-EGRS` đèn, loa · `F-PATH` đường thoát · `F-COMP` ngăn cháy · `F-ELEC` điện · `F-ZONE` vùng, bán kính · `F-TEXT` · `F-DIMS` · `F-TABL`.
+Lớp: `F-DETC` thiết bị báo cháy · `F-WIRE` dây · `F-SPRK` đầu phun · `F-PIPE` ống · `F-HYDR` họng, trụ · `F-PUMP` bơm, bể, van · `F-GASS` khí, bọt · `F-FOAM` bọt · `F-COOL` phun sương, drencher · `F-GDET` báo khí, báo lửa · `F-HAZA` vùng nổ, vòng nhiệt · `F-EXTG` bình · `F-SMOK` khói, tăng áp, cấp bù · `F-EGRS` đèn, loa · `F-PATH` đường thoát · `F-COMP` ngăn cháy · `F-ELEC` điện · `F-ZONE` vùng, bán kính · `F-TEXT` · `F-DIMS` · `F-TABL`.
 
-Khối: `bc-khoi bc-nhiet bc-tia bc-nut bc-chuong bc-den bc-modun bc-tu loa` · `dau-phun dau-phun-tuong hong-nuoc tru-nuoc hong-tiep bom van-chan van-1-chieu van-dien cong-tac-dong ap-ke` · `binh-bot binh-khi binh-xe dung-cu mat-na` · `den-exit den-su-co mui-ten` · `mieng-hut mieng-cap quat van-ngan-chay` · `cum-binh-khi dau-phun-khi tu-dien may-phat`. `h.bang` và `h.ten_hinh` mặc định dùng lớp `A-*`: truyền `lop="F-TABL", lop_chu="F-TEXT"`.
+Khối: `bc-khoi bc-nhiet bc-tia bc-nut bc-chuong bc-den bc-modun bc-tu loa` · `dau-phun dau-phun-tuong hong-nuoc tru-nuoc hong-tiep bom van-chan van-1-chieu van-dien cong-tac-dong ap-ke` · `binh-bot binh-khi binh-xe dung-cu mat-na` · `den-exit den-su-co mui-ten` · `mieng-hut mieng-cap quat van-ngan-chay` · `cum-binh-khi dau-phun-khi van-xa-ap tu-dien may-phat` · `van-tran dau-ho dau-phun-suong lang-gia lang-bot buong-bot bon-bot tron-bot tru-noi` · `bc-khi bc-lua bc-day van-esd coi-gio loa-tran loa-coi`. `h.bang` và `h.ten_hinh` mặc định dùng lớp `A-*`: truyền `lop="F-TABL", lop_chu="F-TEXT"`.

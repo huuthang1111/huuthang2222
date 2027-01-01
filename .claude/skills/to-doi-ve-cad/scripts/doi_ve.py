@@ -76,7 +76,8 @@ def anh_khung(k, ra):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    fig, axs = plt.subplots(len(k.tang), 1, figsize=(15, 9 * len(k.tang)), squeeze=False)
+    n = len(k.tang) + bool(k.thiet_bi)
+    fig, axs = plt.subplots(n, 1, figsize=(15, 9 * n), squeeze=False)
 
     def to(ax, g, **o):
         for q in getattr(g, "geoms", [g]):
@@ -109,6 +110,13 @@ def anh_khung(k, ra):
         ax.set_xticks([x for _, x in k.truc_x], [n for n, _ in k.truc_x])
         ax.set_yticks([y for _, y in k.truc_y], [n for n, _ in k.truc_y])
         ax.grid(alpha=.3)
+    if k.thiet_bi:
+        ax = axs[-1, 0]
+        for ma, t in k.thiet_bi.items():
+            ax.plot(*t["hinh"].exterior.xy, color="#0f766e", lw=1)
+            ax.text(*(t.get("nhan") or t["hinh"].representative_point().coords[0]), t.get("ten", ma), fontsize=7, ha="center")
+        ax.set_aspect("equal")
+        ax.set_title("Thiết bị, đê, đường")
     fig.tight_layout()
     fig.savefig(ra, dpi=80)
 
@@ -130,7 +138,7 @@ def main():
     k = Khung(a.goc)
     if a.lenh == "kiem-khung":
         loi = k.kiem()
-        print("\n".join("LOI " + x for x in loi) or f"khung ổn: {len(k.tang)} tầng, {len(k.hinh)} hình, {len(k.doi)} AI")
+        print("\n".join("LOI " + x for x in loi) or f"khung ổn: {len(k.tang)} tầng, {len(k.thiet_bi)} thiết bị, {len(k.hinh)} hình, {len(k.doi)} AI")
         anh_khung(k, os.path.join(k.goc, "khung.png"))
         sys.exit(bool(loi))
     if a.lenh == "ve":
