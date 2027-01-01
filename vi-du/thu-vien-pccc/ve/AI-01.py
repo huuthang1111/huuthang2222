@@ -246,8 +246,8 @@ for q, t, c in ([((20700, 6150), "TỦ BÁO CHÁY, PHÒNG TRỰC 24/24 h", "trai
                 ((24450, 760), "N1", "trai"), ((1300, 15250), "N2", "trai"), ((41700, 17600), "N3", "giua"),
                 ((37900, 17150), "TG: thông gió", "trai"), ((39350, 16700), "TM: thang máy", "trai"), ((16200, 23050), "VK1", "giua"), ((28000, 23050), "VK2", "giua"),
                 ((GX[3] + 350, 9400), "MK: màn ngăn khói", "trai"), ((33300, 29450), "Trong nhà máy phát: 1 đầu nhiệt, 1 mô-đun", "trai"),
-                ((42400, 29450), "Trong nhà bơm: 8 mô-đun (bảng ở BC-SD)", "trai"),
-                ((41000, 28550), "Hai nhà ở y = 30,2 đến 33,5 m (ngoài khung hình); dây đi ống chôn", "trai"),
+                ((47000, 29450), "Trong nhà bơm: 8 mô-đun (xem BC-SD)", "phai"),
+                ((47200, 28550), "Hai nhà phụ nằm ngoài khung hình; dây đi ống chôn", "phai"),
                 ((13100, 12300), "L1", "giua"), ((40000, 800), "L1", "giua"),
                 ((13000, 15250), "CH1.1", "giua"), ((30600, 7850), "CH1.2", "giua"), ((39000, 15100), "CH1.2", "giua")]
                + [((V[f"CC{i + 1}"][0], 850), f"CC{i + 1}", "giua") for i in range(6)]):
@@ -439,7 +439,7 @@ bl = [["Tín hiệu đầu tiên", "Màn", "Van mở", "Cửa chớp mở", "Qu�
       ["Tay, tại quầy trực", "Hạ", "Chọn", "Chọn", "Chọn"]]
 g.bang(TB, (xb, yk), [62, 16, 26, 32, 40], bl, HB, 2.1, TX)
 yk -= HB * 100 * len(bl) + 350
-for i, t in enumerate(["Tầng báo trước giữ quyền chọn van; tầng khác báo sau: người trực quyết. Quạt chỉ chạy khi màn đã hạ, van, cửa chớp đã mở.",
+for i, t in enumerate(["Tầng báo trước giữ quyền chọn van; tầng khác báo sau: người trực quyết. Điều kiện chạy quạt (màn, van, cửa chớp): HK-SD, CB-SD.",
                        "Mọi tín hiệu báo cháy, kể cả nút ấn: chuông, đèn toàn nhà; truyền tin; tắt thông gió, điều hòa; thang máy về tầng 1.",
                        "Nút ấn bơm (tam giác): dây chịu lửa riêng về tủ bơm, không qua tủ báo cháy.",
                        "L1, L2: cáp chống nhiễu. Mạch CH, điều khiển: cáp chịu lửa ≥ 30 min. Ô có gạch đứng: bộ cách ly."]):
