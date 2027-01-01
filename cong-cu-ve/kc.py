@@ -23,7 +23,7 @@ def kc01():
     for hm, n in (("NX", "NHÀ XƯỞNG"), ("NK", "NHÀ KHO")):
         H.append([n]); H += [[a] + [f"{f1(b[k][0])} / {f1(abs(b[k][1]))}" for k in ("bien", "bien2", "giua")] for a, b in KQ[hm]["phan_luc"].items()]
     y = t.bang(385, y - 16, [90, 92, 92, 92], H, 2.1, "PHẢN LỰC CHÂN CỘT (N > 0: NÉN)", can=["trai"] + ["giua"] * 3)
-    t.bang(385, y - 16, [70, 60, 70, 166], [["CẤU KIỆN PHỤ", "TIẾT DIỆN", "Am/V (1/m)", "YÊU CẦU CHỊU LỬA"], ["Giằng mái, giằng cột", "thép tròn D25", "160", "R 15, không bọc bảo vệ"], ["Thanh chống dọc", "ống D140x5", "200", "R 15, không bọc bảo vệ"], ["Xà gồ", "Z 200x65x20x2,0", "-", "Không quy định: CHÚ THÍCH 2 Bảng 4; đáy xà gồ từ +10,150 (xưởng), +11,650 (kho), phụ tải treo không quá 10 kg/m²"]], 2.1, can=["trai", "giua", "giua", "trai"])
+    t.bang(385, y - 16, [70, 60, 70, 166], [["CẤU KIỆN PHỤ", "TIẾT DIỆN", "Am/V (1/m)", "YÊU CẦU CHỊU LỬA"], ["Giằng mái, giằng cột", "thép tròn D25", "160", "R 15, không bọc bảo vệ"], ["Thanh chống dọc", "ống D140x5", "207", "R 15, không bọc bảo vệ"], ["Xà gồ", "Z 200x65x20x2,0", "-", "Không quy định: CHÚ THÍCH 2 Bảng 4; đáy xà gồ từ +10,150 (xưởng), +11,650 (kho), phụ tải treo không quá 10 kg/m²"]], 2.1, can=["trai", "giua", "giua", "trai"])
     t.ghi_chu(385, 150, None, ["Sơ đồ tính: khung phẳng ba cột, chân cột khớp, nút khung biên cứng, bước khung 9,0 m, nhịp 2 x 24,0 m. Mô men và lực dọc lấy tổ hợp bất lợi nhất cho từng nhóm tiết diện.", "Ống chữa cháy DN100 trở lên treo vào xà mái, không treo vào xà gồ."], 360, 2.2)
     t.luu()
 

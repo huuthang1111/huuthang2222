@@ -174,7 +174,7 @@ class Nhin:
     def to_mau(s, ds, lop="KT-NET", mau=None, duc=1.0):
         """Tô đặc một đa giác."""
         h = s.sp.add_hatch(dxfattribs=s._at(lop, mau)); h.paths.add_polyline_path([s._d(p) for p in ds], is_closed=True)
-        if not mau: h.dxf.color = LOP[lop][0]
+        if not mau: h.dxf.color = 256
         if duc < 1: h.transparency = 1 - duc
         c = s._bat(lop, None, mau); c.setFillAlpha(duc); p = c.beginPath(); q = [s._p(a) for a in ds]
         p.moveTo(*q[0]); [p.lineTo(*a) for a in q[1:]]; p.close(); c.drawPath(p, stroke=0, fill=1); c.restoreState()
@@ -184,7 +184,7 @@ class Nhin:
 
     def gach(s, ds, lop="KT-MANH", buoc=2.0, goc=45):
         """Gạch chéo đa giác, bước tính theo mm giấy."""
-        h = s.sp.add_hatch(dxfattribs={"layer": lop, "color": LOP[lop][0]})
+        h = s.sp.add_hatch(dxfattribs={"layer": lop, "color": 256})
         h.set_pattern_fill("ANSI31", scale=buoc / 3.175 * s.ts, angle=goc - 45)
         h.paths.add_polyline_path([s._d(p) for p in ds], is_closed=True)
         c = s._bat(lop); q = [s._p(a) for a in ds]; p = c.beginPath(); p.moveTo(*q[0]); [p.lineTo(*a) for a in q[1:]]; p.close()
@@ -199,7 +199,7 @@ class Nhin:
     def tron(s, x, y, r, lop="KT-NET", dac=False, net=None, mau=None, kieu=None):
         X, Y = s._d((x, y)); s.sp.add_circle((X, Y), r * s.k, dxfattribs=s._at(lop, mau, net, kieu))
         if dac:
-            h = s.sp.add_hatch(color=LOP[lop][0], dxfattribs=s._at(lop, mau)); h.paths.add_edge_path().add_arc((X, Y), r * s.k, 0, 360)
+            h = s.sp.add_hatch(color=256, dxfattribs=s._at(lop, mau)); h.paths.add_edge_path().add_arc((X, Y), r * s.k, 0, 360)
         c = s._bat(lop, net, mau, kieu); a, b = s._p((x, y)); rr = r * s.k / (s.tl or 1) * MM
         c.circle(a, b, rr, stroke=1, fill=1 if dac else 0); c.restoreState()
 
@@ -236,10 +236,10 @@ class Nhin:
                 a = {"layer": lop}
                 if n[0] in "dkK":
                     bl.add_lwpolyline(n[1], close=n[0] != "d", dxfattribs=a)
-                    if n[0] == "K": h = bl.add_hatch(color=LOP[lop][0], dxfattribs=a); h.paths.add_polyline_path(n[1], is_closed=True)
+                    if n[0] == "K": h = bl.add_hatch(color=256, dxfattribs=a); h.paths.add_polyline_path(n[1], is_closed=True)
                 elif n[0] in "cC":
                     bl.add_circle((n[1], n[2]), n[3], dxfattribs=a)
-                    if n[0] == "C": h = bl.add_hatch(color=LOP[lop][0], dxfattribs=a); h.paths.add_edge_path().add_arc((n[1], n[2]), n[3], 0, 360)
+                    if n[0] == "C": h = bl.add_hatch(color=256, dxfattribs=a); h.paths.add_edge_path().add_arc((n[1], n[2]), n[3], 0, 360)
                 elif n[0] == "a": bl.add_arc((n[1], n[2]), n[3], n[4], n[5], dxfattribs=a)
                 elif n[0] == "t": bl.add_text(n[3], height=n[4], dxfattribs={**a, "style": "VN"}).set_placement((n[1], n[2]), align=TA.CENTER)
         s.sp.add_blockref(ten, s._d((x, y)), dxfattribs={"layer": lop, "xscale": k * s.ts, "yscale": k * s.ts, "rotation": goc})

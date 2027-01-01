@@ -224,7 +224,7 @@ def kt09():
     v.chu(36, 25, "Đỉnh mái +11,700", 2.2); v.chu(50, 1, "Máng xối +10,500", 2.2, "giua"); v.chu(50, 45.8, "Máng xối +10,500", 2.2, "giua"); v.chu_nhat(85.6, 48.5, 86.4, 49.3, "KC-THEP"); v.dan(86, 48.9, 80, 43.5, "Thang thép P1 lên mái", 2); v.tieu_de("MẶT BẰNG MÁI NHÀ XƯỞNG", y=190)
     v = t.nhin(470, 200, 262, 355, 250, -10.5, -9.5); nen.luoi(v, nen.NK_X, nen.NK_Y, "ABC", [str(i + 1) for i in range(9)]); mai(v, 48, 72, True, 10)
     v.chu(23.3, 30, "Đỉnh mái +14,400", 2.2, goc=90); v.chu(1.5, 40, "Máng xối +12,000", 2, goc=90, can="giua"); v.chu(47.3, 40, "Máng xối +12,000", 2, goc=90, can="giua"); v.chu_nhat(-1.3, 59.6, -.5, 60.4, "KC-THEP"); v.dan(-.9, 60, 4, 62.5, "Thang thép P1 lên mái", 2); v.tieu_de("MẶT BẰNG MÁI NHÀ KHO", y=190)
-    t.ghi_chu(40, 160, "GHI CHÚ", ["1. Chiều cao đến diềm mái của hai nhà từ 10 m; diện tích mái mỗi nhà dưới 40 000 m², mỗi nhà có một lối lên mái bằng thang thép hở ngoài nhà: điểm A.1.3.1 QCVN 06:2022/BXD.", "2. Mái không có tấm lấy sáng, nóc gió, cửa trời.", "3. Vị trí thiết bị hút khói trên mái xem bộ bản vẽ PC.", "4. Lối đi trên mái tới thiết bị bằng tấm sàn lưới thép rộng 0,6 m, có dây neo an toàn."], 380, 2.4)
+    t.ghi_chu(40, 160, "GHI CHÚ", ["1. Chiều cao đến diềm mái của hai nhà từ 10 m; diện tích mái mỗi nhà dưới 40 000 m², mỗi nhà có một lối lên mái bằng thang thép hở ngoài nhà: điểm A.1.3.1 QCVN 06:2022/BXD.", "2. Mái không có tấm lấy sáng, nóc gió, cửa trời.", "3. Vị trí thiết bị hút khói trên mái xem bộ bản vẽ PC.", "4. Lối đi trên mái tới thiết bị bằng tấm sàn lưới thép rộng 0,6 m, có lan can."], 380, 2.4)
     t.luu()
 
 def kt10():

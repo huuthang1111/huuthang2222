@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461407.116076389
+2461407.1283680554
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461407.116076389
+2461407.1283680554
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{64DB296A-50A2-456E-964D-F9FBB3EB7EC7}
+{0999F983-D03A-499A-A1E2-A52C5FE0F901}
   9
 $VERSIONGUID
   2
-{37E77828-1320-46E0-8DB9-04018C8EDDA3}
+{3C926E65-95AE-4BBA-9FE8-50D4ED4AFEAF}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -7418,8 +7418,6 @@ AC
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -7498,8 +7496,6 @@ AE
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -7578,8 +7574,6 @@ B0
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -7658,8 +7652,6 @@ B2
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -7738,8 +7730,6 @@ B4
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -7818,8 +7808,6 @@ B6
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -7898,8 +7886,6 @@ B8
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -7978,8 +7964,6 @@ BA
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -8058,8 +8042,6 @@ BC
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -8138,8 +8120,6 @@ BE
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -8218,8 +8198,6 @@ C0
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -8298,8 +8276,6 @@ C2
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -8378,8 +8354,6 @@ C4
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -8458,8 +8432,6 @@ C6
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -8538,8 +8510,6 @@ C8
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -8618,8 +8588,6 @@ CA
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -8698,8 +8666,6 @@ CC
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -8778,8 +8744,6 @@ CE
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -8858,8 +8822,6 @@ D0
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -8938,8 +8900,6 @@ D2
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -9018,8 +8978,6 @@ D4
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -9098,8 +9056,6 @@ D6
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -9178,8 +9134,6 @@ D8
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -9258,8 +9212,6 @@ DA
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -9338,8 +9290,6 @@ DC
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -9418,8 +9368,6 @@ DE
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -10716,8 +10664,6 @@ HATCH
 AcDbEntity
   8
 KT-MANH
- 62
-8
 420
 0
 100
@@ -10864,8 +10810,6 @@ HATCH
 AcDbEntity
   8
 KT-MANH
- 62
-8
 420
 0
 100
@@ -11012,8 +10956,6 @@ HATCH
 AcDbEntity
   8
 KT-MANH
- 62
-8
 420
 0
 100
@@ -11346,8 +11288,6 @@ HATCH
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -11426,8 +11366,6 @@ HATCH
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -11506,8 +11444,6 @@ HATCH
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -11586,8 +11522,6 @@ HATCH
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -11666,8 +11600,6 @@ HATCH
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -11746,8 +11678,6 @@ HATCH
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -11826,8 +11756,6 @@ HATCH
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -11906,8 +11834,6 @@ HATCH
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -11986,8 +11912,6 @@ HATCH
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -12066,8 +11990,6 @@ HATCH
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -12146,8 +12068,6 @@ HATCH
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -12226,8 +12146,6 @@ HATCH
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -12306,8 +12224,6 @@ HATCH
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -12386,8 +12302,6 @@ HATCH
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -12466,8 +12380,6 @@ HATCH
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -12546,8 +12458,6 @@ HATCH
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -12626,8 +12536,6 @@ HATCH
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -12706,8 +12614,6 @@ HATCH
 AcDbEntity
   8
 KC-COT-THEP
- 62
-1
 100
 AcDbHatch
  10
@@ -14004,8 +13910,6 @@ HATCH
 AcDbEntity
   8
 KT-MANH
- 62
-8
 420
 0
 100
@@ -14152,8 +14056,6 @@ HATCH
 AcDbEntity
   8
 KT-MANH
- 62
-8
 420
 0
 100
@@ -14300,8 +14202,6 @@ HATCH
 AcDbEntity
   8
 KT-MANH
- 62
-8
 420
 0
 100
@@ -14986,8 +14886,6 @@ HATCH
 AcDbEntity
   8
 KT-MANH
- 62
-8
 420
 0
 100
@@ -15166,8 +15064,6 @@ HATCH
 AcDbEntity
   8
 KT-MANH
- 62
-8
 420
 0
 100
@@ -15314,8 +15210,6 @@ HATCH
 AcDbEntity
   8
 KT-MANH
- 62
-8
 420
 0
 100
@@ -15462,8 +15356,6 @@ HATCH
 AcDbEntity
   8
 KT-MANH
- 62
-8
 420
 0
 100
@@ -15938,8 +15830,6 @@ HATCH
 AcDbEntity
   8
 KT-MANH
- 62
-8
 420
 0
 100
@@ -16086,8 +15976,6 @@ HATCH
 AcDbEntity
   8
 KT-MANH
- 62
-8
 420
 0
 100
@@ -16234,8 +16122,6 @@ HATCH
 AcDbEntity
   8
 KT-MANH
- 62
-8
 420
 0
 100
@@ -22861,7 +22747,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2027-01-01T02:47:09.240047+00:00
+1.4.5 @ 2027-01-01T03:04:51.318737+00:00
   0
 DICTIONARYVAR
   5
@@ -22873,7 +22759,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2027-01-01T02:47:09.269154+00:00
+1.4.5 @ 2027-01-01T03:04:51.346800+00:00
   0
 ENDSEC
   0

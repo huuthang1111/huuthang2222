@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461407.116064815
+2461407.1283564814
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461407.116064815
+2461407.1283564814
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{DEC37467-DE19-438F-A551-68AD6A14B4F4}
+{43BD5F77-12BE-4ED8-87EC-97536B9D98C5}
   9
 $VERSIONGUID
   2
-{3038A97C-6C9F-498F-B52E-D30AD337F87F}
+{9361CA57-8B6A-4886-A5E0-0A7327C61D40}
   9
 $EXTNAMES
 290
@@ -13092,8 +13092,6 @@ HATCH
 AcDbEntity
   8
 KT-NET
- 62
-7
 100
 AcDbHatch
  10
@@ -13210,8 +13208,6 @@ HATCH
 AcDbEntity
   8
 KT-NET
- 62
-7
 100
 AcDbHatch
  10
@@ -13328,8 +13324,6 @@ HATCH
 AcDbEntity
   8
 KT-NET
- 62
-7
 100
 AcDbHatch
  10
@@ -13446,8 +13440,6 @@ HATCH
 AcDbEntity
   8
 KT-NET
- 62
-7
 100
 AcDbHatch
  10
@@ -13726,8 +13718,6 @@ HATCH
 AcDbEntity
   8
 KT-MANH
- 62
-8
 420
 0
 100
@@ -15940,8 +15930,6 @@ HATCH
 AcDbEntity
   8
 KT-NET
- 62
-7
 100
 AcDbHatch
  10
@@ -16060,8 +16048,6 @@ HATCH
 AcDbEntity
   8
 KT-NET
- 62
-7
 100
 AcDbHatch
  10
@@ -16180,8 +16166,6 @@ HATCH
 AcDbEntity
   8
 KT-NET
- 62
-7
 100
 AcDbHatch
  10
@@ -16300,8 +16284,6 @@ HATCH
 AcDbEntity
   8
 KT-NET
- 62
-7
 100
 AcDbHatch
  10
@@ -16588,8 +16570,6 @@ HATCH
 AcDbEntity
   8
 KT-MANH
- 62
-8
 420
 0
 100
@@ -19177,7 +19157,7 @@ AcDbText
  40
 2.4
   1
-4. Lối đi trên mái tới thiết bị bằng tấm sàn lưới thép rộng 0,6 m, có dây neo an toàn.
+4. Lối đi trên mái tới thiết bị bằng tấm sàn lưới thép rộng 0,6 m, có lan can.
   7
 VN
  11
@@ -20195,7 +20175,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2027-01-01T02:47:08.448685+00:00
+1.4.5 @ 2027-01-01T03:04:50.498963+00:00
   0
 DICTIONARYVAR
   5
@@ -20207,7 +20187,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2027-01-01T02:47:08.479752+00:00
+1.4.5 @ 2027-01-01T03:04:50.529918+00:00
   0
 ENDSEC
   0
